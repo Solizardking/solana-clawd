@@ -1,0 +1,66 @@
+{
+  "name": "@openclawdsolana/clawd-perps",
+  "version": "1.5.0",
+  "description": "ClaWD Perps — Phoenix, Vulcan, Imperial, on-chain MM, and Backroom realtime perps CLI/TUI/agent harness for OpenClawd.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "clawd-perps": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "scripts/postinstall.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "postinstall": "node scripts/postinstall.mjs",
+    "start": "node dist/cli.js",
+    "typecheck": "tsc --noEmit",
+    "vulcan": "node dist/cli.js perps vulcan",
+    "agent": "node dist/cli.js perps agent",
+    "harness": "node dist/cli.js perps harness",
+    "tui": "node dist/cli.js perps tui"
+  },
+  "keywords": [
+    "clawd",
+    "openclawd",
+    "perps",
+    "perpetuals",
+    "phoenix",
+    "solana",
+    "dex",
+    "trading",
+    "cli"
+  ],
+  "author": "8bit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://solanaclawd.com",
+    "directory": "openclawd-framework/packages/clawd-perps"
+  },
+  "homepage": "https://solanaclawd.com",
+  "dependencies": {
+    "@ellipsis-labs/rise": "^0.4.9",
+    "commander": "^12.0.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.8.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "preferGlobal": true
+}

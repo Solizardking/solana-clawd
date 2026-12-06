@@ -481,3 +481,92 @@ clawd-box
 .gitignore copy
 spaces/clawd-computer/
 clawd-agents/clawd-pump
+
+
+# --- merged from newnew ---
+# Secrets and local credentials
+.local-secrets/
+!**/.env.sample
+!**/.env.template
+*.local
+*.secret
+*.secrets
+.clawd/
+.gitlawb/
+.claude/settings.local.json
+**/.clawd/
+**/.vulcan/
+**/.gitlawb/
+**/.playwright-mcp/
+**/strategy-runs/
+ucan.json
+identity.pem
+.npmrc
+.netrc
+*.crt
+*.cer
+clawd-terminal
+# Wrangler / Cloudflare Workers build artifacts
+.wrangler/
+.wrangler
+**/.wrangler/
+**/.wrangler
+nanohub
+# Python caches and local environments
+*.py[cod]
+*$py.class
+ore.txt
+# Lean/Lake generated state
+.lake/
+**/.lake/
+*.olean
+*.olean.trace
+# Dependencies and package manager caches
+# Build output
+target/
+**/target/
+/Users/8bit/bots/Cladwbot-solana/solana-clawd/apps/beepboop/site
+/Users/8bit/bots/Cladwbot-solana/solana-clawd/apps/beepboop/worker
+/Users/8bit/bots/Cladwbot-solana/solana-clawd/apps/beepboop/.env.local
+**/target/deploy/*-keypair.json
+Perps/**/.env
+Perps/**/.env.*
+!Perps/**/*.env.example
+!Perps/**/*.example.env
+Perps/**/*.pem
+Perps/**/*.key
+Perps/**/id.json
+Perps/**/wallet.json
+Perps/**/*-keypair.json
+Perps/**/test-ledger/
+Perps/**/.anchor/
+Perps/**/node_modules/
+Perps/**/dist/
+Perps/**/build/
+# Logs and local databases
+# OS and editor noise
+# Nested repositories and release noise
+**/.git
+UltraThink-SKill/
+skills/UltraThink-SKill/
+skills/dflow-phantom-connect-skill/
+skills/dflow-skills/
+tui/dist/
+tui/node_modules/
+llm_oracle/upstream/percolator-prog
+# Private framework workspace — keep local only, never publish to public GitHub
+openclawd-framework/
+openclawd-framework/NanoSolana/
+openclawd-framework/pay/
+openclawd-framework/*.tar.gz
+openclawd-framework/Solanapolis-restore/
+openclawd-framework/Solanapolis-tmp/
+openclawd-framework/**/node_modules/
+openclawd-framework/**/dist/
+openclawd-framework/**/__pycache__/
+openclawd-framework/**/*.tsbuildinfo
+# Private / internal — never expose publicly
+x402/worker/
+openclawd-framework/multiagents-infinite-backroom/
+openclawd-framework/clawd-terminal/
+openclawd-framework/clawd-voice/

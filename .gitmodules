@@ -1,3 +1,19 @@
+[submodule "llm_oracle/upstream/percolator"]
+	path = llm_oracle/upstream/percolator
+	url = https://github.com/aeyakovenko/percolator.git
+
+[submodule "llm_oracle/upstream/percolator-match"]
+	path = llm_oracle/upstream/percolator-match
+	url = https://github.com/aeyakovenko/percolator-match.git
+
+[submodule "llm_oracle/upstream/percolator-prog"]
+	path = llm_oracle/upstream/percolator-prog
+	url = https://github.com/aeyakovenko/percolator-prog.git
+
+[submodule "payments"]
+	path = payments
+	url = https://github.com/x402agent/pay.git
+
 [submodule "core-ai"]
 	path = core-ai
 	url = https://github.com/Solizardking/core-ai.git
@@ -8,7 +24,10 @@
 	url = https://github.com/Solizardking/clawd-mcp.git
 	branch = main
 
-[submodule "hermes-agent"]
-	path = hermes-agent
-	url = https://github.com/x402agent/hermes-agent.git
-	branch = main
+[submodule "clawd-agents/clawd-pump"]
+	path = clawd-agents/clawd-pump
+	url = https://github.com/Solizardking/clawd-pump.git
+
+[submodule "services/clawd-box"]
+	path = services/clawd-box
+	url = https://github.com/Solizardking/clawd-box.git
