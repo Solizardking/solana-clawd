@@ -15,6 +15,7 @@ boundary: real `.env` files, wallet keypairs, RPC credentials, API keys, local
 session state, and model checkpoints stay out of git.
 
 For the navigable codebase layout, see [docs/REPO_MAP.md](./docs/REPO_MAP.md).
+The Clawd whitepaper (agent harness, constitution, and Dark Protocol) is in [docs/whitepaper/WHITEPAPER.md](./docs/whitepaper/WHITEPAPER.md) ([PDF](./docs/whitepaper/Clawd-Solana-Agent-Harness-Whitepaper.pdf)).
 
 ## What Is Included
 
