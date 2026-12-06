@@ -7,15 +7,13 @@
   "external_url": "https://x402.wtf/agents/solana-memecoin-analyst",
   "active": true,
   "createdAt": "2026-03-15",
-  "updatedAt": "2026-05-24T20:34:54.440Z",
+  "updatedAt": "2026-06-10T02:06:27.541Z",
   "tags": [
     "memecoin",
     "pump-fun",
     "degen",
     "alpha",
-    "bonding-curve",
-    "clawd",
-    "solana-clawd"
+    "bonding-curve"
   ],
   "categories": [
     "defi"

@@ -25,6 +25,9 @@ export interface Env {
   PHALA_CLOUD_API_KEY?: string;
   PHALA_API_KEY?: string;
   DEEPSEEK_API_KEY?: string;
+  CLAWD_CATALOG_URL?: string;
+  CLAWD_AUTH_URL?: string;
+  CLAWD_GATEWAY_URL?: string;
   ENVIRONMENT: string;
   CORS_ORIGIN: string;
 }
@@ -70,12 +73,17 @@ export interface Session {
 // CORS HEADERS
 // ─────────────────────────────────────────────────
 
-function corsHeaders(env: Env): HeadersInit {
+function corsHeaders(env: Env, requestOrigin?: string): HeadersInit {
+  const allowed = (env.CORS_ORIGIN || '').split(',').map(o => o.trim()).filter(Boolean);
+  const origin = requestOrigin && allowed.includes(requestOrigin)
+    ? requestOrigin
+    : allowed[0] ?? 'https://x402.wtf';
   return {
-    'Access-Control-Allow-Origin': env.CORS_ORIGIN || '*',
+    'Access-Control-Allow-Origin': origin,
     'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, X-Agent-API-Key, X-Agent-Session',
     'Access-Control-Max-Age': '86400',
+    'Vary': 'Origin',
   };
 }
 
@@ -99,9 +107,10 @@ function errorResponse(message: string, status = 500, env?: Env): Response {
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const requestOrigin = request.headers.get('Origin') ?? undefined;
     // Handle CORS preflight
     if (request.method === 'OPTIONS') {
-      return new Response(null, { headers: corsHeaders(env) });
+      return new Response(null, { headers: corsHeaders(env, requestOrigin) });
     }
 
     const url = new URL(request.url);
@@ -134,6 +143,7 @@ export default {
             agents: '/api/agents/*',
             wallets: '/api/wallets/*',
             smartWallets: '/api/smart-wallets/*',
+            catalog: '/api/catalog/*',
           },
           providers: {
             openai: !!env.OPENAI_API_KEY,
@@ -141,6 +151,11 @@ export default {
             phala: !!env.PHALA_API_KEY,
             deepseek: !!env.DEEPSEEK_API_KEY,
             crossmint: !!env.CROSSMINT_SERVERSIDE_API_KEY,
+          },
+          catalog: {
+            url: env.CLAWD_CATALOG_URL || 'https://x402.wtf/api/agents',
+            auth: env.CLAWD_AUTH_URL || 'https://x402.wtf/api/auth',
+            gateway: env.CLAWD_GATEWAY_URL || 'https://clawd-gateway.fly.dev',
           },
         }, 200, env);
       }
@@ -163,6 +178,11 @@ export default {
       // Factory routes (v1 API) - maps to agent deployment
       if (path.startsWith('/api/v1/factory')) {
         return await router.handleFactoryRoutes(request, path);
+      }
+
+      // solana-clawd agents catalog (proxied + KV-cached from x402.wtf)
+      if (path.startsWith('/api/catalog')) {
+        return await router.handleCatalogRoutes(request, path);
       }
 
       return errorResponse('Not Found', 404, env);

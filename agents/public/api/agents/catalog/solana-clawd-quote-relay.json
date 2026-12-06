@@ -85,8 +85,7 @@
       "relay",
       "pricing",
       "x402",
-      "market-data",
-      "solana-clawd"
+      "market-data"
     ],
     "title": "Clawd Quote Relay"
   },

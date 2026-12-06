@@ -15,9 +15,7 @@
       "security",
       "anchor",
       "rust",
-      "vulnerabilities",
-      "clawd",
-      "solana-clawd"
+      "vulnerabilities"
     ],
     "title": "Smart Contract Auditor"
   },

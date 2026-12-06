@@ -15,9 +15,7 @@
       "monitoring",
       "smart-contract",
       "oracle",
-      "systemic",
-      "clawd",
-      "solana-clawd"
+      "systemic"
     ],
     "title": "Protocol Risk Sentinel"
   },

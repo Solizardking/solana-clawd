@@ -86,9 +86,7 @@
       "ttl",
       "x402",
       "optimization",
-      "payments",
-      "clawd",
-      "solana-clawd"
+      "payments"
     ],
     "title": "NanoClawd Cache Keeper"
   },

@@ -79,9 +79,7 @@
       "monitoring",
       "health",
       "x402",
-      "treasury",
-      "clawd",
-      "solana-clawd"
+      "treasury"
     ],
     "title": "OpenClawd Pulse Monitor"
   },

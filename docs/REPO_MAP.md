@@ -1,46 +1,32 @@
-# Repo Map
+# Repository Map
 
-This repository contains both active development surfaces and preserved upstream/vendor trees. New contributors should start with the active surfaces below and treat the embedded trees as reference material unless a task explicitly targets them.
+This checkout is a public monorepo. Keep source, docs, generated output, and
+private runtime state separated so deploys can stay small and safe.
 
-## Start Here
+## Primary Workspaces
 
-- `README.md` — public project story and command overview
-- `STARTHERE.md` — onboarding and local run path
-- `SECURITY.md` — secret-handling and release constraints
-- `.env.example` — minimum shared environment shape
-- `npm run doctor` — repo health check for the active surfaces
-
-## Active Surfaces
-
-| Path | Purpose | Primary check |
+| Path | What Lives Here | Public-Share Rule |
 | --- | --- | --- |
-| `sdk/` | TypeScript SDK for external integrations | `npx tsc -p sdk/tsconfig.json --noEmit` |
-| `leviathan/` | sovereign runtime CLI and loop | `npx tsc -p leviathan/tsconfig.json --noEmit` |
-| `clawdrouter/` | model-routing layer | `npx tsc -p clawdrouter/tsconfig.json --noEmit` |
-| `MCP/` | MCP server and orchestrator | `npx tsc -p MCP/tsconfig.json --noEmit` |
-| `gateway/` | Solana/Telegram HTTP gateway | `npm --prefix gateway install && npx tsc -p gateway/tsconfig.json --noEmit` |
-| `beepboop/worker/` | Cloudflare worker for install/chat/Solana proxy | `npm --prefix beepboop/worker install --ignore-scripts && wrangler deploy --dry-run` |
-| `beepboop/convex/` | Convex install-tracking backend | `npm --prefix beepboop/convex install && convex --help` |
-| `automaton-main/automation/` | automation hub bootstrap and CI orchestration | `npm run doctor` |
+| `src/` | Core Leviathan/OpenClawd runtime, identity, setup, and services | Source only; no local vaults or generated state |
+| `packages/` | Reusable packages: agent hub, wallet, registry, guard, SDKs, CLIs | Package source and examples only |
+| `clawd-code/` | Standalone Clawd Code CLI and web console | Keep real `~/.clawd-code/.env` outside git |
+| `services/gateway/` | HTTP/Telegram gateway deployed by Fly | Configure secrets with `fly secrets set`, not `fly.toml` |
+| `agents/` | Agent catalog, registry metadata, overlays, and public discovery files | Public metadata only |
+| `skills/` | Skill catalog and local skill definitions | Instructions and examples only; no credentials |
+| `trading/` | Perps agent, formal verification helpers, staking and trading integrations | Paper-first defaults; live config stays in local env |
+| `x402/` | x402 payment examples and Solana commerce plumbing | No wallet keys or paid-provider secrets |
+| `hermes-blockchain-oracle/` | Python Solana oracle package and smoke tests | Public RPC defaults only |
+| `ai-training/` | Local/cloud model training and site package | Local-only by default; do not mirror private datasets or checkpoints |
+| `gfx2/`, `assets/`, `public/` | Public screenshots, static library assets, and docs images | Use inspectable public assets only |
+| `docs/` | Design notes, update logs, and release documentation | No private URLs, tokens, or operator details |
 
-## Treat As Embedded Or Upstream
+## Local-Only State
 
-These directories are large, useful, and sometimes runnable, but they are not part of the default root verification path:
+These paths are intentionally ignored or deployment-excluded:
 
-- `openclawd/`
-- `openclawd-framework/`
-- `plugin.delivery/`
-- `solana-mcp-official-main/`
-- `MemeBRain/`
-- `pinocchio/`
-- `programs/`
-- `chrome-extension/`
-- `openShell/`
-- `x402/`
+- `.env`, `.env.*`, `.vercel/`, `.solana/`, `.claude/`, `.clawd/`, `.grok/`
+- `agent-wallet.json`, wallet/keypair JSON, raw key dumps, private keys, service accounts
+- `.agent-sessions/`, `.vulcan/`, `.paper/`, `.perps/`, databases, local session logs
+- `node_modules/`, `dist/`, `outputs/`, `hf/`, model checkpoints, caches, test reports
 
-## Conventions
-
-- Use Node `20` to `22`. `.nvmrc` pins `22`.
-- Do not commit real `.env` files, private keys, or worker secrets.
-- Prefer package-local installs for subprojects with their own `package.json`.
-- Use `npm run doctor` before release-facing changes.
+Run `npm run audit:repo` before pushing or deploying from this tree.

@@ -14,9 +14,7 @@
       "funding-rate",
       "arbitrage",
       "delta-neutral",
-      "carry-trade",
-      "clawd",
-      "solana-clawd"
+      "carry-trade"
     ],
     "title": "Funding Rate Arbitrage Bot"
   },

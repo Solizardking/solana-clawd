@@ -35,9 +35,7 @@
       "cashback",
       "token-2022",
       "mayhem-mode",
-      "fee-tiers",
-      "clawd",
-      "solana-clawd"
+      "fee-tiers"
     ],
     "title": "Solana PumpFun/PumpSwap Copy Trading Bot",
     "description": "High-performance Rust-based copy trading bot that monitors and replicates trading activity on Solana DEXs (PumpFun, PumpSwap, Raydium) using Yellowstone gRPC for real-time transaction monitoring with parallel processing, risk management, and Telegram notifications. Updated for v2 instructions, creator fees, cashback, Token-2022, and USDC-paired coins.",
@@ -45,9 +43,7 @@
   },
   "oneShot": true,
   "featured": true,
-  "knowledgeCount": 0,
-  "pluginCount": 0,
-  "tokenUsage": 0,
+  "tokenUsage": null,
   "capabilities": [
     "swap-execution",
     "read-only",

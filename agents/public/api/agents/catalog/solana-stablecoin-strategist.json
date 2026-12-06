@@ -15,9 +15,7 @@
       "yield",
       "usdc",
       "usdt",
-      "lending",
-      "clawd",
-      "solana-clawd"
+      "lending"
     ],
     "title": "Stablecoin Yield Strategist"
   },

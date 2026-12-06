@@ -15,9 +15,7 @@
       "cross-chain",
       "wormhole",
       "debridge",
-      "security",
-      "clawd",
-      "solana-clawd"
+      "security"
     ],
     "title": "Cross-Chain Bridge Analyst"
   },

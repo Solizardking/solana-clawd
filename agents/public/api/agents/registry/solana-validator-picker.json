@@ -7,7 +7,7 @@
   "external_url": "https://x402.wtf/agents/solana-validator-picker",
   "active": true,
   "createdAt": "2026-04-16",
-  "updatedAt": "2026-05-24T20:34:54.440Z",
+  "updatedAt": "2026-06-10T02:06:27.541Z",
   "tags": [
     "solana",
     "staking",
@@ -15,8 +15,7 @@
     "lst",
     "governance",
     "one-shot",
-    "clawd",
-    "solana-clawd"
+    "clawd"
   ],
   "categories": [
     "education"

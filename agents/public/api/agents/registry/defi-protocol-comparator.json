@@ -7,7 +7,7 @@
   "external_url": "https://x402.wtf/agents/defi-protocol-comparator",
   "active": true,
   "createdAt": "2026-04-16",
-  "updatedAt": "2026-05-24T20:34:54.440Z",
+  "updatedAt": "2026-06-10T02:06:27.541Z",
   "tags": [
     "defi",
     "comparison",
@@ -16,8 +16,7 @@
     "research",
     "clawd",
     "solana",
-    "analytics",
-    "solana-clawd"
+    "analytics"
   ],
   "categories": [
     "analytics"

@@ -7,7 +7,7 @@
   "external_url": "https://x402.wtf/agents/clawd-firecrawl",
   "active": true,
   "createdAt": "2026-04-19",
-  "updatedAt": "2026-05-24T20:34:54.440Z",
+  "updatedAt": "2026-06-10T02:06:27.541Z",
   "tags": [
     "clawd",
     "firecrawl",
@@ -18,8 +18,7 @@
     "browser",
     "web",
     "openclawd",
-    "one-shot",
-    "solana-clawd"
+    "one-shot"
   ],
   "categories": [
     "research"

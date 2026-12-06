@@ -1,145 +1,169 @@
 # agentwallet-vault
 
-> Agentic wallet vault — encrypted Solana + EVM keypair management with E2B sandbox and Cloudflare Workers deployment
+Encrypted agentic wallet vault for Solana and EVM chains. Stores keypairs with AES-256-GCM encryption, exposes a REST API server, and deploys to E2B sandboxes or Cloudflare Workers for remote agent access.
 
-A TypeScript npm package for managing encrypted wallet keypairs, exposing an HTTP API, and deploying to secure sandboxes for remote agent access.
-
-## solana-clawd Integration
-
-This package is part of the main `solana-clawd` bootstrap path.
-
-From the repo root:
-
-```bash
-npm run setup
-npm run agentwallet:start
-```
-
-That one-shot setup installs dependencies, builds this package into `packages/agentwallet/dist`, and keeps it aligned with the root runtime, MCP server, web app, wiki, and skills catalog.
-
-## Features
-
-- 🔐 **AES-256-GCM Encryption** — All private keys encrypted at rest
-- 🌐 **Multi-Chain Support** — Solana (Ed25519) and EVM (secp256k1) keypairs
-- 🚀 **HTTP API Server** — RESTful endpoints for wallet CRUD operations
-- ☁️ **E2B Sandbox Deployment** — Deploy to isolated code execution environments
-- ⚡ **Cloudflare Workers** — Edge deployment for global low-latency access
-- 📦 **CLI Tool** — Command-line interface for quick management
-
-## Installation
+## Install
 
 ```bash
 npm install agentwallet-vault
+```
 
-# Optional: install deployment dependencies
-npm install e2b        # for E2B sandbox deployment
-npm install wrangler   # for Cloudflare Workers deployment
+Or run directly:
+
+```bash
+npx agentwallet-vault --help
 ```
 
 ## Quick Start
 
-### CLI Usage
-
 ```bash
-# Start the vault server
-npx agentwallet serve --port 9099
+# Start the vault server on port 9099
+agentwallet serve
 
-# Create a new wallet
-npx agentwallet wallet create my-solana-wallet --chain solana
-npx agentwallet wallet create my-eth-wallet --chain evm
+# With API auth token
+agentwallet serve --token my-secret-token
 
-# List wallets
-npx agentwallet wallet list
-
-# Import existing wallet
-npx agentwallet wallet import my-wallet "base58-or-hex-private-key" --chain solana
-
-# Pause/unpause wallet
-npx agentwallet wallet pause <wallet-id>
-npx agentwallet wallet unpause <wallet-id>
-
-# Export vault (encrypted backup)
-npx agentwallet vault export > backup.json
-
-# Deploy to E2B sandbox
-npx agentwallet deploy e2b --api-key $E2B_API_KEY
-
-# Deploy to Cloudflare Workers
-npx agentwallet deploy cloudflare --account-id $CLOUDFLARE_ACCOUNT_ID
+# Custom port and host
+agentwallet serve --port 8080 --host 127.0.0.1
 ```
 
-### Programmatic Usage
+## CLI Commands
 
-```typescript
-import { Vault, startServer, generateSolanaKeypair } from "agentwallet-vault";
-
-// Create or load a vault
-const vault = await Vault.create({
-  storePath: "./vault-data",
-  passphrase: process.env.VAULT_PASSPHRASE!,
-});
-
-// Generate and store a new Solana wallet
-const keypair = await generateSolanaKeypair();
-await vault.addWallet(
-  undefined, // auto-generate ID
-  "my-solana-wallet",
-  "solana",
-  0, // chain ID (not used for Solana)
-  keypair.address,
-  keypair.privateKey
-);
-
-// List all wallets
-const wallets = vault.listWallets();
-console.log(wallets);
-
-// Get private key (decrypted)
-const privateKey = vault.getPrivateKey(wallets[0].id);
-
-// Start HTTP server
-await startServer(vault, { port: 9099 });
-```
-
-## HTTP API
-
-### Endpoints
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/api/health` | Health check |
-| `GET` | `/api/wallets` | List all wallets |
-| `GET` | `/api/wallets/:id` | Get wallet by ID |
-| `POST` | `/api/wallets` | Create new wallet |
-| `POST` | `/api/wallets/import` | Import existing wallet |
-| `GET` | `/api/wallets/:id/private-key` | Get decrypted private key |
-| `POST` | `/api/wallets/:id/pause` | Pause wallet |
-| `POST` | `/api/wallets/:id/unpause` | Unpause wallet |
-| `DELETE` | `/api/wallets/:id` | Delete wallet |
-| `GET` | `/api/vault/export` | Export encrypted vault |
-| `POST` | `/api/vault/import` | Import vault data |
-
-### Example Requests
+### Wallet Management
 
 ```bash
 # Create a new Solana wallet
-curl -X POST http://localhost:9099/api/wallets \
-  -H "Content-Type: application/json" \
-  -d '{"label": "my-wallet", "chainType": "solana"}'
+agentwallet wallet create "my-trading-wallet"
+
+# Create an EVM wallet
+agentwallet wallet create "eth-wallet" --chain evm --chain-id 1
+
+# List all wallets
+agentwallet wallet list
+
+# Show wallet details
+agentwallet wallet show <id>
+
+# Import existing Solana wallet (base58 private key)
+agentwallet wallet import "label" <base58-private-key>
+
+# Import EVM wallet (hex private key)
+agentwallet wallet import "label" <hex-private-key> --chain evm
+
+# Pause/unpause a wallet (freeze operations)
+agentwallet wallet pause <id>
+agentwallet wallet unpause <id>
+
+# Delete a wallet
+agentwallet wallet delete <id>
+```
+
+### Vault Operations
+
+```bash
+# Export vault as encrypted JSON (for backup)
+agentwallet vault export > backup.enc.json
+
+# Import from encrypted backup
+agentwallet vault import "$(cat backup.enc.json)"
+```
+
+### Deploy Commands
+
+```bash
+# Deploy to E2B sandbox (remote agent access)
+agentwallet deploy e2b --api-key $E2B_API_KEY
+
+# Deploy to Cloudflare Workers
+agentwallet deploy cloudflare \
+  --api-token $CLOUDFLARE_API_TOKEN \
+  --account-id $CLOUDFLARE_ACCOUNT_ID \
+  --name agentwallet-vault
+```
+
+## Environment Variables
+
+| Variable | Description | Default |
+|---|---|---|
+| `VAULT_PASSPHRASE` | Master encryption passphrase | `SOLANA_PRIVATE_KEY` or default |
+| `VAULT_PORT` | Server port | `9099` |
+| `VAULT_HOST` | Server bind host | `0.0.0.0` |
+| `VAULT_API_TOKEN` | Bearer token for API auth | none (open) |
+| `E2B_API_KEY` | E2B sandbox API key | — |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare API token | — |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID | — |
+
+## REST API
+
+When the server is running (`agentwallet serve`), the API is available at `http://localhost:9099/api`.
+
+```bash
+# Health check
+curl http://localhost:9099/api/health
 
 # List wallets
 curl http://localhost:9099/api/wallets
 
-# Get private key (with auth)
-curl http://localhost:9099/api/wallets/abc123/private-key \
-  -H "Authorization: Bearer YOUR_API_TOKEN"
+# Create wallet
+curl -X POST http://localhost:9099/api/wallets \
+  -H "Content-Type: application/json" \
+  -d '{"label":"agent-wallet","chainType":"solana"}'
+
+# Get wallet
+curl http://localhost:9099/api/wallets/<id>
+
+# Import existing wallet
+curl -X POST http://localhost:9099/api/wallets/import \
+  -H "Content-Type: application/json" \
+  -d '{"label":"imported","chainType":"solana","privateKey":"<base58>"}'
+
+# Get private key (requires auth if token set)
+curl http://localhost:9099/api/wallets/<id>/private-key \
+  -H "Authorization: Bearer $VAULT_API_TOKEN"
+
+# Pause / unpause
+curl -X POST http://localhost:9099/api/wallets/<id>/pause
+curl -X POST http://localhost:9099/api/wallets/<id>/unpause
+
+# Delete
+curl -X DELETE http://localhost:9099/api/wallets/<id>
+
+# Export vault
+curl http://localhost:9099/api/vault/export
+
+# Import vault
+curl -X POST http://localhost:9099/api/vault/import \
+  -H "Content-Type: application/json" \
+  -d '{"data":"<encrypted-export>"}'
 ```
 
-## Deployment
+## Programmatic Usage
 
-### E2B Sandbox
+```typescript
+import { Vault, generateSolanaKeypair, startServer } from "agentwallet-vault";
 
-Deploy to an isolated E2B sandbox for secure remote agent access:
+// Create / load vault
+const vault = await Vault.create({
+  storePath: "/path/to/vault",
+  passphrase: process.env.VAULT_PASSPHRASE!,
+});
+
+// Generate and store a Solana keypair
+const keypair = await generateSolanaKeypair();
+const entry = await vault.addWallet(undefined, "agent", "solana", 0, keypair.address, keypair.privateKey);
+console.log("Wallet:", entry.address);
+
+// List wallets
+const wallets = vault.listWallets();
+
+// Retrieve private key for signing
+const privateKey = vault.getPrivateKey(entry.id); // Uint8Array
+
+// Start REST server
+await startServer(vault, { port: 9099, host: "0.0.0.0", cors: true });
+```
+
+### Deploy to E2B Sandbox
 
 ```typescript
 import { deployToE2B } from "agentwallet-vault/deploy/e2b";
@@ -147,18 +171,14 @@ import { deployToE2B } from "agentwallet-vault/deploy/e2b";
 const instance = await deployToE2B({
   apiKey: process.env.E2B_API_KEY!,
   vaultPassphrase: process.env.VAULT_PASSPHRASE,
-  timeout: 300, // 5 minutes
-  envVars: {
-    CUSTOM_VAR: "value",
-  },
+  timeout: 600,
 });
 
-console.log(`Vault running at: ${instance.url}`);
+console.log("Vault URL:", instance.url);
+// Remote agent can now call: GET <instance.url>/api/wallets
 ```
 
-### Cloudflare Workers
-
-Deploy to Cloudflare's edge network:
+### Deploy to Cloudflare Workers
 
 ```typescript
 import { deployToCloudflare } from "agentwallet-vault/deploy/cloudflare";
@@ -166,69 +186,29 @@ import { deployToCloudflare } from "agentwallet-vault/deploy/cloudflare";
 const instance = await deployToCloudflare({
   apiToken: process.env.CLOUDFLARE_API_TOKEN!,
   accountId: process.env.CLOUDFLARE_ACCOUNT_ID!,
-  workerName: "my-vault",
+  workerName: "my-agent-vault",
   vaultPassphrase: process.env.VAULT_PASSPHRASE,
 });
 
-console.log(`Worker deployed at: ${instance.url}`);
+console.log("Worker URL:", instance.url);
 ```
 
-## Environment Variables
+## Security
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `VAULT_PASSPHRASE` | Master encryption passphrase | Required for production |
-| `SOLANA_PRIVATE_KEY` | Fallback passphrase derivation | - |
-| `VAULT_PORT` | Server port | `9099` |
-| `VAULT_HOST` | Server host | `0.0.0.0` |
-| `VAULT_API_TOKEN` | Bearer token for API auth | Optional |
-| `E2B_API_KEY` | E2B API key for sandbox deployment | - |
-| `CLOUDFLARE_API_TOKEN` | Cloudflare API token | - |
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID | - |
+- Keypairs are encrypted with AES-256-GCM before writing to disk
+- Vault file is written with `chmod 600` (owner read/write only)
+- Vault directory is created with `chmod 700`
+- Set `VAULT_API_TOKEN` in production to require bearer auth on all API routes
+- Use a strong, unique `VAULT_PASSPHRASE` — do not use the default
 
-## Security Considerations
+## Integration with OpenClawd
 
-1. **Passphrase**: Always set a strong `VAULT_PASSPHRASE` in production. The default passphrase is not secure.
+`agentwallet-vault` is part of the [solana-clawd](https://github.com/solizardking/solanaclawd) monorepo. Other packages that use it:
 
-2. **API Token**: Use `VAULT_API_TOKEN` to protect the HTTP API, especially when exposing private key endpoints.
-
-3. **File Permissions**: Vault files are stored with `0600` permissions (owner read/write only).
-
-4. **Encryption**: Private keys are encrypted with AES-256-GCM. The master key is derived from the passphrase using SHA-256.
-
-5. **Sandbox Isolation**: E2B sandboxes provide isolated execution environments. Use for untrusted agent access.
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                     agentwallet-vault                       │
-├─────────────────────────────────────────────────────────────┤
-│  CLI (cli.ts)          │  HTTP Server (server.ts)           │
-│  - serve               │  - Express router                  │
-│  - wallet create/list  │  - CORS + Auth middleware          │
-│  - vault export/import │  - REST endpoints                  │
-│  - deploy e2b/cf       │                                    │
-├─────────────────────────────────────────────────────────────┤
-│  Vault (vault.ts)                                            │
-│  - Encrypted wallet storage                                  │
-│  - AES-256-GCM encryption                                    │
-│  - JSON file persistence                                     │
-├─────────────────────────────────────────────────────────────┤
-│  Keypair Generation (keygen.ts)                              │
-│  - Solana: Ed25519 (tweetnacl)                               │
-│  - EVM: secp256k1 (ethers.js)                                │
-├─────────────────────────────────────────────────────────────┤
-│  Deployment (deploy/)                                        │
-│  - E2B Sandbox (e2b.ts)                                      │
-│  - Cloudflare Workers (cloudflare.ts)                        │
-└─────────────────────────────────────────────────────────────┘
-```
+- `@openclawd/wallet` — Privy-powered embedded wallet (uses vault for server-side key storage)
+- `@openclawdsolana/leviathan` — Root agent runtime (spawns wallets via vault)
+- `@openclawdsolana/agent-hub` — Agent discovery hub (agents register vault URLs)
 
 ## License
 
 MIT
-
-## Repository
-
-[github.com/x402agent/solana-claude](https://github.com/x402agent/solana-claude)

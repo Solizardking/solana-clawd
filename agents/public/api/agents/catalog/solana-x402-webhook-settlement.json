@@ -79,9 +79,7 @@
       "settlement",
       "callbacks",
       "payments",
-      "accounting",
-      "clawd",
-      "solana-clawd"
+      "accounting"
     ],
     "title": "x402 Webhook Settlement Agent"
   },

@@ -79,9 +79,7 @@
       "shell",
       "payments",
       "security",
-      "logs",
-      "clawd",
-      "solana-clawd"
+      "logs"
     ],
     "title": "OpenClawd SHELL Auditor"
   },

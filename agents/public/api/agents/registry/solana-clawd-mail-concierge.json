@@ -7,7 +7,7 @@
   "external_url": "https://x402.wtf/agents/solana-clawd-mail-concierge",
   "active": true,
   "createdAt": "2026-05-12",
-  "updatedAt": "2026-05-24T20:34:54.440Z",
+  "updatedAt": "2026-06-10T02:06:27.541Z",
   "tags": [
     "agentmail",
     "email",
@@ -16,8 +16,7 @@
     "support",
     "routing",
     "commerce",
-    "solana",
-    "solana-clawd"
+    "solana"
   ],
   "categories": [
     "defi"

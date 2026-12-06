@@ -78,9 +78,7 @@
       "testing",
       "x402",
       "mpp",
-      "payments",
-      "clawd",
-      "solana-clawd"
+      "payments"
     ],
     "title": "NanoClawd Sandbox Runner"
   },

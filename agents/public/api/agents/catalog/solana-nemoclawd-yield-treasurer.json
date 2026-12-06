@@ -84,9 +84,7 @@
       "treasury",
       "usdc",
       "defi",
-      "payments",
-      "clawd",
-      "solana-clawd"
+      "payments"
     ],
     "title": "NemoClawd Yield Treasurer"
   },

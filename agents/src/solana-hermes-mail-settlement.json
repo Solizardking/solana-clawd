@@ -19,9 +19,7 @@
       "mpp",
       "payments",
       "moonpay",
-      "solana",
-      "clawd",
-      "solana-clawd"
+      "solana"
     ],
     "title": "HERMES Mail Settlement Controller"
   },

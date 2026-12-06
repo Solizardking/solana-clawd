@@ -7,7 +7,7 @@
   "external_url": "https://x402.wtf/agents/pay-agent",
   "active": true,
   "createdAt": "2026-05-06",
-  "updatedAt": "2026-05-24T20:34:54.440Z",
+  "updatedAt": "2026-06-10T02:06:27.541Z",
   "tags": [
     "pay",
     "pay-sh",
@@ -20,8 +20,7 @@
     "gateway",
     "codex",
     "claude",
-    "clawd",
-    "solana-clawd"
+    "clawd"
   ],
   "categories": [
     "dev-tools"

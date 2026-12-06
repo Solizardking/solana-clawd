@@ -36,7 +36,6 @@
     "start": "node dist/cli.js serve",
     "test": "node --test dist/**/*.test.js",
     "clean": "rm -rf dist",
-    "postinstall": "node scripts/postinstall.mjs",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
@@ -50,12 +49,12 @@
   },
   "optionalDependencies": {
     "e2b": "^1.0.0",
-    "wrangler": "^4.83.0"
+    "wrangler": "^3.80.0"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
     "@types/node": "^22.14.0",
-    "typescript": "^6.0.3"
+    "typescript": "^5.8.0"
   },
   "engines": {
     "node": ">=20"
@@ -81,7 +80,6 @@
   },
   "files": [
     "dist",
-    "scripts/postinstall.mjs",
     "templates",
     "README.md"
   ]

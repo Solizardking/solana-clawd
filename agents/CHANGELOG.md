@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the DeFi Agents API are documented in this file.
+All notable changes to the Solana Clawd Agents API are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -66,7 +66,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Automated i18n translation pipeline (18 languages)
 - Schema validation for all agents
 - GitHub Pages CDN deployment
-- Custom domain support (clawd.click)
+- Custom domain support (x402.wtf)
 - CNAME auto-copying for domain persistence
 
 #### Technical Improvements
@@ -218,7 +218,7 @@ No migration required. The API is fully backwards compatible with all previously
 
 ### Security Policy
 
-For security concerns or vulnerability reports, please email <security@clawd.click> or open a private security advisory on GitHub.
+For security concerns or vulnerability reports, please email <security@x402.wtf> or open a private security advisory on GitHub.
 
 No vulnerabilities have been reported in the JSON API format. All agent definitions are stateless and contain no sensitive data.
 
@@ -228,7 +228,7 @@ No vulnerabilities have been reported in the JSON API format. All agent definiti
 
 For questions, issues, or feedback:
 
-- **GitHub Issues**: <https://github.com/x402agent/solana-clawd/issues>
+- **GitHub Issues**: <https://github.com/8bitsats/solana-clawd/issues>
 - **Documentation**: [docs/API.md](docs/API.md)
 - **Contributing**: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)
 

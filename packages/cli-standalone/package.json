@@ -11,12 +11,11 @@
   "license": "MIT",
   "scripts": {
     "build": "echo \"clawd-standalone ships pre-built (index.js, no compile step)\"",
-    "postinstall": "node scripts/postinstall.mjs",
     "start": "node index.js"
   },
   "dependencies": {
-    "ink": "^7.0.0",
-    "react": "^19.0.0",
+    "ink": "^4.4.1",
+    "react": "^18.3.1",
     "commander": "^12.1.0",
     "dotenv": "^16.4.5"
   },
@@ -25,11 +24,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://solanaclawd.com",
+    "url": "https://x402.wtf",
     "directory": "openclawd-framework/packages/cli-standalone"
   },
-  "homepage": "https://solanaclawd.com",
+  "homepage": "https://x402.wtf",
   "bugs": {
-    "url": "https://solanaclawd.com"
+    "url": "https://x402.wtf"
   }
 }

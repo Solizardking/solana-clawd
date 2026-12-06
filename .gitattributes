@@ -1,2 +1,7 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+
+# --- merged from newnew ---
 # Keep proprietary/private payment rail source out of generated archives.
 x402/ export-ignore

@@ -8,6 +8,7 @@ import type {
   Env,
 } from './index';
 import type { AgentService } from './services/agent';
+import { CatalogService } from './services/catalog';
 import type { CrossmintService } from './services/crossmint';
 import type {
   DeploymentRequest,
@@ -23,11 +24,16 @@ import {
 // HELPERS
 // ─────────────────────────────────────────────────
 
-function corsHeaders(env: Env): HeadersInit {
+function corsHeaders(env: Env, requestOrigin?: string): HeadersInit {
+  const allowed = (env.CORS_ORIGIN || '').split(',').map(o => o.trim()).filter(Boolean);
+  const origin = requestOrigin && allowed.includes(requestOrigin)
+    ? requestOrigin
+    : allowed[0] ?? 'https://x402.wtf';
   return {
-    'Access-Control-Allow-Origin': env.CORS_ORIGIN || '*',
+    'Access-Control-Allow-Origin': origin,
     'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, X-Agent-API-Key, X-Agent-Session',
+    'Vary': 'Origin',
   };
 }
 
@@ -1634,5 +1640,98 @@ export class Router {
         this.env
       );
     }
+  }
+
+  // ═══════════════════════════════════════════════════
+  // CATALOG ROUTES (solana-clawd / x402.wtf agents)
+  // ═══════════════════════════════════════════════════
+
+  async handleCatalogRoutes(request: Request, path: string): Promise<Response> {
+    const catalog = new CatalogService(this.env);
+    const route = path.replace('/api/catalog', '') || '/';
+    const method = request.method;
+
+    if (method !== 'GET' && method !== 'DELETE') {
+      return errorResponse('Method not allowed', 405, this.env);
+    }
+
+    // DELETE /api/catalog/cache — invalidate KV cache
+    if (route === '/cache' && method === 'DELETE') {
+      const agent = await this.authenticate(request);
+      if (!agent) return errorResponse('Authentication required', 401, this.env);
+      await catalog.invalidate();
+      return jsonResponse({ success: true, message: 'Catalog cache cleared' }, 200, this.env);
+    }
+
+    // GET /api/catalog — full catalog from x402.wtf
+    if ((route === '/' || route === '') && method === 'GET') {
+      const result = await catalog.getCatalog();
+      if (!result.success) return errorResponse(String((result.data as { error?: string })?.error ?? 'Catalog unavailable'), 502, this.env);
+      return jsonResponse(result, 200, this.env);
+    }
+
+    // GET /api/catalog/registry
+    if (route === '/registry' && method === 'GET') {
+      const result = await catalog.getRegistry();
+      if (!result.success) return errorResponse(String((result.data as { error?: string })?.error ?? 'Registry unavailable'), 502, this.env);
+      return jsonResponse(result, 200, this.env);
+    }
+
+    // GET /api/catalog/skills
+    if (route === '/skills' && method === 'GET') {
+      const result = await catalog.getSkills();
+      if (!result.success) return errorResponse(String((result.data as { error?: string })?.error ?? 'Skills unavailable'), 502, this.env);
+      return jsonResponse(result, 200, this.env);
+    }
+
+    // GET /api/catalog/stats
+    if (route === '/stats' && method === 'GET') {
+      const result = await catalog.getStats();
+      if (!result.success) return errorResponse(String((result.data as { error?: string })?.error ?? 'Stats unavailable'), 502, this.env);
+      return jsonResponse(result, 200, this.env);
+    }
+
+    // GET /api/catalog/skills/catalog → gateway skills catalog (KV-cached)
+    if (route === '/skills/catalog' && method === 'GET') {
+      const result = await catalog.getSkillsCatalog();
+      if (!result.success) return errorResponse(String((result.data as { error?: string })?.error ?? 'Skills catalog unavailable'), 502, this.env);
+      return jsonResponse(result, 200, this.env);
+    }
+
+    // GET /api/catalog/skills/kinds → gateway skill kinds (KV-cached)
+    if (route === '/skills/kinds' && method === 'GET') {
+      const result = await catalog.getSkillKinds();
+      if (!result.success) return errorResponse(String((result.data as { error?: string })?.error ?? 'Skill kinds unavailable'), 502, this.env);
+      return jsonResponse(result, 200, this.env);
+    }
+
+    // GET /api/catalog/gateway/* → raw proxy to clawd-gateway
+    if (route.startsWith('/gateway/') && method === 'GET') {
+      const gatewayPath = route.slice('/gateway'.length);
+      const gatewayBase = this.env.CLAWD_GATEWAY_URL || 'https://clawd-gateway.fly.dev';
+      try {
+        const resp = await fetch(`${gatewayBase}${gatewayPath}`, {
+          headers: { 'Accept': 'application/json', 'User-Agent': 'cloudflare-agent-api/2.1.0' },
+        });
+        const text = await resp.text();
+        return new Response(text, {
+          status: resp.status,
+          headers: { 'Content-Type': resp.headers.get('Content-Type') || 'application/json', ...corsHeaders(this.env) },
+        });
+      } catch (err) {
+        return errorResponse(`Gateway unreachable: ${err instanceof Error ? err.message : 'unknown'}`, 502, this.env);
+      }
+    }
+
+    // GET /api/catalog/:id — single agent definition
+    if (route.startsWith('/') && route.length > 1 && method === 'GET') {
+      const id = route.replace('/', '');
+      if (id.includes('/')) return errorResponse('Not Found', 404, this.env);
+      const result = await catalog.getAgent(id);
+      if (!result.success) return errorResponse(String((result.data as { error?: string })?.error ?? 'Agent not found'), 502, this.env);
+      return jsonResponse(result, 200, this.env);
+    }
+
+    return errorResponse('Not Found', 404, this.env);
   }
 }

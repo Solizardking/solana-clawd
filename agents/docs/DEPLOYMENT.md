@@ -2,6 +2,13 @@
 
 There are **four paths** to getting your agent live on the [Solana Clawd hub](https://x402.wtf/agents). Pick the one that matches how much control you want.
 
+For payment-gated agents, deployment spans two repo layers:
+
+- `agents/` publishes the catalog, registry, and GitHub-facing definition
+- [`../../solana-clawd-x402/`](../../solana-clawd-x402/README.md) provides the gateway, Worker, SDK, and vault runtime
+
+Use [`X402_IMPLEMENTATION.md`](./X402_IMPLEMENTATION.md) to connect the agent definition to the actual x402 execution path before shipping.
+
 | Path                         | Best for                                  | Result                                             |
 | ---------------------------- | ----------------------------------------- | -------------------------------------------------- |
 | **1. PR into the repo**      | Simple, static agent prompts              | Auto-hosted on CDN + hub + 18 locales              |
@@ -15,11 +22,13 @@ There are **four paths** to getting your agent live on the [Solana Clawd hub](ht
 
 Push your `agent.json` into the repo and everything else is automatic.
 
+For x402-backed agents, this path publishes the discoverability layer. It does not replace the runtime implementation under `solana-clawd-x402/`.
+
 ### Steps
 
 ```bash
-git clone https://github.com/x402agent/solana-clawd.git
-cd openclawd/solana-clawd-agents
+git clone https://github.com/clawdsolana/OpenClawd.git
+cd openclawd/solana-clawd agents
 cp agent-template.json src/your-agent-name.json
 # edit src/your-agent-name.json
 bun install
@@ -28,7 +37,7 @@ bun run build
 git checkout -b add-your-agent
 git commit -am "feat(agents): add your-agent-name"
 git push origin add-your-agent
-# open PR at github.com/x402agent/solana-clawd
+# open PR at github.com/clawdsolana/OpenClawd
 ```
 
 ### What CI does on merge
@@ -37,7 +46,7 @@ git push origin add-your-agent
 2. Translates `config.systemRole`, `meta.title`, `meta.description` into 18 languages via OpenRouter
 3. Builds the aggregated index (`index.json`, `index.{locale}.json`, `agents-manifest.json`)
 4. Deploys to both:
-   - **GitHub Pages** at `https://clawd.click/{your-agent-name}.json`
+   - **GitHub Pages** at `https://x402.wtf/{your-agent-name}.json`
    - **Solana Clawd hub** at `https://x402.wtf/agents/{your-agent-name}`
 
 ### Required secret for translation

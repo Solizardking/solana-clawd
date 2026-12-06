@@ -78,9 +78,7 @@
       "routing",
       "catalog",
       "payments",
-      "agents",
-      "clawd",
-      "solana-clawd"
+      "agents"
     ],
     "title": "OpenClawd Skill Router"
   },

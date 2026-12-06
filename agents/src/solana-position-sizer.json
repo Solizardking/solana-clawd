@@ -14,9 +14,7 @@
       "position-sizing",
       "kelly",
       "risk-management",
-      "money-management",
-      "clawd",
-      "solana-clawd"
+      "money-management"
     ],
     "title": "Position Sizing Engine"
   },

@@ -103,7 +103,7 @@ export function defaultAgentTokenConfig(opts: {
         ),
       },
       metadataPointer: { authority: null, metadataAddress: null }, // self-referential
-      mintCloseAuthority: opts.mintCloseAuthority,
+      ...(opts.mintCloseAuthority !== undefined ? { mintCloseAuthority: opts.mintCloseAuthority } : {}),
     },
   };
 }

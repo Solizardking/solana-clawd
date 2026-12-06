@@ -15,9 +15,7 @@
       "infrastructure",
       "helius",
       "quicknode",
-      "websocket",
-      "clawd",
-      "solana-clawd"
+      "websocket"
     ],
     "title": "RPC & Infrastructure Expert"
   },

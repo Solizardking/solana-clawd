@@ -91,8 +91,7 @@
       "autonomous",
       "strategy",
       "risk",
-      "trading",
-      "solana-clawd"
+      "trading"
     ],
     "title": "Vulcan CLAWD Autonomous Perps",
     "category": "trading",

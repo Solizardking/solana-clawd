@@ -15,9 +15,7 @@
       "lending",
       "marginfi",
       "solend",
-      "kamino",
-      "clawd",
-      "solana-clawd"
+      "kamino"
     ],
     "title": "Liquidation Monitor"
   },

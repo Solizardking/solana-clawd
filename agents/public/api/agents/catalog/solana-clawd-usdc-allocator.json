@@ -79,8 +79,7 @@
       "allocator",
       "treasury",
       "payments",
-      "openclawd",
-      "solana-clawd"
+      "openclawd"
     ],
     "title": "Clawd USDC Allocator"
   },

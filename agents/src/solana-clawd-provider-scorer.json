@@ -78,8 +78,7 @@
       "scoring",
       "routing",
       "x402",
-      "pay",
-      "solana-clawd"
+      "pay"
     ],
     "title": "Clawd Provider Scorer"
   },

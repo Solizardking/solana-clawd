@@ -7,7 +7,7 @@
   "external_url": "https://x402.wtf/agents/clawdex",
   "active": true,
   "createdAt": "2026-05-14",
-  "updatedAt": "2026-05-24T20:34:54.440Z",
+  "updatedAt": "2026-06-10T02:06:27.541Z",
   "tags": [
     "claude-code",
     "codex",
@@ -16,9 +16,7 @@
     "orchestrator",
     "dual-engine",
     "boxes",
-    "solana",
-    "clawd",
-    "solana-clawd"
+    "solana"
   ],
   "categories": [
     "defi"

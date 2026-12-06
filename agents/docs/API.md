@@ -4,17 +4,39 @@
 
 The **Solana Clawd Agents API** is a RESTful JSON + MCP + A2A surface providing access to production-ready AI agent definitions for Solana DeFi, trading, NFT, and on-chain workflows. All agents are auto-translated to 18 languages.
 
-This is the data layer behind the [/agents](https://www.x402.wtf/agents) hub — anything you see there (install buttons, agent cards, localized prompts, on-chain registration) is driven by these endpoints.
+This is the data layer behind the [/agents](https://x402.wtf/agents) hub — anything you see there (install buttons, agent cards, localized prompts, on-chain registration) is driven by these endpoints.
+
+For paid agents, this API layer is only one half of the system. The payment runtime behind x402-backed agents lives in [`../../solana-clawd-x402/`](../../solana-clawd-x402/README.md). Use [`X402_IMPLEMENTATION.md`](./X402_IMPLEMENTATION.md) to map API-facing agent IDs to the gateway, Worker, SDK, and vault implementation.
 
 ### Base URLs
 
-- Static JSON API (CDN): `https://clawd.click`
-- Hub + dynamic endpoints: `https://www.x402.wtf`
-- MCP Streamable HTTP: `https://modelcontextprotocol.name/mcp/solana-clawd-agents`
+- Static JSON API (CDN): `https://x402.wtf`
+- Hub + dynamic endpoints: `https://x402.wtf`
+- MCP Streamable HTTP: `https://modelcontextprotocol.name/mcp/solana-clawd agents`
 
 ---
 
 ## Endpoints
+
+## x402-backed agent surfaces
+
+The `/agents` API publishes definitions for paid agents such as:
+
+- `solana-clawd-payment-gateway`
+- `solana-x402-provider-catalog`
+- `solana-x402-solana-rpc-broker`
+- `solana-x402-market-data-buyer`
+- `solana-x402-provider-author`
+- `solana-x402-research-broker`
+- `solana-x402-signal-monetizer`
+- `solana-x402-webhook-settlement`
+
+Those JSON documents are catalog and registry surfaces. Their payment execution path is implemented in:
+
+- [`../../solana-clawd-x402/worker/src/index.ts`](../../solana-clawd-x402/worker/src/index.ts)
+- [`../../solana-clawd-x402/worker/src/protocols/`](../../solana-clawd-x402/worker/src/protocols/)
+- [`../../solana-clawd-x402/worker/src/solana/`](../../solana-clawd-x402/worker/src/solana/)
+- [`../../solana-clawd-x402/sdk/src/index.ts`](../../solana-clawd-x402/sdk/src/index.ts)
 
 ### 1. Get All Agents (English)
 
@@ -27,7 +49,7 @@ GET /index.json
 **Response**: Array of agent objects with full definitions.
 
 ```bash
-curl https://clawd.click/index.json | jq '.[] | {id: .identifier, name: .meta.title}'
+curl https://x402.wtf/index.json | jq '.[] | {id: .identifier, name: .meta.title}'
 ```
 
 ---
@@ -41,7 +63,7 @@ GET /index.{locale}.json
 **Supported locales**: `en-US`, `ar`, `bg-BG`, `zh-CN`, `zh-TW`, `de-DE`, `es-ES`, `fa-IR`, `fr-FR`, `it-IT`, `ja-JP`, `ko-KR`, `nl-NL`, `pl-PL`, `pt-BR`, `ru-RU`, `tr-TR`, `vi-VN`.
 
 ```bash
-curl https://clawd.click/index.zh-CN.json
+curl https://x402.wtf/index.zh-CN.json
 ```
 
 ---
@@ -53,7 +75,7 @@ GET /{agent-id}.json
 ```
 
 ```bash
-curl https://clawd.click/solana-portfolio-manager.json
+curl https://x402.wtf/solana-portfolio-manager.json
 ```
 
 ---
@@ -65,7 +87,7 @@ GET /{agent-id}.{locale}.json
 ```
 
 ```bash
-curl https://clawd.click/solana-portfolio-manager.fr-FR.json
+curl https://x402.wtf/solana-portfolio-manager.fr-FR.json
 ```
 
 ---
@@ -79,7 +101,7 @@ GET /agents-manifest.json
 ```
 
 ```bash
-curl https://clawd.click/agents-manifest.json | jq '.stats'
+curl https://x402.wtf/agents-manifest.json | jq '.stats'
 ```
 
 ---
@@ -89,7 +111,7 @@ curl https://clawd.click/agents-manifest.json | jq '.stats'
 List all agents registered at the hub, including externally-hosted agents discovered via A2A and agents minted as MPL Core assets on Solana.
 
 ```text
-GET https://www.x402.wtf/api/agents/hosted
+GET https://x402.wtf/api/agents/hosted
 ```
 
 Returns:
@@ -99,8 +121,8 @@ Returns:
   "agents": [
     {
       "identifier": "solana-portfolio-manager",
-      "homepage": "https://www.x402.wtf/agents/solana-portfolio-manager",
-      "a2a": "https://www.x402.wtf/api/agents/a2a",
+      "homepage": "https://x402.wtf/agents/solana-portfolio-manager",
+      "a2a": "https://x402.wtf/api/agents/a2a",
       "source": "repo",
       "onchainAddress": null
     },
@@ -122,11 +144,13 @@ Returns:
 Send a message to any hub agent. Supports JSON-RPC over HTTP.
 
 ```text
-POST https://www.x402.wtf/api/agents/a2a
+POST https://x402.wtf/api/agents/a2a
 ```
 
+For payment-gated A2A flows, the request catalog lives here, while the challenge / verify / settle path is implemented in [`../../solana-clawd-x402/worker/src/protocols/a2a.ts`](../../solana-clawd-x402/worker/src/protocols/a2a.ts).
+
 ```bash
-curl -X POST https://www.x402.wtf/api/agents/a2a \
+curl -X POST https://x402.wtf/api/agents/a2a \
   -H "Content-Type: application/json" \
   -d '{
     "jsonrpc": "2.0",
@@ -146,11 +170,11 @@ curl -X POST https://www.x402.wtf/api/agents/a2a \
 Fetch the canonical metadata template for minting your agent as an on-chain MPL Core asset.
 
 ```text
-GET https://www.x402.wtf/api/agents/registration-template.json
-GET https://www.x402.wtf/api/agents/nft-metadata.json?identifier=<agent-id>
+GET https://x402.wtf/api/agents/registration-template.json
+GET https://x402.wtf/api/agents/nft-metadata.json?identifier=<agent-id>
 ```
 
-Use at [/agents-mint](https://www.x402.wtf/agents-mint) — see [DEPLOYMENT.md](./DEPLOYMENT.md) for the full mint flow.
+Use at [/agents-mint](https://x402.wtf/agents-mint) — see [DEPLOYMENT.md](./DEPLOYMENT.md) for the full mint flow.
 
 ---
 
@@ -208,26 +232,26 @@ interface Agent {
 ```python
 import requests
 
-# List Solana DeFi agents
-agents = requests.get("https://clawd.click/index.json").json()
+# List Solana Solana Clawd agents
+agents = requests.get("https://x402.wtf/index.json").json()
 defi = [a for a in agents if a["meta"]["category"] == "defi"]
-print(f"Found {len(defi)} Solana DeFi agents")
+print(f"Found {len(defi)} Solana Solana Clawd agents")
 
 # Load a localized agent
-agent = requests.get("https://clawd.click/solana-portfolio-manager.es-ES.json").json()
+agent = requests.get("https://x402.wtf/solana-portfolio-manager.es-ES.json").json()
 ```
 
 ### TypeScript / Node.js
 
 ```typescript
 // Fetch all agents
-const agents = await fetch("https://clawd.click/index.json").then(r => r.json());
+const agents = await fetch("https://x402.wtf/index.json").then(r => r.json());
 
 // Filter by Solana-native tag
 const jupiterAgents = agents.filter(a => a.meta.tags.includes("jupiter"));
 
 // Send an A2A message
-const res = await fetch("https://www.x402.wtf/api/agents/a2a", {
+const res = await fetch("https://x402.wtf/api/agents/a2a", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
@@ -246,16 +270,16 @@ const res = await fetch("https://www.x402.wtf/api/agents/a2a", {
 
 ```bash
 # All agents
-curl https://clawd.click/index.json
+curl https://x402.wtf/index.json
 
 # Single agent in Chinese
-curl https://clawd.click/solana-portfolio-manager.zh-CN.json
+curl https://x402.wtf/solana-portfolio-manager.zh-CN.json
 
 # Count total agents
-curl https://clawd.click/index.json | jq 'length'
+curl https://x402.wtf/index.json | jq 'length'
 
 # Live registry (including externally-hosted)
-curl https://www.x402.wtf/api/agents/hosted | jq '.agents[].identifier'
+curl https://x402.wtf/api/agents/hosted | jq '.agents[].identifier'
 ```
 
 ---
@@ -268,7 +292,7 @@ import { useEffect, useState } from "react";
 export function AgentGallery({ category }: { category?: string }) {
   const [agents, setAgents] = useState<any[]>([]);
   useEffect(() => {
-    fetch("https://clawd.click/index.json")
+    fetch("https://x402.wtf/index.json")
       .then(r => r.json())
       .then(all => setAgents(category ? all.filter(a => a.meta.category === category) : all));
   }, [category]);
@@ -276,7 +300,7 @@ export function AgentGallery({ category }: { category?: string }) {
   return (
     <div className="grid grid-cols-3 gap-4">
       {agents.map(a => (
-        <a key={a.identifier} href={`https://www.x402.wtf/agents/${a.identifier}`}>
+        <a key={a.identifier} href={`https://x402.wtf/agents/${a.identifier}`}>
           <div className="p-4 rounded-xl border">
             <div className="text-3xl">{a.meta.avatar}</div>
             <h3>{a.meta.title}</h3>
@@ -300,7 +324,7 @@ Plug the hub into Clawd Desktop, Cursor, or ClawdOS via Streamable HTTP:
   "mcpServers": {
     "openclawd-agents": {
       "type": "http",
-      "url": "https://modelcontextprotocol.name/mcp/solana-clawd-agents"
+      "url": "https://modelcontextprotocol.name/mcp/solana-clawd agents"
     }
   }
 }
@@ -312,7 +336,7 @@ Exposed tools (subset): `get_price`, `get_market_overview`, `get_trending`, `get
 
 ## Rate Limits
 
-- **Static CDN** (`clawd.click`): No rate limit. Cached via GitHub Pages / Cloudflare.
+- **Static CDN** (`x402.wtf`): No rate limit. Cached via GitHub Pages / Cloudflare.
 - **Dynamic hub** (`x402.wtf`): 60 req/min per IP on public endpoints; higher for authenticated clients.
 
 Recommended caching header for consumers:
@@ -327,7 +351,7 @@ Cache-Control: public, max-age=3600
 
 ```javascript
 // Works from any origin
-fetch("https://clawd.click/index.json")
+fetch("https://x402.wtf/index.json")
   .then(r => r.json())
   .then(console.log);
 ```
@@ -341,7 +365,7 @@ Hub endpoints (`/api/agents/*`) require `Origin` to be in the allow-list — add
 ```javascript
 async function safeLoadAgent(identifier) {
   try {
-    const res = await fetch(`https://clawd.click/${identifier}.json`);
+    const res = await fetch(`https://x402.wtf/${identifier}.json`);
     if (!res.ok) throw new Error(`Agent not found: ${identifier}`);
     return await res.json();
   } catch (err) {
@@ -385,11 +409,11 @@ See [CHANGELOG.md](../CHANGELOG.md) for version history, new agents, and schema 
 
 ## Support
 
-- **Repo**: <https://github.com/x402agent/solana-clawd>
-- **Issues**: <https://github.com/x402agent/solana-clawd/issues>
-- **Hub**: <https://www.x402.wtf/agents>
-- **Registry**: <https://www.x402.wtf/agents-registry>
-- **Mint**: <https://www.x402.wtf/agents-mint>
+- **Repo**: <https://github.com/clawdsolana/OpenClawd>
+- **Issues**: <https://github.com/clawdsolana/OpenClawd/issues>
+- **Hub**: <https://x402.wtf/agents>
+- **Registry**: <https://x402.wtf/agents-registry>
+- **Mint**: <https://x402.wtf/agents-mint>
 - **Contributing**: see [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ---

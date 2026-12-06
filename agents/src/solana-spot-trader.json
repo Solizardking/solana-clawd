@@ -14,9 +14,7 @@
       "spot-trading",
       "execution",
       "slippage",
-      "optimization",
-      "clawd",
-      "solana-clawd"
+      "optimization"
     ],
     "title": "Spot Trading Optimizer"
   },

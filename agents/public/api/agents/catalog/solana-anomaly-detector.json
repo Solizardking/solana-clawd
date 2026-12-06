@@ -14,9 +14,7 @@
       "anomaly-detection",
       "fraud",
       "rug-pull",
-      "manipulation",
-      "clawd",
-      "solana-clawd"
+      "manipulation"
     ],
     "title": "On-Chain Anomaly Detector"
   },

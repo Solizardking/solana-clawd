@@ -1,31 +1,8 @@
 # 🤖 Solana Clawd Agents — Hub, Catalog, and Deploy API
 
-> **134 production-ready AI agents for the Solana ecosystem — DeFi, payments, trading, governance, security, tools, analytics, research, infrastructure, NFT, and programming. The generated x402 catalog currently exposes 43 one-shot deploys, 23 featured agents, 5 templates, the REST catalog, the registry API, and the skills hub.**
+> **124 production-ready AI agents for the Solana ecosystem — trading, DeFi, NFTs, security, launches, governance, dev-tools, education, research, infrastructure, payments, and x402 flows. 1 one-shot deploy, 2 featured agents on the hub, end-to-end CLAWD Router integration, MCP install, on-chain Metaplex minting, and an 18-language RESTful JSON API.**
 
 A discoverable, self-hosting hub for Solana-native AI agents. Every agent in the [`src/`](./src/) directory is automatically indexed into a catalog ([`agents-catalog.json`](./agents-catalog.json)), served via REST and MCP, and surfaced at [x402.wtf/agents](https://x402.wtf/agents) with install / chat / mint buttons. Works with any MCP-compatible client — Clawd Desktop, Cursor, ClawdOS, Windsurf.
-
-## 🦞 Verification Layer
-
-The agent hub now sits directly on top of the new [`../attestation/README.md`](../attestation/README.md) verification surface.
-
-That layer is what turns OpenClawd from a plain JSON catalog into a trust-bearing system:
-
-- **skills** can carry formal proof hashes
-- **agents** can be born with attested identity records
-- **plugins** can be published with audit-backed attestation metadata
-- **MCP servers** can eventually advertise verified tool-surface receipts
-
-Key local verification surfaces:
-
-- [`../attestation/README.md`](../attestation/README.md)
-- [`./skills/solana-attestation-skill/`](./skills/solana-attestation-skill/)
-- [`./agent-template-attested.json`](./agent-template-attested.json)
-- [`../plugin.delivery/plugin-template-attested.json`](../plugin.delivery/plugin-template-attested.json)
-- [`./templates/solana-attestation-agent.template.json`](./templates/solana-attestation-agent.template.json)
-
-```text
-skill → proof → attestation → registry → deploy rail
-```
 
 ## 🔗 openclawd Ecosystem
 
@@ -70,18 +47,39 @@ Current layers:
 
 ## OpenClawd Agent Staking Docs
 
-Use these local references when working on Metaplex Agent staking, pay-gated agent APIs, and terminal operator flows:
+Use these repo-relative paths when working on Metaplex Agent staking, pay-gated agent APIs, and terminal operator flows:
 
-- Main app README: `/Users/8bit/Downloads/clawd-terminal/README.md`
-- Agents catalog README: `/Users/8bit/Downloads/clawd-terminal/agents/README.md`
-- Pay Agents guide: `/Users/8bit/Downloads/clawd-terminal/docs/pay-agents.md`
-- Clawd Stake program: `/Users/8bit/Downloads/clawd-terminal/programs/clawd-stake/README.md`
-- Clawd TUI README: `/Users/8bit/Downloads/clawd-terminal/clawd-tui/clawd-tui/README.md`
-- Dark Ralph TUI README: `/Users/8bit/fraud/OpenClawd/dark-ralph/README.md`
+- [Main repo README](../README.md)
+- [Agents catalog README](./README.md) — this file
+- [x402 implementation map](./docs/X402_IMPLEMENTATION.md) — how agent JSONs map to the Solana payment gateway, Worker, SDK, and vault program
+- [Solana Clawd x402 subtree](../solana-clawd-x402/README.md) — full gateway, Worker, SDK, vault, and example flows
+- [Staking protocol](../staking/README.md) — Anchor program + CLI
+- [Agent staking lock layer](../staking/programs/mpl-corenft-staking/src/lib.rs)
+- [Gateway source](../gateway/) — Telegram bot + HTTP API + agent registry
+- [Clawd TUI packages](../packages/clawd/)
 
 ---
 
-## 🆕 What's New (May 2026)
+## x402 implementation in this repo
+
+The paid-agent catalog in `agents/src/*.json` is not the whole x402 implementation by itself. The actual payment rail lives in [`../solana-clawd-x402/`](../solana-clawd-x402/README.md), and the lighter embeddable package surfaces live in:
+
+- [`../x402/`](../x402/README.md) — library package for HTTP 402 payment middleware and client helpers
+- [`../packages/agents-x402-solana/`](../packages/agents-x402-solana/README.md) — MCP/HTTP monetization wrapper
+
+Use the full subtree when you need:
+
+- protocol negotiation across `x402`, `mpp`, `ap2`, and `a2a`
+- the Cloudflare Worker gateway and facilitator
+- the Solana transaction verifier and settlement path
+- the client SDK that auto-pays and retries
+- the Anchor vault / registry program
+
+Start with [`docs/X402_IMPLEMENTATION.md`](./docs/X402_IMPLEMENTATION.md) if you are working from an agent definition and need to find the runtime code behind it.
+
+---
+
+## 🆕 What's New (April 2026)
 
 ### Full Clawd-ification pass — every agent now Solana-native
 
@@ -90,19 +88,19 @@ The whole [`src/`](./src/) library was rewritten to match the CLAWD Router + CLA
 - [`scripts/clawdify-agents.cjs`](./scripts/clawdify-agents.cjs) — upgrades a legacy agent to the Solana-native one-shot schema. Strips the bulky "CLAWD IDENTITY / OUTPUT CONTRACT" boilerplate from `config.systemRole` and replaces it with a compact **Solana-native preamble** (lamports/CU, Jito tips, deny-first signing, Clawd Router context, MPL Core mint endpoint). Sets `$schema`, `oneShot`, `featured`, `endpoints`, `homepage`, `summary`, `tokenUsage`, `createdAt`. Normalises `meta.category` to the category enum the hub renders. Wires `solana.{rpcRequirements, capabilities, metaplexSkills, programDeps, walletRequirements}` per agent profile.
 - [`scripts/patch-agents.cjs`](./scripts/patch-agents.cjs) — cosmetic pass for summary punctuation + restore `featured: true` on flagship Solana agents.
 
-Result (May 2026 generated snapshot — regenerate any time with `node build-catalog.cjs`):
+Result (April 2026 snapshot — regenerate any time with `node build-catalog.cjs`):
 
 | Stat                          | Value                |
 | ----------------------------- | -------------------- |
-| Total agents                  | **134**              |
-| One-shots (on the hub rail)   | **43**               |
-| Featured (top-of-page)        | **23**               |
-| Metaplex-enabled              | **51** in the generated catalog rollup |
-| Trading-capable (swap-execution) | **12** in the generated catalog rollup |
-| Launch-capable (Genesis / bonding curve / agent token) | **1** in the generated catalog rollup |
-| Mint-capable (Core / Bubblegum / Candy Machine) | **2** in the generated catalog rollup |
+| Total agents                  | **124**              |
+| One-shots (on the hub rail)   | **1**                |
+| Featured (top-of-page)        | **2**                |
+| Metaplex-enabled              | **42**               |
+| Trading-capable (swap-execution) | **10**            |
+| Launch-capable (Genesis / bonding curve / agent token) | **1** (Mayhem Mode) |
+| Mint-capable (Core / Bubblegum / Candy Machine) | **2** |
 | Categories                    | 11 (see below)       |
-| Templates                     | 5                    |
+| Templates                     | 0                    |
 
 - **CLAWD Router integration**: every agent exposes `endpoints.a2a` (`POST /api/agents/a2a`), `endpoints.mint-as-agent` (`POST /api/agents/mint`), and `endpoints.catalog`. CLAWD holders get priority routing acknowledged in-prompt. See [`scripts/clawdify-agents.cjs`](./scripts/clawdify-agents.cjs) for per-agent profiles.
 - **Solana-native systemRole preamble**: lamports/CU priority fees, Jito tip guidance, deny-first on signatures, "not financial advice" disclaimers baked in.
@@ -111,20 +109,55 @@ Result (May 2026 generated snapshot — regenerate any time with `node build-cat
 
 ### New this release
 
-- **Catalog + deploy flow** — [`agents-catalog.json`](./agents-catalog.json) aggregates all 134 agents with per-agent Install / Chat / Mint URLs where declared. Served via `GET /api/agents/catalog` and rendered at [/agents](https://x402.wtf/agents) with one-shot badges, featured rail, and category chips.
-- **23 featured agents** across the catalog and **43 one-shots** on the deploy rail.
-- **Template registry live** — the generated catalog now emits **5 templates** from [`templates/`](./templates/), plus a dedicated template index at [`templates/index.json`](./templates/index.json).
-- **Skills hub live** — [`skills/index.json`](./skills/index.json) now exposes the OpenClawd skill registry with formal-verification metadata and a published skill schema.
-- **Attestation layer live** — [`../attestation/README.md`](../attestation/README.md) now vendors the Solana Attestation Service and maps it onto skills, agents, plugins, and MCP server verification flows.
+- **Catalog + deploy flow** — [`agents-catalog.json`](./agents-catalog.json) aggregates all 124 agents in this checkout with per-agent Install / Chat / Mint URLs. Served via `GET /api/agents/catalog` and rendered at [/agents](https://x402.wtf/agents) with one-shot badges, featured rail, category chips, and Metaplex capability filters.
+- **2 featured agents** across the catalog. See the [Featured Rail](#-featured-rail-2-agents) table.
+- **0 reusable templates** in the current generated catalog. Template endpoints stay mounted for forward compatibility.
 - **Metaplex skill baked in** — every agent in the catalog carries capability metadata for Agent Registry, Genesis, Core, Token Metadata, Bubblegum, and Candy Machine. The hub surfaces per-agent badges so users can filter by "can launch tokens" or "can mint NFTs".
 - **Solana-native schema v1** — [`schema/clawdAgentSchema.v1.json`](./schema/clawdAgentSchema.v1.json) extends Sperax v1 with `solana.capabilities`, `solana.metaplexSkills`, `solana.programDeps`, `onchain`, `payment`, `agentToken`, `a2a`, `endpoints`, and `deploy` blocks.
 - **Author/homepage rebrand** — every agent now points at `https://x402.wtf/agents/{id}` with `clawd` + `solana` tags.
 
 ---
 
+## 🤖 CLAWD Gateway — Telegram Bot + HTTP API + Agent Registry
+
+The gateway ships with every Solana Clawd install and provides:
+
+- **Telegram bot** — `/menu`, `/wallet`, `/trade`, `/alerts`, `/price`, `/search`
+- **x402 tier gating** — $CLAWD holder tiers unlock features
+- **Full 124+ agent catalog** served over HTTP (no auth required)
+- **Birdeye real-time** price + whale trade alerts
+- **Claude-powered** natural-language trading ("buy 0.05 SOL of ...")
+- **Helius DAS** asset discovery
+
+```bash
+# Quick Start
+bash install.sh --gateway
+cd gateway && npm start
+```
+
+**Catalog API (free, no auth):**
+
+| Endpoint | Description |
+|---|---|
+| `GET /api/agents/catalog` | 124+ agents |
+| `GET /api/agents/catalog/:id` | Individual agent |
+| `GET /api/agents/registry` | Registry index |
+| `GET /api/agents/templates` | Agent scaffolds |
+| `GET /.well-known/ai-plugin.json` | ACP discovery |
+| `GET /health` | Wallet, Birdeye, uptime |
+
+**Deploy anywhere:**
+- **Fly.io:** `cd gateway && fly deploy`
+- **Vercel:** `vercel --cwd gateway`
+- **Railway:** connect repo, set build dir = `gateway`
+
+> Full integration document: [`agents/gateway.txt`](./gateway.txt)
+
+---
+
 ## ✨ Key Features
 
-- ✅ **134 Production-Ready Agents** — across DeFi, payments, trading, governance, security, tools, analytics, research, infrastructure, NFT, and programming
+- ✅ **124 Production-Ready Agents** — 1 one-shot plus the broader catalog across DeFi, payments, trading, NFTs, security, education, governance, analytics, dev-tools, research, and infrastructure
 - ✅ **CLAWD Router Native** — every agent declares its `endpoints.a2a` + `mint-as-agent` + catalog routes for [x402.wtf/agents](https://x402.wtf/agents) and [ClawdRouter-main](../ClawdRouter-main/)
 - ✅ **Metaplex Skill Native** — Agent Registry, Genesis, Core, Token Metadata, Bubblegum, Candy Machine capabilities baked into the schema
 - ✅ **18 Languages** — Automated i18n translation workflow ([Learn More →](./docs/I18N_WORKFLOW.md))
@@ -146,7 +179,7 @@ Result (May 2026 generated snapshot — regenerate any time with `node build-cat
   "mcpServers": {
     "openclawd-agents": {
       "type": "http",
-      "url": "https://modelcontextprotocol.name/mcp/solana-clawd-agents"
+      "url": "https://modelcontextprotocol.name/mcp/defi-agents"
     }
   }
 }
@@ -158,26 +191,24 @@ Result (May 2026 generated snapshot — regenerate any time with `node build-cat
 # API root
 curl https://x402.wtf/api/agents | jq .
 
-# Full catalog (134 agents, 43 one-shots, 23 featured, 5 templates)
+# Full catalog (124 agents, 1 one-shot, 0 templates, Metaplex skill index)
 curl https://x402.wtf/api/agents/catalog | jq '.stats'
 
 # Single agent as pure JSON
 curl https://x402.wtf/api/agents/catalog/solana-pumpfun-bot.json
 
-# Template index
-curl https://x402.wtf/api/agents/templates/index.json | jq '.stats'
-
-# Skills hub index
-curl https://x402.wtf/api/skills/index.json | jq '.stats'
-
-# Registry
+# Registry index
 curl https://x402.wtf/api/agents/registry | jq .
+
+# Public installs
+curl -fsSL https://x402.wtf/automation/install.sh | bash
+curl -fsSL https://backrooms.x402.wtf/enter.sh | bash
 ```
 
 ### For developers
 
 ```bash
-git clone https://github.com/x402agent/solana-clawd.git
+git clone https://github.com/clawdsolana/OpenClawd.git
 cd openclawd/agents
 bun install
 bun run format
@@ -191,75 +222,60 @@ node scripts/patch-agents.cjs     # cosmetic pass (summary + featured)
 
 ---
 
-## 🗂️ Agent Catalog
-
-The live catalog is the canonical machine-readable surface for the site:
-
-- [`agents-catalog.json`](./agents-catalog.json) — full generated agent catalog
-- [`templates/index.json`](./templates/index.json) — reusable agent template index
-- [`skills/index.json`](./skills/index.json) — OpenClawd skills hub with verification metadata
-- [`agents-manifest.json`](./agents-manifest.json) — discovery manifest for crawlers and clients
-- [`../attestation/README.md`](../attestation/README.md) — SAS-backed verification layer for skills, agents, plugins, and MCP servers
-
-Public endpoints:
-
-- `GET /api/agents/catalog`
-- `GET /api/agents/templates/index.json`
-- `GET /api/skills/index.json`
-- `GET /api/agents/registry`
-
 ## 🏷️ Categories (11)
 
 Every agent is filed into one of the valid categories the hub renders as filter chips. See `stats.byCategory` in the catalog for the live count.
 
 | Category       | Icon | Focus                                           | Count |
 | -------------- | ---- | ----------------------------------------------- | ----- |
-| **defi**       | 💰   | Yield, lending, LP, staking, perps, swaps       | 66    |
-| **payments**   | 💸   | x402, USDC rails, settlement, paid APIs         | 25    |
+| **defi**       | 💰   | Yield, lending, LP, stablecoins, ve-models      | 60    |
+| **payments**   | 💳   | x402, payment gateways, settlement, paid APIs   | 25    |
 | **trading**    | 📈   | Routing, alpha, airdrops, memecoins             | 8     |
-| **security**   | 🛡️   | Risk scoring, audits, wallet safety             | 8     |
-| **education**  | 📚   | Onboarding and explainers                       | 6     |
-| **analytics**  | 📊   | Dashboards, trackers, portfolio analytics       | 11    |
-| **research**   | 🔎   | Web and market research                         | 1     |
+| **analytics**  | 📊   | Portfolios, treasuries, revenue, whales, unlocks | 11    |
+| **security**   | 🛡️   | Risk scoring, audits, liquidation, MEV, wallets | 8     |
+| **education**  | 📚   | Onboarding, yield math, staking, L1-vs-L2       | 3     |
+| **dev-tools**  | 🛠️   | Priority-fee math, SDK expertise, dashboards, paid API tooling | 3     |
 | **governance** | 🗳️   | Realms, proposals, delegation                   | 2     |
-| **infrastructure** | 🏗️ | Attestation, runtime, platform services      | 1     |
-| **dev-tools**  | 🛠️   | Developer and operator tooling                  | 4     |
-| **nft**        | 🎨   | NFT tooling and launch surfaces                 | 2     |
+| **nft**        | 🎨   | MPL Core launches, NFT liquidity                | 2     |
+| **research**   | 🔎   | Web research, crawl, and sourced summaries      | 1     |
+| **infrastructure** | 🏗️ | Domains, identity, IPFS, DNSLink, service rails | 1     |
 
 ---
 
-## ⭐ Featured Rail
+## ⭐ Featured Rail (2 agents)
 
-These surface at the top of [x402.wtf/agents](https://x402.wtf/agents). They are generated directly from `agents-catalog.json`.
+These surface at the top of [x402.wtf/agents](https://x402.wtf/agents).
 
 | Agent | Avatar | Category | Purpose |
 | ----- | ------ | -------- | ------- |
-| [Solana PumpFun Bot](./src/solana-pumpfun-bot.json) | 🚀 | defi | Pump.fun launch and trading automation surface imported from ClawdBrowser. |
-| [Solana Vulcan Clawd Autonomous Perps](./src/solana-vulcan-clawd-autonomous-perps.json) | 🦞 | trading | Phoenix/Vulcan perps automation surface for autonomous trading workflows. |
+| [Solana Pump.fun Bot](./src/solana-pumpfun-bot.json) | 🚀 | trading | One-shot Pump.fun launch and trading workflow |
+| [Solana Vulcan CLAWD Autonomous Perps](./src/solana-vulcan-clawd-autonomous-perps.json) | 🦞 | defi | Phoenix/Vulcan autonomous perpetuals operator |
 
 ---
 
-## 🎯 Full One-Shot Rail
+## 🎯 Full One-Shot Rail (1 agent)
 
-Any agent with `oneShot: true` surfaces on the `/agents` deploy rail. The current generated catalog exposes **43 one-shots**.
+Any agent with `oneShot: true` surfaces on the `/agents` deploy rail.
+
+`solana-pumpfun-bot`
 
 ---
 
 ## 🧩 Templates
 
-The generated snapshot emits **5 templates**:
+The current generated catalog reports `totalTemplates: 0`. Template routes remain reserved for future agent scaffolds.
 
-- `defi-analyst`
-- `firecrawl-researcher`
-- `screener`
-- `solana-attestation-agent`
-- `trading-agent`
+Use via the hub UI (`/agents/mint?fromTemplate=<id>`) or programmatically:
+
+```bash
+curl https://x402.wtf/api/agents/templates/trading-agent.json
+```
 
 ---
 
 ## 🎨 Metaplex Skill Coverage
 
-Schema-backed agents may declare Metaplex capabilities via `solana.metaplexSkills`. The hub renders these as badges; the runtime uses them to scope delegated asset-signer permissions on minted agents. The current generated catalog rollup reports **51 Metaplex-enabled agents**.
+Every schema-backed agent in the catalog declares Metaplex capabilities via `solana.metaplexSkills`. The hub renders these as badges; the runtime uses them to scope delegated asset-signer permissions on minted agents. 50 agents currently carry at minimum `agent-registry` so they are mintable as CLAWD on-chain agents.
 
 | Program | Skill ID | What it unlocks |
 | ------- | -------- | --------------- |
@@ -295,7 +311,7 @@ Or add the hosted MCP endpoint:
 
 ## 🌍 Multi-Language Support
 
-All generated agent indexes are cataloged for 18-language distribution:
+All 124 agents are cataloged for 18-language distribution:
 
 🇺🇸 English・🇨🇳 简体中文・🇹🇼 繁體中文・🇯🇵 日本語・🇰🇷 한국어・🇩🇪 Deutsch・🇫🇷 Français・🇪🇸 Español・🇷🇺 Русский・🇸🇦 العربية・🇵🇹 Português・🇮🇹 Italiano・🇳🇱 Nederlands・🇵🇱 Polski・🇻🇳 Tiếng Việt・🇹🇷 Türkçe・🇸🇪 Svenska・🇮🇩 Bahasa Indonesia
 
@@ -303,23 +319,17 @@ All generated agent indexes are cataloged for 18-language distribution:
 
 ## 🛠️ API Reference
 
-### Catalog + single agent / registry endpoints
+### Catalog + single agent / template endpoints (dynamic)
 
 ```bash
-# API root
-GET  https://x402.wtf/api/agents
-
 # Full catalog
 GET  https://x402.wtf/api/agents/catalog
 
 # Single agent as raw JSON
 GET  https://x402.wtf/api/agents/catalog/{identifier}.json
 
-# Generated registry
-GET  https://x402.wtf/api/agents/registry
-
-# Template route reserved; current generated snapshot emits 0 templates
-# GET  https://x402.wtf/api/agents/templates/{templateId}.json
+# Single template
+GET  https://x402.wtf/api/agents/templates/{templateId}.json
 
 # Hosted agent registry (includes externally-registered A2A agents)
 GET  https://x402.wtf/api/agents/hosted
@@ -331,14 +341,14 @@ POST https://x402.wtf/api/agents/a2a
 POST https://x402.wtf/api/agents/mint
 ```
 
-### Static CDN endpoints (localized, cached)
+### Static API Endpoints
 
 ```bash
-GET https://clawd.click/index.json
-GET https://clawd.click/{agent-id}.json
-GET https://clawd.click/{agent-id}.{locale}.json
-GET https://clawd.click/index.{locale}.json
-GET https://clawd.click/agents-manifest.json
+GET https://x402.wtf/api/agents
+GET https://x402.wtf/api/agents/catalog
+GET https://x402.wtf/api/agents/catalog/{agent-id}.json
+GET https://x402.wtf/api/agents/registry
+GET https://x402.wtf/api/agents/registry/{agent-id}.json
 ```
 
 ### Quick Integration
@@ -566,13 +576,13 @@ curl -X POST https://x402.wtf/api/agents/a2a \
 
 ## 📊 Catalog Stats (Live)
 
-Regenerate any time with `node build-catalog.cjs`. Current snapshot (May 2026):
+Regenerate any time with `node build-catalog.cjs`. Current snapshot (April 2026):
 
-- **124 agents** across 9 categories
+- **124 agents** across 11 categories
 - **1 one-shot** surfaced on `/agents`
 - **2 featured** in the top-of-page rail
-- **0 Metaplex-enabled** in the generated catalog rollup
-- **0 trading-capable** in the generated catalog rollup
+- **42 Metaplex-enabled**
+- **10 trading-capable** with `swap-execution`
 - **0 reusable templates**
 - **18 languages** via automated translation
 - **Launch-capable** (Genesis / bonding curve / agent token): `stats.launchCapableAgents`
@@ -582,7 +592,7 @@ Regenerate any time with `node build-catalog.cjs`. Current snapshot (May 2026):
 
 ## 🔗 Projects Building with Solana Clawd Agents
 
-- **ClawdOS** — [Application Branch](https://github.com/x402agent/solana-clawd/tree/clawdos)
+- **ClawdOS** — [Application Branch](https://github.com/clawdsolana/OpenClawd/tree/clawdos)
 - **CLAWD Terminal** — the parent repo hosting this hub + server + client
 - **CLAWD Router** — [ClawdRouter-main/](../ClawdRouter-main/) powers agent dispatch with tier/holder-aware routing
 - **CLAWD × Pump.fun** — payment-gated agent rails via `@pump-fun/agent-payments-sdk`
@@ -604,7 +614,7 @@ The Solana Clawd Agents hub is also published over MCP [Streamable HTTP](https:/
 **Endpoint:**
 
 ```text
-https://modelcontextprotocol.name/mcp/solana-clawd-agents
+https://modelcontextprotocol.name/mcp/defi-agents
 ```
 
 ### Available MCP Tools (10)
@@ -627,7 +637,7 @@ https://modelcontextprotocol.name/mcp/solana-clawd-agents
 **Get crypto prices:**
 
 ```bash
-curl -X POST https://modelcontextprotocol.name/mcp/solana-clawd-agents \
+curl -X POST https://modelcontextprotocol.name/mcp/defi-agents \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_price","arguments":{"ids":"solana,jupiter-exchange-solana","vs_currencies":"usd"}}}'
 ```
@@ -635,7 +645,7 @@ curl -X POST https://modelcontextprotocol.name/mcp/solana-clawd-agents \
 **List all tools:**
 
 ```bash
-curl -X POST https://modelcontextprotocol.name/mcp/solana-clawd-agents \
+curl -X POST https://modelcontextprotocol.name/mcp/defi-agents \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
@@ -657,5 +667,5 @@ Tracked here so they don't get lost between sessions.
 - **Per-agent Metaplex capability badges on `/agents` cards.** Schema + catalog data is ready; the AgentCatalog component renders a category chip row but not yet Metaplex badges.
 - **Delegated asset-signer scoping.** Once an agent is minted, `solana.capabilities` should gate which instructions the asset-signer PDA is allowed to sign via the MPL Core Execute hook.
 - **A2A streaming.** The hub's A2A endpoint is JSON-RPC over HTTP; SSE streaming for agent-to-agent dialogue is queued.
-- **Template variable UI.** Template JSON is currently not emitted; when `templates/*.template.json` returns, the mint page should render a form per variable instead of requiring users to edit JSON.
+- **Template variable UI.** Re-enable structured `variables[]` rendering if templates are added back to the generated catalog.
 - **Router holder-tier priority.** CLAWD Router honours holder tiers in its `ClawRouteConfig`; next step is wiring priority fee + Jito tip defaults into per-tier presets on the agent deploy flow.

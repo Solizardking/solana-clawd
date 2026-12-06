@@ -78,9 +78,7 @@
       "routing",
       "providers",
       "pay",
-      "openclawd",
-      "clawd",
-      "solana-clawd"
+      "openclawd"
     ],
     "title": "x402 Provider Catalog Agent"
   },

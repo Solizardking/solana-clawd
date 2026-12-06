@@ -1,107 +1,158 @@
 {
-  "version": 1,
-  "source": "programs",
-  "programs": [
-    {
-      "slug": "agent-minter",
-      "kind": "anchor-program",
-      "programId": "agnmDKzZkv63sRhPFvm3iWpxaopgTRcohXA6CSYSXvQ",
-      "path": "programs/agent-minter",
-      "readme": "programs/agent-minter/README.md",
-      "purpose": "LLM-backed agent token minter that mints MAR1O rewards from oracle callback JSON.",
-      "instructions": ["initialize", "interact_agent", "callback_from_agent"],
-      "status": "mapped"
+  "version": "0.2.0",
+  "updatedAt": "2026-05-16T17:00:00Z",
+  "network": "mainnet",
+  "programs": {
+    "clawd-protocol": {
+      "name": "Clawd Protocol",
+      "programId": "CLAWDpRoToCoLv1pRoGRaM111111111111111111111",
+      "network": "devnet",
+      "language": "rust",
+      "framework": "anchor-0.31",
+      "description": "Adaptive bonding curves, Token2022 pTokens, vault mechanics, sentiment engine, and agent capability bitmask",
+      "source": "packages/clawd-protocol/programs/clawd-protocol",
+      "features": [
+        "bonding-curves",
+        "p-token",
+        "token2022",
+        "vault",
+        "sentiment",
+        "agent-capabilities"
+      ]
     },
-    {
-      "slug": "clawd-stake",
-      "kind": "anchor-program",
-      "programId": "5bp3bDnWYdjiYyB99XWWi6h8ga2wnB1TxuRUb4VNJrTn",
-      "path": "programs/clawd-stake",
-      "readme": "programs/clawd-stake/README.md",
-      "purpose": "CLAWD reward and fee-share staking protocol for Metaplex Agent assets.",
-      "instructions": ["initialize_pool", "update_pool", "stake", "unstake", "claim_rewards", "deposit_gacha_fees"],
-      "status": "documented"
+    "p-token-launchpad": {
+      "name": "P-Token Launchpad",
+      "language": "rust",
+      "framework": "anchor",
+      "source": "programs/p-token-launchpad",
+      "description": "Agent token launches: constant-product curves, PDA registry, fee distribution, DEX graduation",
+      "features": [
+        "bonding-curves",
+        "agent-registry",
+        "agent-token-binding",
+        "fee-distribution",
+        "dex-graduation"
+      ]
     },
-    {
-      "slug": "client",
-      "kind": "typescript-sdk",
-      "programId": null,
-      "path": "programs/client",
-      "readme": "programs/client/README.md",
-      "purpose": "Typed client exports for SolanaOS AI inference and ORE integrations.",
-      "instructions": [],
-      "status": "mapped"
+    "solana-gpt-oracle": {
+      "name": "Solana GPT Oracle",
+      "language": "rust",
+      "source": "agents/solana-gpt-oracle",
+      "description": "On-chain LLM oracle: watches interaction accounts, calls LLM, submits callback responses",
+      "features": [
+        "llm-oracle",
+        "callback",
+        "on-chain-ai"
+      ]
     },
-    {
-      "slug": "llm_oracle",
-      "kind": "offchain-worker",
-      "programId": null,
-      "path": "programs/llm_oracle",
-      "readme": "programs/llm_oracle/README.md",
-      "purpose": "Rust worker that listens for oracle interactions, calls an LLM, and submits callbacks.",
-      "instructions": [],
-      "status": "mapped"
+    "dynamic-bonding-curve": {
+      "name": "Dynamic Bonding Curve",
+      "programId": "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN",
+      "network": "devnet",
+      "language": "rust",
+      "framework": "anchor",
+      "source": "dynamic-bonding-curve-main",
+      "description": "Dynamic AMM bonding curves with Meteora DLMM migration",
+      "features": [
+        "dynamic-curves",
+        "meteora-migration",
+        "virtual-pools"
+      ]
     },
-    {
-      "slug": "mpl-corenft-staking",
-      "kind": "anchor-program",
-      "programId": "7AFH2R2vAowRbYxLJnS5eRazZxQyHcMD9VTJKEFsjpdZ",
-      "path": "programs/mpl-corenft-staking",
-      "readme": "programs/mpl-corenft-staking/README.md",
-      "purpose": "Lightweight Metaplex Core agent staking registry.",
-      "instructions": ["initialize", "stake_agent", "unstake_agent"],
-      "status": "documented"
-    },
-    {
-      "slug": "mpl-token-metadata-main",
-      "kind": "upstream-reference",
-      "programId": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
-      "path": "programs/mpl-token-metadata-main",
-      "readme": "programs/mpl-token-metadata-main/README.md",
-      "purpose": "Metaplex Token Metadata reference used by mint and launch flows.",
-      "instructions": [],
-      "status": "upstream"
-    },
-    {
-      "slug": "solana-ai-inference",
-      "kind": "anchor-program",
-      "programId": "3xFBRCtk5hxeLWzHvwyDg2B67RHoA9JFTKmHPzzccBVc",
-      "path": "programs/solana-ai-inference",
-      "readme": "programs/solana-ai-inference/README.md",
-      "purpose": "On-chain AI inference market with model registry, requests, validation, staking, and DNA records.",
-      "instructions": ["initialize_protocol", "set_paused", "propose_admin", "accept_admin", "update_protocol_fee", "initialize_model", "update_model", "finalize_training", "submit_data", "rate_data", "request_inference", "submit_inference_result", "fail_inference", "stake_tokens", "request_unstake", "execute_unstake", "register_validator", "slash_validator", "record_dna_generation"],
-      "status": "workspace-member"
-    },
-    {
-      "slug": "solana-contracts",
-      "kind": "typescript-builder",
-      "programId": "TLaunDAP1sZks8dGmcNWHxdAgzMuiYzKg87mfjHRFzM",
-      "path": "programs/solana-contracts",
-      "readme": "programs/solana-contracts/README.md",
-      "purpose": "TypeScript transaction builders for token launchpad flows.",
-      "instructions": ["InitializeLaunchpad", "CreateTokenLaunch", "FundTokenLaunch", "CreateLiquidityPool", "UpdateLaunchParameters", "StartTokenTrading", "ExecuteTrade", "ClaimLaunchProceeds", "CloseTokenLaunch"],
-      "status": "demo"
-    },
-    {
-      "slug": "solana-gpt-oracle",
-      "kind": "anchor-program",
-      "programId": "LLMrieZMpbJFwN52WgmBNMxYojrpRVYXdC1RCweEbab",
-      "path": "programs/solana-gpt-oracle",
-      "readme": "programs/solana-gpt-oracle/README.md",
-      "purpose": "On-chain LLM context, interaction, and callback router.",
-      "instructions": ["initialize", "create_llm_context", "interact_with_llm", "callback_from_llm", "callback_from_oracle", "delegate_interaction"],
-      "status": "mapped"
-    },
-    {
-      "slug": "token-launcher",
-      "kind": "anchor-program",
-      "programId": "funvWGBmpr8N7pTNqpxkWPgWnQbL3Yr5vzCHNJT2YkL",
-      "path": "programs/token-launcher",
-      "readme": "programs/token-launcher/README.md",
-      "purpose": "Anchor token launchpad for SPL mint creation and Metaplex metadata.",
-      "instructions": ["initialize", "launch_token"],
-      "status": "template"
+    "metaplex-agent-registry": {
+      "name": "Metaplex Agent Registry",
+      "programId": "TBD",
+      "network": "mainnet",
+      "description": "Metaplex agent identity registration and management",
+      "features": [
+        "agent-identity",
+        "core-assets",
+        "asset-signer"
+      ]
     }
-  ]
+  },
+  "agents": {
+    "deep-clawd": {
+      "name": "Deep Clawd",
+      "type": "trading-agent",
+      "model": "deepseek-v4",
+      "routing": "dFlow",
+      "source": "deep-clawd/",
+      "description": "DeepSeek V4 trading agent with dFlow routing across OODA phases"
+    },
+    "clawd-router": {
+      "name": "ClawdRouter",
+      "type": "model-router",
+      "source": "clawdrouter/",
+      "description": "Model routing and agent economics"
+    },
+    "dark-ralph": {
+      "name": "Dark Ralph OODA",
+      "type": "ooda-loop",
+      "source": "ooda/",
+      "description": "Observe-orient-decide-act loop and trading lab"
+    }
+  },
+  "tokens": {
+    "CLAWD": {
+      "symbol": "CLAWD",
+      "mint": "8cHzQHUS2s2h8TzCmfqPKYiM4dSt4roa3n7MyRLApump",
+      "decimals": 6,
+      "network": "mainnet",
+      "type": "pump-fun",
+      "website": "https://x402.wtf",
+      "social": {
+        "x": "@clawddevs",
+        "telegram": "t.me/clawdtoken"
+      }
+    },
+    "USDC": {
+      "symbol": "USDC",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6,
+      "network": "mainnet",
+      "type": "spl"
+    }
+  },
+  "p-tokens": [],
+  "infrastructure": {
+    "hermes-x402": {
+      "name": "HERMES x402",
+      "type": "payment-rail",
+      "description": "HTTP 402 machine payments, pay.sh-style confidential settlement, A2A task flow, Solana USDC rails"
+    },
+    "mcp-orchestrator": {
+      "name": "MCP Orchestrator",
+      "type": "c2-plane",
+      "description": "73 tools, 14 resources, 13 prompts — pay-per-use tool dispatch, session metering, Leviathan bridge"
+    },
+    "clawd-memory": {
+      "name": "Clawd Memory",
+      "type": "agent-brain",
+      "description": "Local-first agent brain: markdown vault, Solana/OODA metadata, deterministic recall, Mnemosyne SQLite substrate"
+    }
+  },
+  "stackMap": {
+    "hermes-terminal": "tui/",
+    "leviathan-runtime": "leviathan/",
+    "x402-rails": "x402/",
+    "deep-clawd": "deep-clawd/",
+    "dark-ralph-ooda": "ooda/",
+    "clawd-router": "clawdrouter/",
+    "clawd-memory-vault": "llm-wiki-tang/",
+    "mnemosyne-brain": "MemeBRain/",
+    "llm-oracle": "llm_oracle/",
+    "percolator-ops": "llm_oracle/percolator-cli-master/",
+    "pinocchio-support": "pinocchio/",
+    "program-workspace": "programs/",
+    "p-token-explorer": "scripts/ptoken-explorer.mjs",
+    "p-token-launchpad": "programs/p-token-launchpad/",
+    "risk-engine": "docs/risk-engine-spec.md",
+    "mcp-orchestrator": "MCP/",
+    "browser-bridge": "chrome-extension/",
+    "agent-wallet": "packages/agentwallet/",
+    "openclawd-assembly": "openclawd/",
+    "automation": "automation/",
+    "openclawd-framework": "openclawd-framework/"
+  }
 }
-

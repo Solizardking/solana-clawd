@@ -5,6 +5,7 @@ dotenv.config();
 
 const STEEL_API_KEY = process.env.STEEL_API_KEY?.trim() ?? "";
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY?.trim() ?? "";
+const FIRECRAWL_API_KEY = process.env.FIRECRAWL_API_KEY?.trim() ?? "";
 const TASK = process.env.TASK?.trim() ?? "Go to steel.dev and summarize the latest news";
 const OPENAI_MODEL = process.env.OPENAI_MODEL?.trim() ?? "gpt-5.5";
 
@@ -103,52 +104,125 @@ function mapActionToSteel(action: ParsedAction): SteelAction {
   }
 }
 
+/**
+ * Parse one JSON object string into a ParsedAction.
+ * Returns null if the object doesn't map to a recognized action.
+ */
+function parseSingleObject(obj: Record<string, unknown>): ParsedAction | null {
+  if (typeof obj.final === "string") return { kind: "final", message: obj.final };
+  if (typeof obj.message === "string" && obj.done === true) return { kind: "final", message: obj.message };
+
+  const action = (obj.action ?? obj) as Record<string, unknown>;
+  const type = String(action.type ?? "").toLowerCase();
+
+  if (type === "move") return { kind: "move", x: Number(action.x), y: Number(action.y) };
+  if (type === "click") {
+    return {
+      kind: "click",
+      x: Number(action.x),
+      y: Number(action.y),
+      button: typeof action.button === "string" ? (action.button as "left" | "right" | "middle") : "left",
+      numClicks: typeof action.num_clicks === "number" ? action.num_clicks : 1,
+    };
+  }
+  if (type === "double_click" || type === "doubleclick") {
+    return { kind: "double_click", x: Number(action.x), y: Number(action.y) };
+  }
+  if (type === "scroll") {
+    return {
+      kind: "scroll",
+      x: typeof action.x === "number" ? action.x : undefined,
+      y: typeof action.y === "number" ? action.y : undefined,
+      deltaX: typeof action.delta_x === "number" ? action.delta_x : 0,
+      deltaY: typeof action.delta_y === "number" ? action.delta_y : 500,
+    };
+  }
+  if (type === "type") return { kind: "type", text: String(action.text ?? "") };
+  if (type === "keypress") {
+    if (Array.isArray(action.keys)) return { kind: "keypress", keys: action.keys.map((k) => String(k)) };
+    if (typeof action.keys === "string") return { kind: "keypress", keys: action.keys.split("+").map((k) => k.trim()) };
+  }
+  if (type === "wait") return { kind: "wait", ms: typeof action.ms === "number" ? action.ms : 1000 };
+  if (type === "screenshot") return { kind: "screenshot" };
+
+  return null;
+}
+
+/**
+ * Split a string containing multiple bare JSON objects (e.g., {action...},{final...})
+ * into individual JSON strings. Handles nested braces/strings.
+ */
+function splitJSONObjects(raw: string): string[] {
+  const results: string[] = [];
+  let depth = 0;
+  let inString = false;
+  let escape = false;
+  let start = -1;
+
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i];
+
+    if (escape) {
+      escape = false;
+      continue;
+    }
+    if (ch === "\\" && inString) {
+      escape = true;
+      continue;
+    }
+    if (ch === '"' && !escape) {
+      inString = !inString;
+      continue;
+    }
+    if (inString) continue;
+
+    if (ch === "{") {
+      if (depth === 0) start = i;
+      depth++;
+    } else if (ch === "}") {
+      depth--;
+      if (depth === 0 && start >= 0) {
+        results.push(raw.slice(start, i + 1));
+        start = -1;
+      }
+    }
+  }
+
+  // If we have a trailing partial, try to include it
+  if (depth > 0 && start >= 0) {
+    results.push(raw.slice(start));
+  }
+
+  return results;
+}
+
 function parseActionFromText(text: string): ParsedAction | null {
   const clean = text.trim();
 
   const fenced = clean.match(/```(?:json)?\s*([\s\S]*?)```/i);
   const candidate = fenced?.[1]?.trim() ?? clean;
 
+  // Try parsing as a single JSON object first
   try {
     const parsed = JSON.parse(candidate) as Record<string, unknown>;
-
-    if (typeof parsed.final === "string") return { kind: "final", message: parsed.final };
-    if (typeof parsed.message === "string" && parsed.done === true) return { kind: "final", message: parsed.message };
-
-    const action = (parsed.action ?? parsed) as Record<string, unknown>;
-    const type = String(action.type ?? "").toLowerCase();
-
-    if (type === "move") return { kind: "move", x: Number(action.x), y: Number(action.y) };
-    if (type === "click") {
-      return {
-        kind: "click",
-        x: Number(action.x),
-        y: Number(action.y),
-        button: typeof action.button === "string" ? (action.button as "left" | "right" | "middle") : "left",
-        numClicks: typeof action.num_clicks === "number" ? action.num_clicks : 1,
-      };
-    }
-    if (type === "double_click" || type === "doubleclick") {
-      return { kind: "double_click", x: Number(action.x), y: Number(action.y) };
-    }
-    if (type === "scroll") {
-      return {
-        kind: "scroll",
-        x: typeof action.x === "number" ? action.x : undefined,
-        y: typeof action.y === "number" ? action.y : undefined,
-        deltaX: typeof action.delta_x === "number" ? action.delta_x : 0,
-        deltaY: typeof action.delta_y === "number" ? action.delta_y : 500,
-      };
-    }
-    if (type === "type") return { kind: "type", text: String(action.text ?? "") };
-    if (type === "keypress") {
-      if (Array.isArray(action.keys)) return { kind: "keypress", keys: action.keys.map((k) => String(k)) };
-      if (typeof action.keys === "string") return { kind: "keypress", keys: action.keys.split("+").map((k) => k.trim()) };
-    }
-    if (type === "wait") return { kind: "wait", ms: typeof action.ms === "number" ? action.ms : 1000 };
-    if (type === "screenshot") return { kind: "screenshot" };
+    const result = parseSingleObject(parsed);
+    if (result) return result;
   } catch {
-    // Ignore parse failures and fall through
+    // Not a single valid JSON object — try splitting into multiple objects
+  }
+
+  // The model may return multiple bare JSON objects, e.g.:
+  //   {"action":{"type":"type","text":"hello"}},{"final":"done"}
+  const objects = splitJSONObjects(candidate);
+
+  for (const objStr of objects) {
+    try {
+      const parsed = JSON.parse(objStr) as Record<string, unknown>;
+      const result = parseSingleObject(parsed);
+      if (result) return result;
+    } catch {
+      // Skip unparseable fragments
+    }
   }
 
   return null;

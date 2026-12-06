@@ -15,9 +15,7 @@
       "defi",
       "farming",
       "staking",
-      "optimization",
-      "clawd",
-      "solana-clawd"
+      "optimization"
     ],
     "title": "DeFi Yield Optimizer"
   },

@@ -15,9 +15,7 @@
       "self-managing",
       "adaptive",
       "agent",
-      "ai-trading",
-      "clawd",
-      "solana-clawd"
+      "ai-trading"
     ],
     "title": "Autonomous Trading Agent"
   },

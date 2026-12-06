@@ -15,9 +15,7 @@
       "drift",
       "zeta",
       "leverage",
-      "futures",
-      "clawd",
-      "solana-clawd"
+      "futures"
     ],
     "title": "Perpetuals Trading Strategist"
   },

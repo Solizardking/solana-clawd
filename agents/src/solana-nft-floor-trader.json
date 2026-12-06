@@ -15,9 +15,7 @@
       "floor-price",
       "magic-eden",
       "tensor",
-      "trading",
-      "clawd",
-      "solana-clawd"
+      "trading"
     ],
     "title": "NFT Floor Price Trader"
   },

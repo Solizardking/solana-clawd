@@ -79,9 +79,7 @@
       "ops",
       "treasury",
       "reconciliation",
-      "payments",
-      "clawd",
-      "solana-clawd"
+      "payments"
     ],
     "title": "NemoClawd Settlement Ops"
   },

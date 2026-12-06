@@ -15,9 +15,7 @@
       "signals",
       "aggregation",
       "trade-ideas",
-      "ranking",
-      "clawd",
-      "solana-clawd"
+      "ranking"
     ],
     "title": "Alpha Signal Aggregator"
   },

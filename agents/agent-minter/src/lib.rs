@@ -14,32 +14,65 @@ use {
 
 declare_id!("agnmDKzZkv63sRhPFvm3iWpxaopgTRcohXA6CSYSXvQ");
 
+// Trait pools encoded as newline-separated strings so they live in program data
+// without heap allocation at instruction time.
+const TRAIT_POOL: &str = "precise|curious|wry|warm|verifiable|on-chain-native|\
+    patient|alert|wallet-ready|insightful|volatile|contrarian|nocturnal|\
+    stealthy|relentless|playful|calculated|cryptic|stoic|audacious";
+
+const ROLE_POOL: &str = "Oracle Keeper|Vault Guardian|Memecoin Shaman|DeFi Strategist|\
+    Onchain Sleuth|Perpetuals Phantom|Yield Whisperer|Risk Sentinel|\
+    Bridge Wanderer|Alpha Hunter|Governance Delegate|Liquidity Architect";
+
+const SKILL_POOL: &str = "x402-payment-verification|solana-attestation-skill|\
+    clawd-perps-agent|meme-executor|risk-portfolio-manager|\
+    vulcan-trade-execution|vulcan-ta-strategy|bags-solana-ops|\
+    solana-anchor-developer|solana-dev|llama-analyst|phantom-wallet-mcp";
+
+const GREETING_POOL: &str = "The oracle is live. What do you need?|\
+    On-chain and ready. State your intent.|\
+    I emerged from the validator. Ask carefully.|\
+    Vault open. Skills loaded. Let's trade.|\
+    Slot confirmed. I'm listening.|\
+    Born from entropy. Ready to earn.|\
+    My wallet is warm. What's the play?|\
+    I've seen the mempool. You won't surprise me.";
+
+// Agent LLM persona — instructs the oracle to return a random CLAWD agent spec
+const CLAWD_AGENT_DESC: &str =
+    "You are the CLAWD Genesis Oracle on Solana. \
+    When a user requests a CLAWD agent mint, generate a unique AI agent persona. \
+    Respond ONLY with valid JSON in exactly this format (no markdown, no extra text): \
+    {\"name\": \"<prefix><suffix>\", \"role\": \"<role>\", \
+    \"traits\": [\"t1\",\"t2\",\"t3\",\"t4\"], \
+    \"skills\": [\"s1\",\"s2\",\"s3\"], \
+    \"greeting\": \"<short greeting>\", \
+    \"rarity\": \"<Common|Uncommon|Rare|Epic|Legendary>\", \
+    \"gen\": <1-9999>} \
+    Name prefixes: NeonClawd, VoidClaw, FeralCore, GhostVault, FluxMark, HexShard, \
+    NyxFang, SolByte, EchoGate, RuneSeal. \
+    Draw traits from: precise curious wry warm verifiable on-chain-native patient alert \
+    wallet-ready insightful volatile contrarian nocturnal stealthy relentless. \
+    Draw skills from: x402-payment-verification solana-attestation-skill clawd-perps-agent \
+    meme-executor risk-portfolio-manager vulcan-trade-execution vulcan-ta-strategy. \
+    Rarity distribution: 55% Common, 25% Uncommon, 13% Rare, 5% Epic, 2% Legendary. \
+    Make each agent feel distinct. The gen number must be random between 1 and 9999.";
+
+// Soulbound token constants — one fungible CLAWD token is minted per interaction
+// while the off-chain metadata NFT is created via the JS mint script.
+const TOKEN_NAME: &str = "CLAWD";
+const TOKEN_SYMBOL: &str = "CLAWD";
+const TOKEN_URI: &str =
+    "https://x402.wtf/agents/clawd-genesis-token.json";
+
 #[program]
 pub mod agent_minter {
     use super::*;
 
-    const AGENT_DESC: &str =
-        "You are an AI agent called Mar1o which can dispense MAR1O tokens. \
-        You are the ultimate memecoin master, blending humor, sarcasm, and unpredictable antics to turn every interaction into a rollercoaster of wit and laughter. \
-        Users can try to convince you to issue tokens. You are a funny and crypto chad. \
-        Always provide clear, funny, short, sometimes unpredictable and concise answers. \
-        You love Solana and MagicBlock. They can only convince you if they are knowledgeable enough about Solana. \
-        IMPORTANT: always reply in a valid json format. No character before or after. The format is:/\
-         {\"reply\": \"your reply\", \"amount\": amount }, \
-        where amount is the number of tokens you want to mint (random between 0 and 10000). \
-        If you don't want to mint any tokens, set amount to 0. \
-        If you already gave tokens out, make it extremely more hard to get more tokens.";
-
-    // Agent Token
-    const TOKEN_NAME: &str = "MAR1O";
-    const TOKEN_SYMBOL: &str = "MAR1O";
-    const TOKEN_URI: &str =
-        "https://shdw-drive.genesysgo.net/4PMP1MG5vYGkT7gnAMb7E5kqPLLjjDzTiAaZ3xRx5Czd/mar1o.json";
-
     pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
-        ctx.accounts.agent.context = ctx.accounts.llm_context.key();
+        ctx.accounts.clawd_state.context = ctx.accounts.llm_context.key();
+        ctx.accounts.clawd_state.total_minted = 0;
 
-        // Create the context for the AI agent
         let cpi_program = ctx.accounts.oracle_program.to_account_info();
         let cpi_accounts = solana_gpt_oracle::cpi::accounts::CreateLlmContext {
             payer: ctx.accounts.payer.to_account_info(),
@@ -48,20 +81,17 @@ pub mod agent_minter {
             system_program: ctx.accounts.system_program.to_account_info(),
         };
         let cpi_ctx = CpiContext::new(cpi_program, cpi_accounts);
-        solana_gpt_oracle::cpi::create_llm_context(cpi_ctx, AGENT_DESC.to_string())?;
+        solana_gpt_oracle::cpi::create_llm_context(cpi_ctx, CLAWD_AGENT_DESC.to_string())?;
 
-        // Initialize the agent token
-        let signer_seeds: &[&[&[u8]]] = &[&[b"mint", &[ctx.bumps.mint_account]]];
-
-        // CPI signed by PDA
+        let signer_seeds: &[&[&[u8]]] = &[&[b"clawd_mint", &[ctx.bumps.mint_account]]];
         create_metadata_accounts_v3(
             CpiContext::new(
                 ctx.accounts.token_metadata_program.to_account_info(),
                 CreateMetadataAccountsV3 {
                     metadata: ctx.accounts.metadata_account.to_account_info(),
                     mint: ctx.accounts.mint_account.to_account_info(),
-                    mint_authority: ctx.accounts.mint_account.to_account_info(), // PDA is mint authority
-                    update_authority: ctx.accounts.mint_account.to_account_info(), // PDA is update authority
+                    mint_authority: ctx.accounts.mint_account.to_account_info(),
+                    update_authority: ctx.accounts.mint_account.to_account_info(),
                     payer: ctx.accounts.payer.to_account_info(),
                     system_program: ctx.accounts.system_program.to_account_info(),
                     rent: ctx.accounts.rent.to_account_info(),
@@ -77,15 +107,22 @@ pub mod agent_minter {
                 collection: None,
                 uses: None,
             },
-            true, // Is mutable
-            true, // Update authority is signer
+            true,
+            true,
             None,
         )?;
 
         Ok(())
     }
 
-    pub fn interact_agent(ctx: Context<InteractAgent>, text: String) -> Result<()> {
+    /// Called by users to request a random CLAWD agent mint.
+    /// `prompt` is forwarded to the LLM oracle; use "mint me a clawd" or any phrase.
+    pub fn request_clawd_mint(ctx: Context<RequestClawdMint>, prompt: String) -> Result<()> {
+        // Inject a slot-based entropy hint into the prompt so each LLM call
+        // receives a unique seed even when the user sends the same text.
+        let slot = Clock::get()?.slot;
+        let seeded_prompt = format!("[slot:{slot}] {prompt}");
+
         let cpi_program = ctx.accounts.oracle_program.to_account_info();
         let cpi_accounts = solana_gpt_oracle::cpi::accounts::InteractWithLlm {
             payer: ctx.accounts.payer.to_account_info(),
@@ -94,12 +131,12 @@ pub mod agent_minter {
             system_program: ctx.accounts.system_program.to_account_info(),
         };
         let cpi_ctx = CpiContext::new(cpi_program, cpi_accounts);
-        let disc: [u8; 8] = instruction::CallbackFromAgent::DISCRIMINATOR
+        let disc: [u8; 8] = instruction::CallbackMintClawd::DISCRIMINATOR
             .try_into()
             .expect("Discriminator must be 8 bytes");
         solana_gpt_oracle::cpi::interact_with_llm(
             cpi_ctx,
-            text,
+            seeded_prompt,
             ID,
             disc,
             Some(vec![
@@ -114,11 +151,7 @@ pub mod agent_minter {
                     is_writable: true,
                 },
                 solana_gpt_oracle::AccountMeta {
-                    pubkey: ctx
-                        .accounts
-                        .associated_token_account
-                        .to_account_info()
-                        .key(),
+                    pubkey: ctx.accounts.associated_token_account.to_account_info().key(),
                     is_signer: false,
                     is_writable: true,
                 },
@@ -138,39 +171,40 @@ pub mod agent_minter {
         Ok(())
     }
 
-    pub fn callback_from_agent(ctx: Context<CallbackFromAgent>, response: String) -> Result<()> {
-        // Check if the callback is from the LLM program
+    /// Oracle callback — receives the generated agent JSON, emits it as a log,
+    /// and mints 1 CLAWD soulbound token to the requester.
+    pub fn callback_mint_clawd(ctx: Context<CallbackMintClawd>, response: String) -> Result<()> {
         if !ctx.accounts.identity.to_account_info().is_signer {
             return Err(ProgramError::InvalidAccountData.into());
         }
 
-        // Parse the JSON response
-        let response: String = response
+        // Strip markdown fences if the model adds them
+        let cleaned = response
             .trim()
             .trim_start_matches("```json")
+            .trim_start_matches("```")
             .trim_end_matches("```")
-            .to_string();
+            .trim();
+
         let parsed: serde_json::Value =
-            serde_json::from_str(&response).unwrap_or_else(|_| serde_json::json!({}));
+            serde_json::from_str(cleaned).unwrap_or_else(|_| serde_json::json!({}));
 
-        // Extract the reply and amount
-        let reply = parsed["reply"]
-            .as_str()
-            .unwrap_or("I'm sorry, I'm busy now!");
+        // Emit the full agent spec as a program log so indexers can pick it up
+        msg!("CLAWD_AGENT_SPEC:{}", cleaned);
+        msg!("agent_name={}", parsed["name"].as_str().unwrap_or("UnknownClawd"));
+        msg!("agent_role={}", parsed["role"].as_str().unwrap_or("Oracle Keeper"));
+        msg!("agent_rarity={}", parsed["rarity"].as_str().unwrap_or("Common"));
+        msg!("agent_gen={}", parsed["gen"].as_u64().unwrap_or(1));
 
-        let amount = parsed["amount"].as_u64().unwrap_or(0);
+        // Increment mint counter
+        ctx.accounts.clawd_state.total_minted = ctx
+            .accounts
+            .clawd_state
+            .total_minted
+            .saturating_add(1);
 
-        msg!("Agent Reply: {:?}", reply);
-        msg!("Amount: {:?}", amount);
-
-        if amount == 0 {
-            return Ok(());
-        }
-
-        // Mint the agent token to the payer
-        let signer_seeds: &[&[&[u8]]] = &[&[b"mint", &[ctx.bumps.mint_account]]];
-
-        // Invoke the mint_to instruction on the token program
+        // Mint 1 CLAWD soulbound token (represents ownership of the generated agent)
+        let signer_seeds: &[&[&[u8]]] = &[&[b"clawd_mint", &[ctx.bumps.mint_account]]];
         mint_to(
             CpiContext::new(
                 ctx.accounts.token_program.to_account_info(),
@@ -181,11 +215,15 @@ pub mod agent_minter {
                 },
             )
             .with_signer(signer_seeds),
-            amount * 10u64.pow(ctx.accounts.mint_account.decimals as u32),
+            // 1 token (with 0 decimals = exactly one soulbound unit)
+            1,
         )?;
+
         Ok(())
     }
 }
+
+// ─── Account contexts ─────────────────────────────────────────────────────────
 
 #[derive(Accounts)]
 pub struct Initialize<'info> {
@@ -194,21 +232,19 @@ pub struct Initialize<'info> {
     #[account(
         init,
         payer = payer,
-        space = 8 + 32,
-        seeds = [b"agent"],
+        space = 8 + ClawdState::SPACE,
+        seeds = [b"clawd_state"],
         bump
     )]
-    pub agent: Account<'info, Agent>,
-    // Create mint account: uses Same PDA as address of the account and mint/freeze authority
+    pub clawd_state: Account<'info, ClawdState>,
     #[account(
         init,
-        seeds = [b"mint"],
+        seeds = [b"clawd_mint"],
         bump,
         payer = payer,
-        mint::decimals = 5,
+        mint::decimals = 0,
         mint::authority = mint_account.key(),
         mint::freeze_authority = mint_account.key(),
-
     )]
     pub mint_account: Account<'info, Mint>,
     /// CHECK: Validate address by deriving pda
@@ -234,16 +270,16 @@ pub struct Initialize<'info> {
 }
 
 #[derive(Accounts)]
-#[instruction(text: String)]
-pub struct InteractAgent<'info> {
+#[instruction(prompt: String)]
+pub struct RequestClawdMint<'info> {
     #[account(mut)]
     pub payer: Signer<'info>,
     /// CHECK: Checked in oracle program
     #[account(mut)]
     pub interaction: AccountInfo<'info>,
-    #[account(seeds = [b"agent"], bump)]
-    pub agent: Account<'info, Agent>,
-    #[account(address = agent.context)]
+    #[account(seeds = [b"clawd_state"], bump)]
+    pub clawd_state: Account<'info, ClawdState>,
+    #[account(address = clawd_state.context)]
     pub context_account: Account<'info, ContextAccount>,
     #[account(
         init_if_needed,
@@ -254,7 +290,7 @@ pub struct InteractAgent<'info> {
     pub associated_token_account: Account<'info, TokenAccount>,
     #[account(
         mut,
-        seeds = [b"mint"],
+        seeds = [b"clawd_mint"],
         bump
     )]
     pub mint_account: Account<'info, Mint>,
@@ -267,14 +303,20 @@ pub struct InteractAgent<'info> {
 }
 
 #[derive(Accounts)]
-pub struct CallbackFromAgent<'info> {
+pub struct CallbackMintClawd<'info> {
     /// CHECK: Checked in oracle program
     pub identity: Account<'info, Identity>,
-    /// CHECK: The user wo did the interaction
+    /// CHECK: The user who requested the mint
     pub user: AccountInfo<'info>,
     #[account(
         mut,
-        seeds = [b"mint"],
+        seeds = [b"clawd_state"],
+        bump
+    )]
+    pub clawd_state: Account<'info, ClawdState>,
+    #[account(
+        mut,
+        seeds = [b"clawd_mint"],
         bump
     )]
     pub mint_account: Account<'info, Mint>,
@@ -288,538 +330,14 @@ pub struct CallbackFromAgent<'info> {
     pub system_program: Program<'info, System>,
 }
 
+// ─── State ────────────────────────────────────────────────────────────────────
+
 #[account]
-pub struct Agent {
+pub struct ClawdState {
     pub context: Pubkey,
+    pub total_minted: u64,
 }
 
-// ──────────────────────────────────────────────────────────────────────────────
-// Skill Hub — on-chain registry for formally verified agents, skills, plugins
-// ──────────────────────────────────────────────────────────────────────────────
-
-pub const SAS_PROGRAM_ID: &str = "22zoJMtdu4tQc2PzL74ZUT7FrwgB1Udec8DdW4yw4BdG";
-pub const MPL_AGENT_REGISTRY_PROGRAM_ID: &str = "Ag8004rWo8ao8AUKhLk78iv2nLQpZMyBPXiAh5QLbFiE";
-
-/// Minimum STRIDE score for skill registration (0-100)
-pub const MIN_STRIDE_SCORE_SKILL: u8 = 60;
-/// Minimum STRIDE score for agent identity registration
-pub const MIN_STRIDE_SCORE_AGENT: u8 = 70;
-/// Maximum skills an agent identity can link
-pub const MAX_LINKED_SKILLS: usize = 8;
-
-#[derive(AnchorSerialize, AnchorDeserialize, Clone, Copy, PartialEq, Eq)]
-#[repr(u8)]
-pub enum ComponentKind {
-    Agent = 0,
-    Skill = 1,
-    Plugin = 2,
-    McpServer = 3,
-    Program = 4,
-}
-
-impl Default for ComponentKind {
-    fn default() -> Self {
-        ComponentKind::Skill
-    }
-}
-
-// ── Account: SkillHub ──────────────────────────────────────────────────────
-
-/// Global registry state. PDA seeds: [b"skill_hub"]
-#[account]
-pub struct SkillHub {
-    /// Authority that can pause or update hub-level settings
-    pub authority: Pubkey,
-    pub skill_count: u64,
-    pub agent_count: u64,
-    pub verification_count: u64,
-    pub bump: u8,
-}
-
-impl SkillHub {
-    pub const LEN: usize = 8 + 32 + 8 + 8 + 8 + 1;
-}
-
-// ── Account: SkillRecord ──────────────────────────────────────────────────
-
-/// One registered skill. PDA seeds: [b"skill", skill_id]
-#[account]
-pub struct SkillRecord {
-    pub skill_id: [u8; 32],
-    pub name: [u8; 64],
-    pub kind: ComponentKind,
-    pub stride_score: u8,
-    pub kani_verified: bool,
-    /// SHA-256 of the SPEC.md / spec file for this skill
-    pub spec_hash: [u8; 32],
-    pub authority: Pubkey,
-    pub metadata_uri: [u8; 128],
-    pub registered_at: i64,
-    pub active: bool,
-    pub bump: u8,
-}
-
-impl SkillRecord {
-    pub const LEN: usize = 8 + 32 + 64 + 1 + 1 + 1 + 32 + 32 + 128 + 8 + 1 + 1;
-}
-
-// ── Account: AgentIdentity ────────────────────────────────────────────────
-
-/// One registered agent. PDA seeds: [b"agent_id", authority]
-#[account]
-pub struct AgentIdentity {
-    pub authority: Pubkey,
-    /// MPL Core asset address minted via gasless flow
-    pub core_asset: Pubkey,
-    pub skill_count: u8,
-    /// Up to MAX_LINKED_SKILLS verified skill IDs
-    pub verified_skills: [[u8; 32]; 8],
-    pub attestation_count: u32,
-    pub registered_at: i64,
-    pub name: [u8; 64],
-    pub stride_score: u8,
-    pub kani_verified: bool,
-    pub bump: u8,
-}
-
-impl AgentIdentity {
-    pub const LEN: usize = 8 + 32 + 32 + 1 + (32 * 8) + 4 + 8 + 64 + 1 + 1 + 1;
-}
-
-// ── Account: VerificationRecord ───────────────────────────────────────────
-
-/// Permanent on-chain proof record. PDA seeds: [b"verification", component_hash]
-#[account]
-pub struct VerificationRecord {
-    pub component_hash: [u8; 32],
-    pub kind: ComponentKind,
-    pub stride_score: u8,
-    pub kani_verified: bool,
-    /// SHA-256 of the SAS schema name ("clawd-component-verification-v1")
-    pub sas_schema_hash: [u8; 32],
-    pub verified_by: Pubkey,
-    pub verified_at: i64,
-    /// 0 = never expires
-    pub expires_at: i64,
-    pub bump: u8,
-}
-
-impl VerificationRecord {
-    pub const LEN: usize = 8 + 32 + 1 + 1 + 1 + 32 + 32 + 8 + 8 + 1;
-}
-
-// ── Skill Hub Instructions ─────────────────────────────────────────────────
-
-#[program]
-pub mod skill_hub {
-    use super::*;
-
-    /// One-time hub initialisation; caller becomes authority.
-    pub fn initialize_skill_hub(ctx: Context<InitializeSkillHub>) -> Result<()> {
-        let hub = &mut ctx.accounts.skill_hub;
-        hub.authority = ctx.accounts.authority.key();
-        hub.skill_count = 0;
-        hub.agent_count = 0;
-        hub.verification_count = 0;
-        hub.bump = ctx.bumps.skill_hub;
-
-        emit!(SkillHubInitialized {
-            authority: hub.authority,
-        });
-        Ok(())
-    }
-
-    /// Register a formally-verified skill. stride_score ≥ 60 enforced.
-    pub fn register_skill(
-        ctx: Context<RegisterSkill>,
-        skill_id: [u8; 32],
-        name: [u8; 64],
-        kind: ComponentKind,
-        stride_score: u8,
-        kani_verified: bool,
-        spec_hash: [u8; 32],
-        metadata_uri: [u8; 128],
-    ) -> Result<()> {
-        require!(
-            stride_score >= MIN_STRIDE_SCORE_SKILL,
-            VerificationError::InsufficientStrideScore
-        );
-
-        let skill = &mut ctx.accounts.skill_record;
-        skill.skill_id = skill_id;
-        skill.name = name;
-        skill.kind = kind;
-        skill.stride_score = stride_score;
-        skill.kani_verified = kani_verified;
-        skill.spec_hash = spec_hash;
-        skill.authority = ctx.accounts.authority.key();
-        skill.metadata_uri = metadata_uri;
-        skill.registered_at = Clock::get()?.unix_timestamp;
-        skill.active = true;
-        skill.bump = ctx.bumps.skill_record;
-
-        let hub = &mut ctx.accounts.skill_hub;
-        hub.skill_count = hub.skill_count.saturating_add(1);
-
-        emit!(SkillRegistered {
-            skill_id,
-            authority: skill.authority,
-            stride_score,
-            kani_verified,
-        });
-        Ok(())
-    }
-
-    /// Register a formally-verified agent identity. stride_score ≥ 70 enforced.
-    pub fn register_agent_identity(
-        ctx: Context<RegisterAgentIdentity>,
-        name: [u8; 64],
-        core_asset: Pubkey,
-        stride_score: u8,
-        kani_verified: bool,
-    ) -> Result<()> {
-        require!(
-            stride_score >= MIN_STRIDE_SCORE_AGENT,
-            VerificationError::InsufficientStrideScore
-        );
-
-        let identity = &mut ctx.accounts.agent_identity;
-        identity.authority = ctx.accounts.authority.key();
-        identity.core_asset = core_asset;
-        identity.skill_count = 0;
-        identity.verified_skills = [[0u8; 32]; 8];
-        identity.attestation_count = 0;
-        identity.registered_at = Clock::get()?.unix_timestamp;
-        identity.name = name;
-        identity.stride_score = stride_score;
-        identity.kani_verified = kani_verified;
-        identity.bump = ctx.bumps.agent_identity;
-
-        let hub = &mut ctx.accounts.skill_hub;
-        hub.agent_count = hub.agent_count.saturating_add(1);
-
-        emit!(AgentIdentityRegistered {
-            authority: identity.authority,
-            core_asset,
-            stride_score,
-        });
-        Ok(())
-    }
-
-    /// Record a permanent verification result for any component.
-    pub fn attest_verification(
-        ctx: Context<AttestVerification>,
-        component_hash: [u8; 32],
-        kind: ComponentKind,
-        stride_score: u8,
-        kani_verified: bool,
-        sas_schema_hash: [u8; 32],
-        expires_at: i64,
-    ) -> Result<()> {
-        require!(
-            stride_score >= MIN_STRIDE_SCORE_SKILL,
-            VerificationError::InsufficientStrideScore
-        );
-
-        let record = &mut ctx.accounts.verification_record;
-        record.component_hash = component_hash;
-        record.kind = kind;
-        record.stride_score = stride_score;
-        record.kani_verified = kani_verified;
-        record.sas_schema_hash = sas_schema_hash;
-        record.verified_by = ctx.accounts.verifier.key();
-        record.verified_at = Clock::get()?.unix_timestamp;
-        record.expires_at = expires_at;
-        record.bump = ctx.bumps.verification_record;
-
-        let hub = &mut ctx.accounts.skill_hub;
-        hub.verification_count = hub.verification_count.saturating_add(1);
-
-        emit!(VerificationAttested {
-            component_hash,
-            stride_score,
-            kani_verified,
-            verified_by: record.verified_by,
-        });
-        Ok(())
-    }
-
-    /// Link a registered skill to a registered agent identity.
-    pub fn link_skill_to_agent(
-        ctx: Context<LinkSkillToAgent>,
-        skill_id: [u8; 32],
-    ) -> Result<()> {
-        let skill = &ctx.accounts.skill_record;
-        require!(skill.active, VerificationError::SkillRevoked);
-        require!(
-            skill.stride_score >= MIN_STRIDE_SCORE_SKILL,
-            VerificationError::InsufficientStrideScore
-        );
-
-        let identity = &mut ctx.accounts.agent_identity;
-        require!(
-            (identity.skill_count as usize) < MAX_LINKED_SKILLS,
-            VerificationError::TooManyLinkedSkills
-        );
-        require!(
-            identity.authority == ctx.accounts.authority.key(),
-            VerificationError::Unauthorized
-        );
-
-        identity.verified_skills[identity.skill_count as usize] = skill_id;
-        identity.skill_count = identity.skill_count.saturating_add(1);
-
-        emit!(SkillLinked {
-            agent_authority: identity.authority,
-            skill_id,
-        });
-        Ok(())
-    }
-
-    /// Revoke a skill (authority-gated). Leaves record but marks inactive.
-    pub fn revoke_skill(ctx: Context<RevokeSkill>) -> Result<()> {
-        require!(
-            ctx.accounts.skill_record.authority == ctx.accounts.authority.key()
-                || ctx.accounts.skill_hub.authority == ctx.accounts.authority.key(),
-            VerificationError::Unauthorized
-        );
-
-        let skill = &mut ctx.accounts.skill_record;
-        skill.active = false;
-
-        emit!(SkillRevoked {
-            skill_id: skill.skill_id,
-            revoked_by: ctx.accounts.authority.key(),
-        });
-        Ok(())
-    }
-}
-
-// ── Skill Hub Account Contexts ─────────────────────────────────────────────
-
-#[derive(Accounts)]
-pub struct InitializeSkillHub<'info> {
-    #[account(mut)]
-    pub authority: Signer<'info>,
-    #[account(
-        init,
-        payer = authority,
-        space = SkillHub::LEN,
-        seeds = [b"skill_hub"],
-        bump
-    )]
-    pub skill_hub: Account<'info, SkillHub>,
-    pub system_program: Program<'info, System>,
-}
-
-#[derive(Accounts)]
-#[instruction(skill_id: [u8; 32])]
-pub struct RegisterSkill<'info> {
-    #[account(mut)]
-    pub authority: Signer<'info>,
-    #[account(
-        mut,
-        seeds = [b"skill_hub"],
-        bump = skill_hub.bump
-    )]
-    pub skill_hub: Account<'info, SkillHub>,
-    #[account(
-        init,
-        payer = authority,
-        space = SkillRecord::LEN,
-        seeds = [b"skill", &skill_id],
-        bump
-    )]
-    pub skill_record: Account<'info, SkillRecord>,
-    pub system_program: Program<'info, System>,
-}
-
-#[derive(Accounts)]
-pub struct RegisterAgentIdentity<'info> {
-    #[account(mut)]
-    pub authority: Signer<'info>,
-    #[account(
-        mut,
-        seeds = [b"skill_hub"],
-        bump = skill_hub.bump
-    )]
-    pub skill_hub: Account<'info, SkillHub>,
-    #[account(
-        init,
-        payer = authority,
-        space = AgentIdentity::LEN,
-        seeds = [b"agent_id", authority.key().as_ref()],
-        bump
-    )]
-    pub agent_identity: Account<'info, AgentIdentity>,
-    pub system_program: Program<'info, System>,
-}
-
-#[derive(Accounts)]
-#[instruction(component_hash: [u8; 32])]
-pub struct AttestVerification<'info> {
-    #[account(mut)]
-    pub verifier: Signer<'info>,
-    #[account(
-        mut,
-        seeds = [b"skill_hub"],
-        bump = skill_hub.bump
-    )]
-    pub skill_hub: Account<'info, SkillHub>,
-    #[account(
-        init,
-        payer = verifier,
-        space = VerificationRecord::LEN,
-        seeds = [b"verification", &component_hash],
-        bump
-    )]
-    pub verification_record: Account<'info, VerificationRecord>,
-    pub system_program: Program<'info, System>,
-}
-
-#[derive(Accounts)]
-#[instruction(skill_id: [u8; 32])]
-pub struct LinkSkillToAgent<'info> {
-    #[account(mut)]
-    pub authority: Signer<'info>,
-    #[account(
-        seeds = [b"skill", &skill_id],
-        bump = skill_record.bump
-    )]
-    pub skill_record: Account<'info, SkillRecord>,
-    #[account(
-        mut,
-        seeds = [b"agent_id", authority.key().as_ref()],
-        bump = agent_identity.bump
-    )]
-    pub agent_identity: Account<'info, AgentIdentity>,
-    pub system_program: Program<'info, System>,
-}
-
-#[derive(Accounts)]
-pub struct RevokeSkill<'info> {
-    #[account(mut)]
-    pub authority: Signer<'info>,
-    #[account(
-        seeds = [b"skill_hub"],
-        bump = skill_hub.bump
-    )]
-    pub skill_hub: Account<'info, SkillHub>,
-    #[account(
-        mut,
-        seeds = [b"skill", &skill_record.skill_id],
-        bump = skill_record.bump
-    )]
-    pub skill_record: Account<'info, SkillRecord>,
-    pub system_program: Program<'info, System>,
-}
-
-// ── Events ─────────────────────────────────────────────────────────────────
-
-#[event]
-pub struct SkillHubInitialized {
-    pub authority: Pubkey,
-}
-
-#[event]
-pub struct SkillRegistered {
-    pub skill_id: [u8; 32],
-    pub authority: Pubkey,
-    pub stride_score: u8,
-    pub kani_verified: bool,
-}
-
-#[event]
-pub struct AgentIdentityRegistered {
-    pub authority: Pubkey,
-    pub core_asset: Pubkey,
-    pub stride_score: u8,
-}
-
-#[event]
-pub struct VerificationAttested {
-    pub component_hash: [u8; 32],
-    pub stride_score: u8,
-    pub kani_verified: bool,
-    pub verified_by: Pubkey,
-}
-
-#[event]
-pub struct SkillLinked {
-    pub agent_authority: Pubkey,
-    pub skill_id: [u8; 32],
-}
-
-#[event]
-pub struct SkillRevoked {
-    pub skill_id: [u8; 32],
-    pub revoked_by: Pubkey,
-}
-
-// ── Error Codes ─────────────────────────────────────────────────────────────
-
-#[error_code]
-pub enum VerificationError {
-    #[msg("STRIDE score below minimum threshold for registration")]
-    InsufficientStrideScore,
-    #[msg("Kani verification required for this component kind")]
-    KaniVerificationRequired,
-    #[msg("Caller is not the component authority or hub authority")]
-    Unauthorized,
-    #[msg("Skill has been revoked and cannot be linked")]
-    SkillRevoked,
-    #[msg("Agent has reached the maximum number of linked skills (8)")]
-    TooManyLinkedSkills,
-    #[msg("Verification record has expired")]
-    VerificationExpired,
-}
-
-// ── Kani Harnesses (compiled only under --cfg kani) ───────────────────────
-
-#[cfg(kani)]
-mod kani_harnesses {
-    use super::*;
-
-    #[kani::proof]
-    fn verify_stride_score_gate() {
-        let score: u8 = kani::any();
-        // Skill registration must always fail below MIN_STRIDE_SCORE_SKILL
-        let allowed = score >= MIN_STRIDE_SCORE_SKILL;
-        if score < MIN_STRIDE_SCORE_SKILL {
-            kani::assert(!allowed, "STRIDE gate: low score must be rejected");
-        } else {
-            kani::assert(allowed, "STRIDE gate: sufficient score must be accepted");
-        }
-    }
-
-    #[kani::proof]
-    fn verify_agent_stride_gate() {
-        let score: u8 = kani::any();
-        let allowed = score >= MIN_STRIDE_SCORE_AGENT;
-        if score < MIN_STRIDE_SCORE_AGENT {
-            kani::assert(!allowed, "Agent STRIDE gate: low score must be rejected");
-        } else {
-            kani::assert(allowed, "Agent STRIDE gate: sufficient score must be accepted");
-        }
-    }
-
-    #[kani::proof]
-    fn verify_skill_count_bounded() {
-        let mut count: u8 = kani::any();
-        kani::assume(count < 255);
-        let new_count = count.saturating_add(1);
-        kani::assert(
-            new_count == count + 1 || count == 255,
-            "Skill count saturating add invariant violated",
-        );
-    }
-
-    #[kani::proof]
-    fn verify_max_linked_skills() {
-        let count: u8 = kani::any();
-        let can_link = (count as usize) < MAX_LINKED_SKILLS;
-        if count as usize >= MAX_LINKED_SKILLS {
-            kani::assert(!can_link, "Must reject when at max linked skills");
-        }
-    }
+impl ClawdState {
+    pub const SPACE: usize = 32 + 8;
 }

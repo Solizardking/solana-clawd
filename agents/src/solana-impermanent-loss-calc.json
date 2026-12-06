@@ -14,9 +14,7 @@
       "impermanent-loss",
       "liquidity",
       "amm",
-      "concentrated",
-      "clawd",
-      "solana-clawd"
+      "concentrated"
     ],
     "title": "Impermanent Loss Calculator"
   },

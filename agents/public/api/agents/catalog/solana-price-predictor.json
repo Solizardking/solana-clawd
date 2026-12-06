@@ -15,9 +15,7 @@
       "prediction",
       "lstm",
       "transformer",
-      "price",
-      "clawd",
-      "solana-clawd"
+      "price"
     ],
     "title": "ML Price Prediction Engine"
   },

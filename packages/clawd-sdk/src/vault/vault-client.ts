@@ -193,12 +193,16 @@ export async function fetchVaultState(
   const r16 = () => { const v = d.readUInt16LE(o); o += 2; return v; };
   const rOpt = <T>(read: () => T): T | undefined => { const has = d.readUInt8(o); o += 1; return has ? read() : undefined; };
 
-  return {
-    baseMint: rk(),
-    dbcPool: rk(),
-    agentBinding: rOpt(rk),
-    vaultTokenAccount: rk(),
-    feeReserveAccount: rk(),
+  const _baseMint = rk();
+  const _dbcPool = rk();
+  const _agentBinding = rOpt(rk);
+  const _vaultTokenAccount = rk();
+  const _feeReserveAccount = rk();
+  const base: VaultState = {
+    baseMint: _baseMint,
+    dbcPool: _dbcPool,
+    vaultTokenAccount: _vaultTokenAccount,
+    feeReserveAccount: _feeReserveAccount,
     inflationReserveAmount: r64(),
     totalLocked: r64(),
     totalConvictionScore: r128(),
@@ -213,6 +217,7 @@ export async function fetchVaultState(
     epochDurationSlots: r64(),
     epochBurnRateBps: r16(),
   };
+  return _agentBinding !== undefined ? { ...base, agentBinding: _agentBinding } : base;
 }
 
 export async function fetchLockPosition(
@@ -233,14 +238,23 @@ export async function fetchLockPosition(
   const rOpt8 = () => { const has = d.readUInt8(o); o += 1; return has ? r8() : undefined; };
   const lockTypeMap = ["time", "milestone", "hybrid", "conviction"] as const;
 
-  return {
-    owner: rk(),
-    vault: rk(),
-    lockedAmount: r64(),
-    lockType: lockTypeMap[r8()] ?? "time",
-    lockedAtSlot: r64(),
-    unlockSlot: rOpt64(),
-    milestoneIndex: rOpt8(),
-    isUnlocked: r8() === 1,
+  const _owner = rk();
+  const _vault = rk();
+  const _lockedAmount = r64();
+  const _lockType = lockTypeMap[r8()] ?? "time";
+  const _lockedAtSlot = r64();
+  const _unlockSlot = rOpt64();
+  const _milestoneIndex = rOpt8();
+  const _isUnlocked = r8() === 1;
+
+  const base: LockPosition = {
+    owner: _owner,
+    vault: _vault,
+    lockedAmount: _lockedAmount,
+    lockType: _lockType,
+    lockedAtSlot: _lockedAtSlot,
+    isUnlocked: _isUnlocked,
   };
+  const withUnlock = _unlockSlot !== undefined ? { ...base, unlockSlot: _unlockSlot } : base;
+  return _milestoneIndex !== undefined ? { ...withUnlock, milestoneIndex: _milestoneIndex } : withUnlock;
 }

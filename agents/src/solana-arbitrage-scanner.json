@@ -14,9 +14,7 @@
       "arbitrage",
       "cross-dex",
       "profit",
-      "scanner",
-      "clawd",
-      "solana-clawd"
+      "scanner"
     ],
     "title": "Cross-DEX Arbitrage Scanner"
   },

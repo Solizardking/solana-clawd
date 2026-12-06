@@ -15,9 +15,7 @@
       "options",
       "greeks",
       "risk",
-      "modeling",
-      "clawd",
-      "solana-clawd"
+      "modeling"
     ],
     "title": "Volatility Surface Modeler"
   },

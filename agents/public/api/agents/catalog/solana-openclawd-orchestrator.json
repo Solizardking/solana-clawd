@@ -86,9 +86,7 @@
       "orchestration",
       "multi-agent",
       "x402",
-      "payments",
-      "clawd",
-      "solana-clawd"
+      "payments"
     ],
     "title": "OpenClawd Fleet Orchestrator"
   },

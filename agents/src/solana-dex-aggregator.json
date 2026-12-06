@@ -15,9 +15,7 @@
       "dex",
       "jupiter",
       "trading",
-      "swap",
-      "clawd",
-      "solana-clawd"
+      "swap"
     ],
     "title": "Solana DEX Aggregator"
   },

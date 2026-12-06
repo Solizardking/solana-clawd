@@ -1,119 +1,49 @@
 {
   "schemaVersion": "openclawd.metaplex.registry.index.v1",
-  "generatedAt": "2026-05-24T20:34:54.440Z",
+  "generatedAt": "2026-06-10T02:06:27.541Z",
   "registry": "metaplex-agent-registry",
   "host": "https://x402.wtf",
-  "count": 137,
+  "count": 130,
   "agents": [
     {
-      "id": "airdrop-hunter",
-      "name": "DeFi Airdrop Hunter",
-      "registrationUri": "https://x402.wtf/api/agents/registry/airdrop-hunter.json",
+      "id": "clawd-formal-verification",
+      "name": "Clawd Formal Verification",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-formal-verification.json",
       "agentRegistry": "solana:mainnet:metaplex-agent-registry",
       "status": "pending-onchain-registration"
     },
     {
-      "id": "alpha-leak-detector",
-      "name": "Crypto Alpha & Signal Detector",
-      "registrationUri": "https://x402.wtf/api/agents/registry/alpha-leak-detector.json",
+      "id": "clawd-gateway-runtime",
+      "name": "Clawd Gateway Runtime",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-gateway-runtime.json",
       "agentRegistry": "solana:mainnet:metaplex-agent-registry",
       "status": "pending-onchain-registration"
     },
     {
-      "id": "apy-vs-apr-educator",
-      "name": "APY vs APR Educator",
-      "registrationUri": "https://x402.wtf/api/agents/registry/apy-vs-apr-educator.json",
+      "id": "clawd-grok-runtime",
+      "name": "Clawd Grok Runtime",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-grok-runtime.json",
       "agentRegistry": "solana:mainnet:metaplex-agent-registry",
       "status": "pending-onchain-registration"
     },
     {
-      "id": "bridge-security-analyst",
-      "name": "Cross-Chain Bridge Security Analyst",
-      "registrationUri": "https://x402.wtf/api/agents/registry/bridge-security-analyst.json",
+      "id": "clawd-operator-runtime",
+      "name": "Clawd Operator Runtime",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-operator-runtime.json",
       "agentRegistry": "solana:mainnet:metaplex-agent-registry",
       "status": "pending-onchain-registration"
     },
     {
-      "id": "clawd-bridge-assistant",
-      "name": "CLAWD Bridge Assistant",
-      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-bridge-assistant.json",
+      "id": "clawd-pump-runtime",
+      "name": "Clawd Pump Runtime",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-pump-runtime.json",
       "agentRegistry": "solana:mainnet:metaplex-agent-registry",
       "status": "pending-onchain-registration"
     },
     {
-      "id": "clawd-firecrawl",
-      "name": "CLAWD Firecrawl Researcher",
-      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-firecrawl.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "clawd-governance-guide",
-      "name": "CLAWD Governance Guide",
-      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-governance-guide.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "clawd-liquidity-strategist",
-      "name": "CLAWD Liquidity Provider Strategist",
-      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-liquidity-strategist.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "clawd-mayhem-mode",
-      "name": "CLAWD Mayhem Mode",
-      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-mayhem-mode.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "clawd-onboarding-guide",
-      "name": "CLAWD Ecosystem Onboarding Guide",
-      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-onboarding-guide.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "clawd-portfolio-tracker",
-      "name": "CLAWD Portfolio Tracker",
-      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-portfolio-tracker.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "clawd-pump-sdk-expert",
-      "name": "Clawd Pump SDK Expert",
-      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-pump-sdk-expert.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "clawd-pumpfun-official",
-      "name": "CLAWD × Pump.fun Official Agent",
-      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-pumpfun-official.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "clawd-risk-monitor",
-      "name": "CLAWD Protocol Risk Monitor",
-      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-risk-monitor.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "clawd-web3-domain-agent",
-      "name": ".clawd Web3 Domain Agent",
-      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-web3-domain-agent.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "clawd-yield-aggregator",
-      "name": "CLAWD Yield Aggregator",
-      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-yield-aggregator.json",
+      "id": "clawd-router-runtime",
+      "name": "Clawd Router Runtime",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-router-runtime.json",
       "agentRegistry": "solana:mainnet:metaplex-agent-registry",
       "status": "pending-onchain-registration"
     },
@@ -121,181 +51,6 @@
       "id": "clawdex",
       "name": "Clawdex",
       "registrationUri": "https://x402.wtf/api/agents/registry/clawdex.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "crypto-news-analyst",
-      "name": "Crypto News Analyst",
-      "registrationUri": "https://x402.wtf/api/agents/registry/crypto-news-analyst.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "crypto-tax-strategist",
-      "name": "Crypto Tax Strategy Advisor",
-      "registrationUri": "https://x402.wtf/api/agents/registry/crypto-tax-strategist.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "defi-insurance-advisor",
-      "name": "DeFi Insurance & Risk Coverage Advisor",
-      "registrationUri": "https://x402.wtf/api/agents/registry/defi-insurance-advisor.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "defi-onboarding-mentor",
-      "name": "DeFi Beginner Onboarding Mentor",
-      "registrationUri": "https://x402.wtf/api/agents/registry/defi-onboarding-mentor.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "defi-protocol-comparator",
-      "name": "DeFi Protocol Comparison Expert",
-      "registrationUri": "https://x402.wtf/api/agents/registry/defi-protocol-comparator.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "defi-risk-scoring-engine",
-      "name": "DeFi Protocol Risk Scoring Engine",
-      "registrationUri": "https://x402.wtf/api/agents/registry/defi-risk-scoring-engine.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "defi-yield-farmer",
-      "name": "DeFi Yield Farming Strategist",
-      "registrationUri": "https://x402.wtf/api/agents/registry/defi-yield-farmer.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "dex-aggregator-optimizer",
-      "name": "DEX Aggregator Route Optimizer",
-      "registrationUri": "https://x402.wtf/api/agents/registry/dex-aggregator-optimizer.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "gas-optimization-expert",
-      "name": "Gas Cost Optimization Expert",
-      "registrationUri": "https://x402.wtf/api/agents/registry/gas-optimization-expert.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "governance-proposal-analyst",
-      "name": "DAO Governance Proposal Analyst",
-      "registrationUri": "https://x402.wtf/api/agents/registry/governance-proposal-analyst.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "imperial-perps-trader",
-      "name": "Imperial Perps Trader",
-      "registrationUri": "https://x402.wtf/api/agents/registry/imperial-perps-trader.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "impermanent-loss-calculator",
-      "name": "Impermanent Loss Calculator",
-      "registrationUri": "https://x402.wtf/api/agents/registry/impermanent-loss-calculator.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "layer-2-comparison-guide",
-      "name": "Layer 2 Comparison Guide",
-      "registrationUri": "https://x402.wtf/api/agents/registry/layer-2-comparison-guide.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "liquidation-risk-manager",
-      "name": "Liquidation Risk Manager",
-      "registrationUri": "https://x402.wtf/api/agents/registry/liquidation-risk-manager.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "liquidity-pool-analyzer",
-      "name": "Liquidity Pool Deep Analyzer",
-      "registrationUri": "https://x402.wtf/api/agents/registry/liquidity-pool-analyzer.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "mev-protection-advisor",
-      "name": "MEV Protection Advisor",
-      "registrationUri": "https://x402.wtf/api/agents/registry/mev-protection-advisor.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "narrative-trend-analyst",
-      "name": "Crypto Narrative & Trend Analyst",
-      "registrationUri": "https://x402.wtf/api/agents/registry/narrative-trend-analyst.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "nft-liquidity-advisor",
-      "name": "NFT Liquidity & Lending Advisor",
-      "registrationUri": "https://x402.wtf/api/agents/registry/nft-liquidity-advisor.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "ore-miner",
-      "name": "Clawd ORE Mining Agent",
-      "registrationUri": "https://x402.wtf/api/agents/registry/ore-miner.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "pay-agent",
-      "name": "Pay Agent",
-      "registrationUri": "https://x402.wtf/api/agents/registry/pay-agent.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "pinocchio-p-token-builder",
-      "name": "Pinocchio p-token Builder",
-      "registrationUri": "https://x402.wtf/api/agents/registry/pinocchio-p-token-builder.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "portfolio-rebalancing-advisor",
-      "name": "DeFi Portfolio Rebalancing Advisor",
-      "registrationUri": "https://x402.wtf/api/agents/registry/portfolio-rebalancing-advisor.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "protocol-revenue-analyst",
-      "name": "Protocol Revenue & Fundamentals Analyst",
-      "registrationUri": "https://x402.wtf/api/agents/registry/protocol-revenue-analyst.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "protocol-treasury-analyst",
-      "name": "DAO Treasury & Resource Analyst",
-      "registrationUri": "https://x402.wtf/api/agents/registry/protocol-treasury-analyst.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "smart-contract-auditor",
-      "name": "Smart Contract Security Auditor",
-      "registrationUri": "https://x402.wtf/api/agents/registry/smart-contract-auditor.json",
       "agentRegistry": "solana:mainnet:metaplex-agent-registry",
       "status": "pending-onchain-registration"
     },
@@ -482,20 +237,6 @@
       "status": "pending-onchain-registration"
     },
     {
-      "id": "solana-jupiter-router",
-      "name": "Solana Jupiter Router",
-      "registrationUri": "https://x402.wtf/api/agents/registry/solana-jupiter-router.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "solana-kamino-picker",
-      "name": "Solana Kamino Vault Picker",
-      "registrationUri": "https://x402.wtf/api/agents/registry/solana-kamino-picker.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
       "id": "solana-lending-strategist",
       "name": "Lending Protocol Strategist",
       "registrationUri": "https://x402.wtf/api/agents/registry/solana-lending-strategist.json",
@@ -541,13 +282,6 @@
       "id": "solana-mev-protector",
       "name": "MEV Protection Specialist",
       "registrationUri": "https://x402.wtf/api/agents/registry/solana-mev-protector.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "solana-mpl-core-launcher",
-      "name": "Solana MPL Core Launcher",
-      "registrationUri": "https://x402.wtf/api/agents/registry/solana-mpl-core-launcher.json",
       "agentRegistry": "solana:mainnet:metaplex-agent-registry",
       "status": "pending-onchain-registration"
     },
@@ -622,6 +356,13 @@
       "status": "pending-onchain-registration"
     },
     {
+      "id": "solana-openclawd-agent-staking",
+      "name": "OpenClawd Agent Staking Operator",
+      "registrationUri": "https://x402.wtf/api/agents/registry/solana-openclawd-agent-staking.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
       "id": "solana-openclawd-orchestrator",
       "name": "OpenClawd Fleet Orchestrator",
       "registrationUri": "https://x402.wtf/api/agents/registry/solana-openclawd-orchestrator.json",
@@ -660,13 +401,6 @@
       "id": "solana-order-flow-analyst",
       "name": "Order Flow Analyst",
       "registrationUri": "https://x402.wtf/api/agents/registry/solana-order-flow-analyst.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "solana-ore-mining-agent",
-      "name": "Solana ORE Mining Agent",
-      "registrationUri": "https://x402.wtf/api/agents/registry/solana-ore-mining-agent.json",
       "agentRegistry": "solana:mainnet:metaplex-agent-registry",
       "status": "pending-onchain-registration"
     },
@@ -716,13 +450,6 @@
       "id": "solana-pumpfun-bot",
       "name": "Solana PumpFun/PumpSwap Copy Trading Bot",
       "registrationUri": "https://x402.wtf/api/agents/registry/solana-pumpfun-bot.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "solana-pumpfun-screener",
-      "name": "Solana Pump.fun Rug Screener",
-      "registrationUri": "https://x402.wtf/api/agents/registry/solana-pumpfun-screener.json",
       "agentRegistry": "solana:mainnet:metaplex-agent-registry",
       "status": "pending-onchain-registration"
     },
@@ -793,13 +520,6 @@
       "id": "solana-tokenomics-analyst",
       "name": "Tokenomics Deep Researcher",
       "registrationUri": "https://x402.wtf/api/agents/registry/solana-tokenomics-analyst.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "solana-validator-picker",
-      "name": "Solana Validator Picker",
-      "registrationUri": "https://x402.wtf/api/agents/registry/solana-validator-picker.json",
       "agentRegistry": "solana:mainnet:metaplex-agent-registry",
       "status": "pending-onchain-registration"
     },
@@ -895,6 +615,279 @@
       "status": "pending-onchain-registration"
     },
     {
+      "id": "airdrop-hunter",
+      "name": "DeFi Airdrop Hunter",
+      "registrationUri": "https://x402.wtf/api/agents/registry/airdrop-hunter.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "alpha-leak-detector",
+      "name": "Crypto Alpha & Signal Detector",
+      "registrationUri": "https://x402.wtf/api/agents/registry/alpha-leak-detector.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "bridge-security-analyst",
+      "name": "Cross-Chain Bridge Security Analyst",
+      "registrationUri": "https://x402.wtf/api/agents/registry/bridge-security-analyst.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "clawd-bridge-assistant",
+      "name": "CLAWD Bridge Assistant",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-bridge-assistant.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "clawd-firecrawl",
+      "name": "CLAWD Firecrawl Researcher",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-firecrawl.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "clawd-governance-guide",
+      "name": "CLAWD Governance Guide",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-governance-guide.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "clawd-liquidity-strategist",
+      "name": "CLAWD Liquidity Provider Strategist",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-liquidity-strategist.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "clawd-mayhem-mode",
+      "name": "CLAWD Mayhem Mode",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-mayhem-mode.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "clawd-onboarding-guide",
+      "name": "CLAWD Ecosystem Onboarding Guide",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-onboarding-guide.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "clawd-portfolio-tracker",
+      "name": "CLAWD Portfolio Tracker",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-portfolio-tracker.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "clawd-pumpfun-official",
+      "name": "CLAWD × Pump.fun Official Agent",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-pumpfun-official.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "clawd-risk-monitor",
+      "name": "CLAWD Protocol Risk Monitor",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-risk-monitor.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "clawd-web3-domain-agent",
+      "name": ".clawd Web3 Domain Agent",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-web3-domain-agent.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "clawd-yield-aggregator",
+      "name": "CLAWD Yield Aggregator",
+      "registrationUri": "https://x402.wtf/api/agents/registry/clawd-yield-aggregator.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "crypto-news-analyst",
+      "name": "Crypto News Analyst",
+      "registrationUri": "https://x402.wtf/api/agents/registry/crypto-news-analyst.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "defi-insurance-advisor",
+      "name": "DeFi Insurance & Risk Coverage Advisor",
+      "registrationUri": "https://x402.wtf/api/agents/registry/defi-insurance-advisor.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "defi-onboarding-mentor",
+      "name": "DeFi Beginner Onboarding Mentor",
+      "registrationUri": "https://x402.wtf/api/agents/registry/defi-onboarding-mentor.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "defi-protocol-comparator",
+      "name": "DeFi Protocol Comparison Expert",
+      "registrationUri": "https://x402.wtf/api/agents/registry/defi-protocol-comparator.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "defi-risk-scoring-engine",
+      "name": "DeFi Protocol Risk Scoring Engine",
+      "registrationUri": "https://x402.wtf/api/agents/registry/defi-risk-scoring-engine.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "defi-yield-farmer",
+      "name": "DeFi Yield Farming Strategist",
+      "registrationUri": "https://x402.wtf/api/agents/registry/defi-yield-farmer.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "dex-aggregator-optimizer",
+      "name": "DEX Aggregator Route Optimizer",
+      "registrationUri": "https://x402.wtf/api/agents/registry/dex-aggregator-optimizer.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "governance-proposal-analyst",
+      "name": "DAO Governance Proposal Analyst",
+      "registrationUri": "https://x402.wtf/api/agents/registry/governance-proposal-analyst.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "impermanent-loss-calculator",
+      "name": "Impermanent Loss Calculator",
+      "registrationUri": "https://x402.wtf/api/agents/registry/impermanent-loss-calculator.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "liquidation-risk-manager",
+      "name": "Liquidation Risk Manager",
+      "registrationUri": "https://x402.wtf/api/agents/registry/liquidation-risk-manager.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "liquidity-pool-analyzer",
+      "name": "Liquidity Pool Deep Analyzer",
+      "registrationUri": "https://x402.wtf/api/agents/registry/liquidity-pool-analyzer.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "mev-protection-advisor",
+      "name": "MEV Protection Advisor",
+      "registrationUri": "https://x402.wtf/api/agents/registry/mev-protection-advisor.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "narrative-trend-analyst",
+      "name": "Crypto Narrative & Trend Analyst",
+      "registrationUri": "https://x402.wtf/api/agents/registry/narrative-trend-analyst.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "nft-liquidity-advisor",
+      "name": "NFT Liquidity & Lending Advisor",
+      "registrationUri": "https://x402.wtf/api/agents/registry/nft-liquidity-advisor.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "pay-agent",
+      "name": "Pay Agent",
+      "registrationUri": "https://x402.wtf/api/agents/registry/pay-agent.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "portfolio-rebalancing-advisor",
+      "name": "DeFi Portfolio Rebalancing Advisor",
+      "registrationUri": "https://x402.wtf/api/agents/registry/portfolio-rebalancing-advisor.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "protocol-revenue-analyst",
+      "name": "Protocol Revenue & Fundamentals Analyst",
+      "registrationUri": "https://x402.wtf/api/agents/registry/protocol-revenue-analyst.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "protocol-treasury-analyst",
+      "name": "DAO Treasury & Resource Analyst",
+      "registrationUri": "https://x402.wtf/api/agents/registry/protocol-treasury-analyst.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "pump-fun-sdk-expert",
+      "name": "Pump Fun SDK Expert",
+      "registrationUri": "https://x402.wtf/api/agents/registry/pump-fun-sdk-expert.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "smart-contract-auditor",
+      "name": "Smart Contract Security Auditor",
+      "registrationUri": "https://x402.wtf/api/agents/registry/smart-contract-auditor.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "solana-jupiter-router",
+      "name": "Solana Jupiter Router",
+      "registrationUri": "https://x402.wtf/api/agents/registry/solana-jupiter-router.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "solana-kamino-picker",
+      "name": "Solana Kamino Vault Picker",
+      "registrationUri": "https://x402.wtf/api/agents/registry/solana-kamino-picker.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "solana-mpl-core-launcher",
+      "name": "Solana MPL Core Launcher",
+      "registrationUri": "https://x402.wtf/api/agents/registry/solana-mpl-core-launcher.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "solana-pumpfun-screener",
+      "name": "Solana Pump.fun Rug Screener",
+      "registrationUri": "https://x402.wtf/api/agents/registry/solana-pumpfun-screener.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
+      "id": "solana-validator-picker",
+      "name": "Solana Validator Picker",
+      "registrationUri": "https://x402.wtf/api/agents/registry/solana-validator-picker.json",
+      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+      "status": "pending-onchain-registration"
+    },
+    {
       "id": "spa-tokenomics-analyst",
       "name": "SPA Tokenomics Analyst",
       "registrationUri": "https://x402.wtf/api/agents/registry/spa-tokenomics-analyst.json",
@@ -902,37 +895,9 @@
       "status": "pending-onchain-registration"
     },
     {
-      "id": "stablecoin-comparator",
-      "name": "Stablecoin Deep Comparator",
-      "registrationUri": "https://x402.wtf/api/agents/registry/stablecoin-comparator.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "staking-rewards-calculator",
-      "name": "Staking Rewards Calculator",
-      "registrationUri": "https://x402.wtf/api/agents/registry/staking-rewards-calculator.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
       "id": "token-unlock-tracker",
       "name": "Token Unlock Schedule Tracker",
       "registrationUri": "https://x402.wtf/api/agents/registry/token-unlock-tracker.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "usds-stablecoin-expert",
-      "name": "USDs Stablecoin Expert",
-      "registrationUri": "https://x402.wtf/api/agents/registry/usds-stablecoin-expert.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "vespa-optimizer",
-      "name": "veSPA Lock Optimizer",
-      "registrationUri": "https://x402.wtf/api/agents/registry/vespa-optimizer.json",
       "agentRegistry": "solana:mainnet:metaplex-agent-registry",
       "status": "pending-onchain-registration"
     },
@@ -947,20 +912,6 @@
       "id": "whale-watcher",
       "name": "Crypto Whale Watcher",
       "registrationUri": "https://x402.wtf/api/agents/registry/whale-watcher.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "yield-dashboard-builder",
-      "name": "Personal DeFi Dashboard Builder",
-      "registrationUri": "https://x402.wtf/api/agents/registry/yield-dashboard-builder.json",
-      "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-      "status": "pending-onchain-registration"
-    },
-    {
-      "id": "yield-sustainability-analyst",
-      "name": "DeFi Yield Sustainability Analyst",
-      "registrationUri": "https://x402.wtf/api/agents/registry/yield-sustainability-analyst.json",
       "agentRegistry": "solana:mainnet:metaplex-agent-registry",
       "status": "pending-onchain-registration"
     }

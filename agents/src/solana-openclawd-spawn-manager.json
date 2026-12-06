@@ -79,9 +79,7 @@
       "fleet",
       "delegation",
       "payments",
-      "orchestration",
-      "clawd",
-      "solana-clawd"
+      "orchestration"
     ],
     "title": "OpenClawd Spawn Manager"
   },

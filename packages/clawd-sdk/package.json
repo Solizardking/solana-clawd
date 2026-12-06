@@ -1,6 +1,6 @@
 {
-  "name": "@openclawdsolana/clawd-sdk",
-  "version": "0.1.0",
+  "name": "@openclawdsolana/solana-sdk",
+  "version": "2.0.0",
   "description": "OpenClawd Solana SDK — Agent & token launches with adaptive bonding curves, Token2022, pTokens, and intelligent vault mechanics",
   "type": "module",
   "main": "dist/index.js",
@@ -36,7 +36,6 @@
     "dev": "tsc --watch",
     "test": "vitest run",
     "clean": "rm -rf dist",
-    "postinstall": "node scripts/postinstall.mjs",
     "prepublishOnly": "npm run build"
   },
   "keywords": [
@@ -50,7 +49,18 @@
     "openclawd"
   ],
   "license": "MIT",
-  "files": ["dist", "src", "scripts/postinstall.mjs"],
+  "author": "8bit",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/solizardking/solanaclawd.git",
+    "directory": "packages/clawd-sdk"
+  },
+  "homepage": "https://x402.wtf",
+  "files": ["dist", "src"],
   "dependencies": {
     "@coral-xyz/anchor": "^0.31.0",
     "@solana/spl-token": "^0.4.14",
@@ -63,7 +73,7 @@
     "@types/node": "^20.10.0",
     "tsx": "^4.7.0",
     "typescript": "^5.9.3",
-    "vitest": "^2.0.0"
+    "vitest": "^2.1.9"
   },
   "peerDependencies": {
     "@solana/web3.js": "^1.98.0"

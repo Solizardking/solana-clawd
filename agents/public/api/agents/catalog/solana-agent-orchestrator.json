@@ -15,9 +15,7 @@
       "multi-agent",
       "coordination",
       "agentic",
-      "workflow",
-      "clawd",
-      "solana-clawd"
+      "workflow"
     ],
     "title": "Multi-Agent Trading Orchestrator"
   },

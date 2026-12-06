@@ -2,7 +2,7 @@
 
 ## Overview
 
-Agents on **Solana Clawd** are specialized AI assistants designed to handle specific tasks across the Solana DeFi, trading, NFT, and SPL-token ecosystem. This guide shows you how to create, publish, and deploy agents into our hub at [/agents](https://www.x402.wtf/agents) so other builders can install and run them.
+Agents on **Solana Clawd** are specialized AI assistants designed to handle specific tasks across the Solana DeFi, trading, NFT, and SPL-token ecosystem. This guide shows you how to create, publish, and deploy agents into our hub at [/agents](https://x402.wtf/agents) so other builders can install and run them.
 
 Every agent you publish becomes:
 
@@ -11,6 +11,8 @@ Every agent you publish becomes:
 - 🎨 **Mintable** as an on-chain MPL Core asset on Solana (optional, via `/agents-mint`)
 - 🗣️ **Addressable** through our A2A (agent-to-agent) endpoint at `/api/agents/a2a`
 - 📈 **Trackable** in the hosted registry at `/agents-registry`
+
+If you are building a paid agent, do not stop at the JSON definition in `agents/src/`. The runtime payment rail lives in [`../../solana-clawd-x402/`](../../solana-clawd-x402/README.md). Start with the repo bridge doc: [`X402_IMPLEMENTATION.md`](./X402_IMPLEMENTATION.md).
 
 ---
 
@@ -46,7 +48,7 @@ Every agent you publish becomes:
 - Good: `solana-jupiter-router`, `pump-fun-sniper`
 - Bad: `My Agent!`, `Pump.Fun Agent v2`
 
-**title**: Display name shown in [/agents](https://www.x402.wtf/agents).
+**title**: Display name shown in [/agents](https://x402.wtf/agents).
 
 **description**: Short summary shown in the agent card (160–200 chars optimal).
 
@@ -57,6 +59,15 @@ Every agent you publish becomes:
 **category**: One of `defi`, `trading`, `nft`, `analytics`, `security`, `dev-tools`, `education`, `governance`.
 
 **systemRole**: The core prompt that defines agent behavior.
+
+### Paid-agent anatomy
+
+For x402-backed agents, the JSON in `agents/src/` defines product behavior, routing policy, spend limits, and UX. The actual payment implementation should map back to the in-repo x402 runtime:
+
+- [`../../solana-clawd-x402/worker/`](../../solana-clawd-x402/worker/) for gateway, challenge, verify, and settlement
+- [`../../solana-clawd-x402/sdk/`](../../solana-clawd-x402/sdk/) for client auto-pay flows
+- [`../../solana-clawd-x402/programs/`](../../solana-clawd-x402/programs/) for on-chain vault and registry logic
+- [`./X402_IMPLEMENTATION.md`](./X402_IMPLEMENTATION.md) for the full mapping from paid agent JSONs to runtime code
 
 ---
 
@@ -105,6 +116,7 @@ EXAMPLES:
 ✅ Mention audit status (OtterSec, Neodyme, Sec3, Halborn) when relevant
 ✅ Include disclaimers about rug risks on pump.fun / new SPL tokens
 ✅ Use clear step-by-step workflows referencing real tool calls
+✅ For paid agents, reference the existing x402 runtime instead of inventing a second payment stack in the prompt or docs
 
 ### Don'ts
 
@@ -142,13 +154,19 @@ Solana fundamentals, SVM internals, validator economics, stake delegation, gover
 
 ## Testing Your Agent
 
-Before submitting to the [/agents](https://www.x402.wtf/agents) hub, test thoroughly:
+Before submitting to the [/agents](https://x402.wtf/agents) hub, test thoroughly:
 
 1. **Role adherence**: Does it stay on Solana topics?
 2. **Edge cases**: How does it handle a non-Solana question?
 3. **Error handling**: Does it gracefully decline out-of-scope tasks?
 4. **Response quality**: Accurate compute unit estimates? Correct program IDs?
 5. **Consistency**: Same tone and format across conversations?
+
+For paid agents, add these checks:
+
+6. **Payment vocabulary**: Uses `challenge`, `verify`, `settle`, `receipt`, `payer`, and `allowedAssets` consistently
+7. **Runtime alignment**: The JSON description matches the flow implemented under `solana-clawd-x402/`
+8. **Protocol fit**: The agent declares only the payment protocols actually supported by the gateway path you intend to use
 
 ### Test Prompts
 
@@ -195,8 +213,8 @@ Three ways to publish:
 ### 1. PR into the repo (recommended)
 
 ```bash
-git clone https://github.com/x402agent/solana-clawd.git
-cd openclawd/solana-clawd-agents
+git clone https://github.com/clawdsolana/OpenClawd.git
+cd openclawd/solana-clawd agents
 cp agent-template.json src/your-agent-name.json
 # edit your agent
 bun run format && bun run build
@@ -205,13 +223,18 @@ bun run format && bun run build
 
 Once merged, your agent appears at:
 
-- `https://www.x402.wtf/agents` (gallery)
-- `https://www.x402.wtf/{your-agent-name}.json` (API)
+- `https://x402.wtf/agents` (gallery)
+- `https://x402.wtf/{your-agent-name}.json` (API)
 - 18 localized variants auto-generated
+
+If the agent is payment-gated, update or confirm the matching implementation references in:
+
+- [`./X402_IMPLEMENTATION.md`](./X402_IMPLEMENTATION.md)
+- [`../../solana-clawd-x402/README.md`](../../solana-clawd-x402/README.md) when the runtime surface changes
 
 ### 2. Mint as on-chain MPL Core asset
 
-Visit [/agents-mint](https://www.x402.wtf/agents-mint) to register your agent as a Metaplex Core asset. This gives it a transferable Solana identity, optional royalty rails, and an entry in the on-chain [/agents-registry](https://www.x402.wtf/agents-registry).
+Visit [/agents-mint](https://x402.wtf/agents-mint) to register your agent as a Metaplex Core asset. This gives it a transferable Solana identity, optional royalty rails, and an entry in the on-chain [/agents-registry](https://x402.wtf/agents-registry).
 
 ### 3. Host externally, register via A2A
 
@@ -261,11 +284,11 @@ Expose your agent over our A2A protocol at `POST /api/agents/a2a` (see [API.md](
 
 ## Need Help?
 
-- Open an issue in [clawdsolana/OpenClawd](https://github.com/x402agent/solana-clawd/issues) with the `agent-help` label
+- Open an issue in [clawdsolana/OpenClawd](https://github.com/clawdsolana/OpenClawd/issues) with the `agent-help` label
 - Review the [Prompt Engineering Guide](./PROMPTS.md)
-- Check existing agents in [`solana-clawd-agents/src/`](../src/) for inspiration
+- Check existing agents in [`solana-clawd agents/src/`](../src/) for inspiration
 - Read [DEPLOYMENT.md](./DEPLOYMENT.md) for hosting options
 
 ---
 
-**Ready to contribute?** Open a PR, and your agent goes live on [x402.wtf/agents](https://www.x402.wtf/agents) within 24 hours.
+**Ready to contribute?** Open a PR, and your agent goes live on [x402.wtf/agents](https://x402.wtf/agents) within 24 hours.

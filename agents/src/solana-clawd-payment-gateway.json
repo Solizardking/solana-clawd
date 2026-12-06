@@ -86,8 +86,7 @@
       "mpp",
       "payment",
       "gateway",
-      "openclawd",
-      "solana-clawd"
+      "openclawd"
     ],
     "title": "Solana Clawd Payment Gateway"
   },

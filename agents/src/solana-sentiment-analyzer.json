@@ -15,9 +15,7 @@
       "nlp",
       "twitter",
       "social",
-      "analysis",
-      "clawd",
-      "solana-clawd"
+      "analysis"
     ],
     "title": "Crypto Sentiment Analyzer"
   },

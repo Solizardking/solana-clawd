@@ -1,24 +1,56 @@
-# Scripts
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  scripts/ — Build, sync, and maintenance scripts     ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=800&size=18&duration=1700&pause=350&color=9945FF&center=true&vCenter=true&width=900&lines=audit+%E2%86%92+build+%E2%86%92+catalog+%E2%86%92+smoke;repo+automation+for+safe+public+shipping" alt="Scripts animated header" />
-</p>
+<div align="center">
 
-`scripts/` contains repo automation for setup, cleanup, generated catalogs, P-token planning, program maps, and safety checks.
+```
+ ____  ____  ____  __  ____  ____  ____
+/ ___)(  __)(  _ \(  )(  _ \(_  _)/ ___)
+\___ \ ) _)  )   / )(  ) __/  )(  \___ \
+(____/(____)(__\_)(__)(__) (__) (____/
+```
 
-## Key Scripts
+**Build, sync, mint, and maintenance scripts**
 
-| Script | Purpose |
-| --- | --- |
-| [`repo-doctor.mjs`](./repo-doctor.mjs) | Main check/build harness used by `npm run check` and `npm run build`. |
-| [`smoke-readme.mjs`](./smoke-readme.mjs) | README smoke-test path. |
-| [`repo-hygiene-audit.sh`](./repo-hygiene-audit.sh) | Secret and generated artifact hygiene audit. |
-| [`generate-skills-catalog.js`](./generate-skills-catalog.js) | Rebuilds the public skills catalog. |
-| [`setup.sh`](./setup.sh) | One-shot local setup. |
+</div>
 
-## Smoke
+---
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `sync-library.mjs` | Syncs the Lobster Library — mirrors agents into `public/library/` |
+| `validate-library.mjs` | Validates all library agents against the JSON schema |
+| `doctor-library.mjs` | Health-checks the library — counts, missing fields, broken links |
+| `serve-library.mjs` | Local static server for the library catalog |
+| `mint-clawd-agent.mjs` | Mints a new CLAWD agent NFT on-chain via Metaplex MPL Core |
+| `update-minted-scoreboard.mjs` | Regenerates the minted agent scoreboard SVG |
+| `update-readme.mjs` | Updates the root README (x402 section, counts, etc.) |
+| `clawd-gen.mjs` | Agent character generator |
+| `agent-identity-attest.sh` | Shell script for on-chain agent identity attestation |
+| `setup-agent-kit.sh` | Sets up the agent kit environment |
+| `setup.sh` | One-shot source checkout setup: dependencies, six-law verification, README refresh, runtime build |
+| `install-agent-arena.sh` | Installs the Cheshire Terminal Agent Arena skill into `~/.openclawd/workspace/skills` |
+| `e2b-clawd-code-sandbox.mjs` | Creates an E2B sandbox, clones this repo, builds Clawd Code, and runs a safe CLI smoke command |
+| `e2b-clawd-grok-sandbox.mjs` | Creates an E2B sandbox computer, clones this repo, builds `core-ai/clawd-grok`, and runs a safe CLI smoke command |
+
+## Usage
 
 ```bash
-npm run smoke:readme
-npm run repo:audit
+# From repo root:
+npm run library:sync       # sync library catalog
+npm run library:validate   # validate all agents
+npm run library:doctor     # health check
+npm run mint:clawd         # mint an agent (dry-run: --dry-run)
+npm run readme             # update README counters
+npm run setup:verify       # verify six-law harness without installing dependencies
+npm run arena:install      # install Cheshire Terminal Agent Arena skill
+npm run e2b:clawd-code:dry # print the E2B sandbox plan without spending credits
+npm run e2b:clawd-grok:dry # print the Clawd Grok sandbox plan without spending credits
 ```
+
+---
+
+> Part of [OpenClawd](https://x402.wtf) · MIT

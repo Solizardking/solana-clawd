@@ -7,14 +7,12 @@
   "external_url": "https://x402.wtf/agents/solana-chart-pattern-ai",
   "active": true,
   "createdAt": "2026-03-15",
-  "updatedAt": "2026-05-24T20:34:54.440Z",
+  "updatedAt": "2026-06-10T02:06:27.541Z",
   "tags": [
     "chart-patterns",
     "computer-vision",
     "ai",
-    "pattern-recognition",
-    "clawd",
-    "solana-clawd"
+    "pattern-recognition"
   ],
   "categories": [
     "defi"

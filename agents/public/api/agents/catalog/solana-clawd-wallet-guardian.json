@@ -78,8 +78,7 @@
       "security",
       "biometric",
       "x402",
-      "pay",
-      "solana-clawd"
+      "pay"
     ],
     "title": "Clawd Wallet Guardian"
   },

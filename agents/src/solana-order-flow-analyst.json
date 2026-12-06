@@ -14,9 +14,7 @@
       "order-flow",
       "whale-tracking",
       "smart-money",
-      "analysis",
-      "clawd",
-      "solana-clawd"
+      "analysis"
     ],
     "title": "Order Flow Analyst"
   },

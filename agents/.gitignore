@@ -47,6 +47,12 @@ clawd-ai-agents 2/
 .DS_Store
 __MACOSX
 
+# cloudflare
+.wrangler/
+cloudflare-agent-api/.env
+cloudflare-agent-api/.dev.vars
 
+# rust
+**/target/
 
 .vercel

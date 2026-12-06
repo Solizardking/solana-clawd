@@ -92,9 +92,7 @@
       "router",
       "x402",
       "jupiter",
-      "treasury",
-      "clawd",
-      "solana-clawd"
+      "treasury"
     ],
     "title": "NemoClawd DeFi Payment Router"
   },

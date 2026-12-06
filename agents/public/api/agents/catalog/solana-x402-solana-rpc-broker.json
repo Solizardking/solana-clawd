@@ -86,9 +86,7 @@
       "helius",
       "analytics",
       "broker",
-      "payments",
-      "clawd",
-      "solana-clawd"
+      "payments"
     ],
     "title": "x402 Solana RPC Broker"
   },

@@ -15,9 +15,7 @@
       "risk",
       "var",
       "correlation",
-      "drawdown",
-      "clawd",
-      "solana-clawd"
+      "drawdown"
     ],
     "title": "Portfolio Risk Manager"
   },

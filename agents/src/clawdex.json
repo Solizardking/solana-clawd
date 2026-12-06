@@ -23,9 +23,7 @@
       "orchestrator",
       "dual-engine",
       "boxes",
-      "solana",
-      "clawd",
-      "solana-clawd"
+      "solana"
     ],
     "title": "Clawdex",
     "description": "Dual-engine coding agent: Claude Code for reasoning + OpenAI Codex for execution + Browser Use for web research — all running in isolated Upstash boxes"
@@ -41,6 +39,5 @@
     }
   ],
   "schemaVersion": 1,
-  "knowledgeCount": 0,
   "tokenUsage": 0
 }

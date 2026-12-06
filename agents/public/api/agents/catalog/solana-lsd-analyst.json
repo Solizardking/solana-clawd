@@ -15,9 +15,7 @@
       "msol",
       "jitosol",
       "bsol",
-      "sanctum",
-      "clawd",
-      "solana-clawd"
+      "sanctum"
     ],
     "title": "Liquid Staking Analyst"
   },

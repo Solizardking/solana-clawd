@@ -1,10 +1,6 @@
 # @openclawdsolana/clawd-standalone
 
-**Lightweight Clawd agent CLI — Grok-powered terminal assistant with Solana tools and MCP support, no Leviathan runtime required.**
-
-Part of the [OpenClawd](https://solanaclawd.com) framework.
-
----
+Clawd CLI Standalone — a lobster agent with Grok AI, Solana tools, and MCP server support. Ships pre-built (no compile step required) and runs as a terminal chat interface.
 
 ## Install
 
@@ -12,54 +8,59 @@ Part of the [OpenClawd](https://solanaclawd.com) framework.
 npm install -g @openclawdsolana/clawd-standalone
 ```
 
-[![npm](https://img.shields.io/npm/v/@openclawdsolana/clawd-standalone)](https://www.npmjs.com/package/@openclawdsolana/clawd-standalone)
-[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-
----
-
-## Run
-
-```bash
-clawd-standalone
-```
-
-Or without a global install:
+Or run without installing:
 
 ```bash
 npx @openclawdsolana/clawd-standalone
 ```
 
----
-
-## What it does
-
-`clawd-standalone` is the pre-compiled, zero-dependency-build version of the Clawd agent CLI. It gives you a full lobster-themed conversational terminal agent without requiring you to compile TypeScript or install the Leviathan runtime.
-
-| Feature | Description |
-|---------|-------------|
-| Streaming chat | Real-time Grok (XAI) responses in the terminal |
-| Solana tools | Query balances, inspect tokens, send transactions |
-| MCP support | Connect to any Model Context Protocol server |
-| Bash tool | Execute shell commands from the agent |
-| File editor | Read and write files via the agent |
-| Token launch | Launch Solana tokens via Bags.fm |
-| DFlow / Kalshi | Spot trading and prediction markets |
-
----
-
-## Environment variables
+## Quick Start
 
 ```bash
-XAI_API_KEY=            # Grok (XAI) API key — required
-SOLANA_RPC_URL=         # Solana RPC (default: mainnet-beta)
-CLAWD_PERPS_WALLET=     # Default wallet address for perps commands
+# Set your Grok API key
+export XAI_API_KEY=xai-...
+
+# Start the chat interface
+clawd-standalone
+
+# Or use the full leviathan runtime from the repo root:
+npm run clawd:start
 ```
 
----
+## Environment Variables
 
-## Links
+| Variable | Description |
+|---|---|
+| `XAI_API_KEY` | Grok API key (required for AI features) |
+| `SOLANA_PRIVATE_KEY` | Base58 keypair for on-chain actions |
+| `HELIUS_API_KEY` | Helius RPC key for enhanced Solana data |
+| `ANTHROPIC_API_KEY` | Claude API key (alternative model) |
 
-- **npm:** https://www.npmjs.com/package/@openclawdsolana/clawd-standalone
-- **Full CLI:** https://www.npmjs.com/package/@openclawdsolana/clawd
-- **Homepage:** https://solanaclawd.com
-- **Token:** `8cHzQHUS2s2h8TzCmfqPKYiM4dSt4roa3n7MyRLApump`
+## MCP Server Support
+
+The standalone CLI supports MCP (Model Context Protocol) servers — connect external tools to the agent's reasoning loop:
+
+```bash
+# List configured MCP servers
+clawd-standalone mcp list
+
+# Add an MCP server
+clawd-standalone mcp add --name my-tool --command "npx my-mcp-server"
+```
+
+## Features
+
+- Terminal chat UI via Ink (React for the terminal)
+- Grok 4 / Claude reasoning layer
+- Solana wallet tools (balance, send, swap)
+- MCP server integration
+- Confirmation prompts before on-chain actions
+- Settings persistence
+
+## Relationship to Leviathan
+
+`clawd-standalone` is a pre-built, dependency-light snapshot of the `clawd` TUI agent — use it when you want to run the agent without cloning the full monorepo. For the full runtime with OODA loops, agent spawning, and x402 payment rails, use the root package (`@openclawdsolana/leviathan`).
+
+## License
+
+MIT

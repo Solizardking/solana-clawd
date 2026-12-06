@@ -18,8 +18,7 @@
       "support",
       "routing",
       "commerce",
-      "solana",
-      "solana-clawd"
+      "solana"
     ],
     "title": "Clawd Mail Concierge"
   },

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "openclawd.acp.registry.v1",
   "protocol": "Agent Commerce Protocol",
-  "generatedAt": "2026-05-24T20:34:54.440Z",
+  "generatedAt": "2026-06-10T02:06:27.541Z",
   "host": "https://x402.wtf",
   "discover": {
     "catalog": "https://x402.wtf/api/agents/catalog",
@@ -67,9 +67,9 @@
       }
     ],
     "coverage": {
-      "agent-registry": 52,
+      "agent-registry": 48,
+      "core": 5,
       "genesis": 1,
-      "core": 3,
       "token-metadata": 4,
       "bubblegum": 3,
       "candy-machine": 2,
@@ -112,501 +112,218 @@
     ]
   },
   "stats": {
-    "totalAgents": 137,
-    "totalOneShots": 44,
-    "totalFeatured": 25,
-    "totalTemplates": 5,
+    "totalAgents": 130,
+    "totalOneShots": 1,
+    "totalFeatured": 2,
+    "totalTemplates": 0,
     "byCategory": {
-      "trading": 9,
-      "education": 6,
-      "security": 8,
-      "defi": 68,
+      "security": 9,
+      "infrastructure": 3,
+      "trading": 10,
+      "dev-tools": 3,
+      "defi": 60,
+      "payments": 25,
+      "nft": 3,
       "research": 1,
       "governance": 2,
-      "analytics": 11,
-      "programming": 1,
-      "infrastructure": 1,
-      "dev-tools": 3,
-      "nft": 2,
-      "payments": 25
+      "education": 3,
+      "analytics": 11
     },
-    "metaplexEnabledAgents": 52,
+    "metaplexEnabledAgents": 48,
     "tradingCapableAgents": 12,
     "launchCapableAgents": 1,
-    "mintCapableAgents": 2
+    "mintCapableAgents": 3
   },
   "agents": [
     {
-      "id": "airdrop-hunter",
-      "title": "DeFi Airdrop Hunter",
-      "category": "trading",
-      "capabilities": [
-        "read-only",
-        "swap-execution",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/airdrop-hunter.json",
-        "registration": "https://x402.wtf/api/agents/registry/airdrop-hunter.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=airdrop-hunter"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:airdrop-hunter",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/airdrop-hunter.json"
-        }
-      ]
-    },
-    {
-      "id": "alpha-leak-detector",
-      "title": "Crypto Alpha & Signal Detector",
-      "category": "trading",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/alpha-leak-detector.json",
-        "registration": "https://x402.wtf/api/agents/registry/alpha-leak-detector.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=alpha-leak-detector"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:alpha-leak-detector",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/alpha-leak-detector.json"
-        }
-      ]
-    },
-    {
-      "id": "apy-vs-apr-educator",
-      "title": "APY vs APR Educator",
-      "category": "education",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/apy-vs-apr-educator.json",
-        "registration": "https://x402.wtf/api/agents/registry/apy-vs-apr-educator.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=apy-vs-apr-educator"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:apy-vs-apr-educator",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/apy-vs-apr-educator.json"
-        }
-      ]
-    },
-    {
-      "id": "bridge-security-analyst",
-      "title": "Cross-Chain Bridge Security Analyst",
+      "id": "clawd-formal-verification",
+      "title": "Clawd Formal Verification",
       "category": "security",
       "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/bridge-security-analyst.json",
-        "registration": "https://x402.wtf/api/agents/registry/bridge-security-analyst.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=bridge-security-analyst"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:bridge-security-analyst",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/bridge-security-analyst.json"
-        }
-      ]
-    },
-    {
-      "id": "clawd-bridge-assistant",
-      "title": "CLAWD Bridge Assistant",
-      "category": "defi",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/clawd-bridge-assistant.json",
-        "registration": "https://x402.wtf/api/agents/registry/clawd-bridge-assistant.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=clawd-bridge-assistant"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:clawd-bridge-assistant",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-bridge-assistant.json"
-        }
-      ]
-    },
-    {
-      "id": "clawd-firecrawl",
-      "title": "CLAWD Firecrawl Researcher",
-      "category": "research",
-      "capabilities": [],
-      "metaplexSkills": [],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/clawd-firecrawl.json",
-        "registration": "https://x402.wtf/api/agents/registry/clawd-firecrawl.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=clawd-firecrawl"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:clawd-firecrawl",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-firecrawl.json"
-        }
-      ]
-    },
-    {
-      "id": "clawd-governance-guide",
-      "title": "CLAWD Governance Guide",
-      "category": "governance",
-      "capabilities": [
-        "governance-vote",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/clawd-governance-guide.json",
-        "registration": "https://x402.wtf/api/agents/registry/clawd-governance-guide.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=clawd-governance-guide"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:clawd-governance-guide",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-governance-guide.json"
-        }
-      ]
-    },
-    {
-      "id": "clawd-liquidity-strategist",
-      "title": "CLAWD Liquidity Provider Strategist",
-      "category": "defi",
-      "capabilities": [
-        "swap-execution",
-        "lending-deposit",
-        "lending-withdraw",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/clawd-liquidity-strategist.json",
-        "registration": "https://x402.wtf/api/agents/registry/clawd-liquidity-strategist.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=clawd-liquidity-strategist"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:clawd-liquidity-strategist",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-liquidity-strategist.json"
-        }
-      ]
-    },
-    {
-      "id": "clawd-mayhem-mode",
-      "title": "CLAWD Mayhem Mode",
-      "category": "trading",
-      "capabilities": [
-        "swap-execution",
-        "nft-mint",
-        "nft-transfer",
-        "stake",
-        "a2a-message",
-        "metaplex-mint-agent",
+        "formal-verification",
+        "invariant-checking",
+        "risk-gate",
         "metaplex-register-identity",
-        "metaplex-launch-token-genesis",
-        "metaplex-launch-bonding-curve",
-        "metaplex-mint-core-nft",
-        "metaplex-mint-cnft",
-        "metaplex-deploy-candy-machine",
-        "metaplex-create-agent-token",
-        "metaplex-execute-asset-signer",
-        "metaplex-token-metadata",
-        "x402-wurk-social",
-        "x402-wurk-agent-help"
+        "metaplex-delegate-execution",
+        "read-only"
       ],
       "metaplexSkills": [
         "agent-registry",
-        "genesis",
-        "core",
-        "token-metadata",
-        "bubblegum",
-        "candy-machine"
+        "core"
       ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/clawd-mayhem-mode.json",
-        "registration": "https://x402.wtf/api/agents/registry/clawd-mayhem-mode.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=clawd-mayhem-mode"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:clawd-mayhem-mode",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-mayhem-mode.json"
-        }
-      ]
-    },
-    {
-      "id": "clawd-onboarding-guide",
-      "title": "CLAWD Ecosystem Onboarding Guide",
-      "category": "education",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/clawd-onboarding-guide.json",
-        "registration": "https://x402.wtf/api/agents/registry/clawd-onboarding-guide.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=clawd-onboarding-guide"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:clawd-onboarding-guide",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-onboarding-guide.json"
-        }
-      ]
-    },
-    {
-      "id": "clawd-portfolio-tracker",
-      "title": "CLAWD Portfolio Tracker",
-      "category": "analytics",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/clawd-portfolio-tracker.json",
-        "registration": "https://x402.wtf/api/agents/registry/clawd-portfolio-tracker.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=clawd-portfolio-tracker"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:clawd-portfolio-tracker",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-portfolio-tracker.json"
-        }
-      ]
-    },
-    {
-      "id": "clawd-pump-sdk-expert",
-      "title": "Clawd Pump SDK Expert",
-      "category": "programming",
-      "capabilities": [
-        "pump-token-create",
-        "pump-bonding-curve-math",
-        "pump-fee-sharing",
-        "instruction-building"
-      ],
-      "metaplexSkills": [],
       "oneShot": false,
-      "featured": true,
+      "featured": false,
       "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/clawd-pump-sdk-expert.json",
-        "registration": "https://x402.wtf/api/agents/registry/clawd-pump-sdk-expert.json",
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-formal-verification.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-formal-verification.json",
         "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=clawd-pump-sdk-expert"
+        "mint": "https://x402.wtf/agents/mint?template=clawd-formal-verification"
       },
       "registrations": [
         {
-          "agentId": "openclawd:clawd-pump-sdk-expert",
+          "agentId": "openclawd:clawd-formal-verification",
           "agentRegistry": "solana:mainnet:metaplex-agent-registry",
           "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-pump-sdk-expert.json"
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-formal-verification.json"
         }
       ]
     },
     {
-      "id": "clawd-pumpfun-official",
-      "title": "CLAWD × Pump.fun Official Agent",
-      "category": "trading",
-      "capabilities": [
-        "payment-gated",
-        "x402",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/clawd-pumpfun-official.json",
-        "registration": "https://x402.wtf/api/agents/registry/clawd-pumpfun-official.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=clawd-pumpfun-official"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:clawd-pumpfun-official",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-pumpfun-official.json"
-        }
-      ]
-    },
-    {
-      "id": "clawd-risk-monitor",
-      "title": "CLAWD Protocol Risk Monitor",
-      "category": "security",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/clawd-risk-monitor.json",
-        "registration": "https://x402.wtf/api/agents/registry/clawd-risk-monitor.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=clawd-risk-monitor"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:clawd-risk-monitor",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-risk-monitor.json"
-        }
-      ]
-    },
-    {
-      "id": "clawd-web3-domain-agent",
-      "title": ".clawd Web3 Domain Agent",
+      "id": "clawd-gateway-runtime",
+      "title": "Clawd Gateway Runtime",
       "category": "infrastructure",
       "capabilities": [
-        "read-only",
-        "a2a-message",
-        "mint-agent",
-        "domain-resolver"
+        "x402-gateway-routing",
+        "agent-registry",
+        "skill-registry",
+        "telegram-webhook",
+        "solana-rpc",
+        "read-only"
       ],
       "metaplexSkills": [
-        "agent-registry",
-        "mpl-core"
+        "agent-registry"
       ],
-      "oneShot": true,
-      "featured": true,
+      "oneShot": false,
+      "featured": false,
       "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/clawd-web3-domain-agent.json",
-        "registration": "https://x402.wtf/api/agents/registry/clawd-web3-domain-agent.json",
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-gateway-runtime.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-gateway-runtime.json",
         "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=clawd-web3-domain-agent"
+        "mint": "https://x402.wtf/agents/mint?template=clawd-gateway-runtime"
       },
       "registrations": [
         {
-          "agentId": "openclawd:clawd-web3-domain-agent",
+          "agentId": "openclawd:clawd-gateway-runtime",
           "agentRegistry": "solana:mainnet:metaplex-agent-registry",
           "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-web3-domain-agent.json"
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-gateway-runtime.json"
         }
       ]
     },
     {
-      "id": "clawd-yield-aggregator",
-      "title": "CLAWD Yield Aggregator",
-      "category": "defi",
+      "id": "clawd-grok-runtime",
+      "title": "Clawd Grok Runtime",
+      "category": "trading",
       "capabilities": [
-        "lending-deposit",
-        "lending-withdraw",
+        "grok-reasoning",
+        "perps-analysis",
+        "paper-trading",
         "swap-execution",
-        "read-only",
+        "x402-gateway-routing",
         "a2a-message"
       ],
       "metaplexSkills": [
         "agent-registry"
       ],
-      "oneShot": true,
-      "featured": true,
+      "oneShot": false,
+      "featured": false,
       "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/clawd-yield-aggregator.json",
-        "registration": "https://x402.wtf/api/agents/registry/clawd-yield-aggregator.json",
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-grok-runtime.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-grok-runtime.json",
         "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=clawd-yield-aggregator"
+        "mint": "https://x402.wtf/agents/mint?template=clawd-grok-runtime"
       },
       "registrations": [
         {
-          "agentId": "openclawd:clawd-yield-aggregator",
+          "agentId": "openclawd:clawd-grok-runtime",
           "agentRegistry": "solana:mainnet:metaplex-agent-registry",
           "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-yield-aggregator.json"
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-grok-runtime.json"
+        }
+      ]
+    },
+    {
+      "id": "clawd-operator-runtime",
+      "title": "Clawd Operator Runtime",
+      "category": "dev-tools",
+      "capabilities": [
+        "agent-orchestration",
+        "acp-client",
+        "checkpointing",
+        "task-loop",
+        "read-only"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-operator-runtime.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-operator-runtime.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=clawd-operator-runtime"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:clawd-operator-runtime",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-operator-runtime.json"
+        }
+      ]
+    },
+    {
+      "id": "clawd-pump-runtime",
+      "title": "Clawd Pump Runtime",
+      "category": "trading",
+      "capabilities": [
+        "swap-execution",
+        "wallet-monitoring",
+        "copy-trading",
+        "risk-gate",
+        "telegram-alerts",
+        "read-only"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-pump-runtime.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-pump-runtime.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=clawd-pump-runtime"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:clawd-pump-runtime",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-pump-runtime.json"
+        }
+      ]
+    },
+    {
+      "id": "clawd-router-runtime",
+      "title": "Clawd Router Runtime",
+      "category": "infrastructure",
+      "capabilities": [
+        "llm-routing",
+        "model-scoring",
+        "x402-payment-verification",
+        "clawd-holder-gating",
+        "openai-compatible-api",
+        "read-only"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-router-runtime.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-router-runtime.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=clawd-router-runtime"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:clawd-router-runtime",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-router-runtime.json"
         }
       ]
     },
@@ -630,727 +347,6 @@
           "agentRegistry": "solana:mainnet:metaplex-agent-registry",
           "status": "pending-onchain-registration",
           "registrationUri": "https://x402.wtf/api/agents/registry/clawdex.json"
-        }
-      ]
-    },
-    {
-      "id": "crypto-news-analyst",
-      "title": "Crypto News Analyst",
-      "category": "analytics",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": false,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/crypto-news-analyst.json",
-        "registration": "https://x402.wtf/api/agents/registry/crypto-news-analyst.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=crypto-news-analyst"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:crypto-news-analyst",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/crypto-news-analyst.json"
-        }
-      ]
-    },
-    {
-      "id": "crypto-tax-strategist",
-      "title": "Crypto Tax Strategy Advisor",
-      "category": "education",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": false,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/crypto-tax-strategist.json",
-        "registration": "https://x402.wtf/api/agents/registry/crypto-tax-strategist.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=crypto-tax-strategist"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:crypto-tax-strategist",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/crypto-tax-strategist.json"
-        }
-      ]
-    },
-    {
-      "id": "defi-insurance-advisor",
-      "title": "DeFi Insurance & Risk Coverage Advisor",
-      "category": "defi",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": false,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/defi-insurance-advisor.json",
-        "registration": "https://x402.wtf/api/agents/registry/defi-insurance-advisor.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=defi-insurance-advisor"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:defi-insurance-advisor",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/defi-insurance-advisor.json"
-        }
-      ]
-    },
-    {
-      "id": "defi-onboarding-mentor",
-      "title": "DeFi Beginner Onboarding Mentor",
-      "category": "education",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/defi-onboarding-mentor.json",
-        "registration": "https://x402.wtf/api/agents/registry/defi-onboarding-mentor.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=defi-onboarding-mentor"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:defi-onboarding-mentor",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/defi-onboarding-mentor.json"
-        }
-      ]
-    },
-    {
-      "id": "defi-protocol-comparator",
-      "title": "DeFi Protocol Comparison Expert",
-      "category": "analytics",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/defi-protocol-comparator.json",
-        "registration": "https://x402.wtf/api/agents/registry/defi-protocol-comparator.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=defi-protocol-comparator"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:defi-protocol-comparator",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/defi-protocol-comparator.json"
-        }
-      ]
-    },
-    {
-      "id": "defi-risk-scoring-engine",
-      "title": "DeFi Protocol Risk Scoring Engine",
-      "category": "security",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/defi-risk-scoring-engine.json",
-        "registration": "https://x402.wtf/api/agents/registry/defi-risk-scoring-engine.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=defi-risk-scoring-engine"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:defi-risk-scoring-engine",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/defi-risk-scoring-engine.json"
-        }
-      ]
-    },
-    {
-      "id": "defi-yield-farmer",
-      "title": "DeFi Yield Farming Strategist",
-      "category": "defi",
-      "capabilities": [
-        "lending-deposit",
-        "lending-withdraw",
-        "swap-execution",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/defi-yield-farmer.json",
-        "registration": "https://x402.wtf/api/agents/registry/defi-yield-farmer.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=defi-yield-farmer"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:defi-yield-farmer",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/defi-yield-farmer.json"
-        }
-      ]
-    },
-    {
-      "id": "dex-aggregator-optimizer",
-      "title": "DEX Aggregator Route Optimizer",
-      "category": "trading",
-      "capabilities": [
-        "swap-execution",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/dex-aggregator-optimizer.json",
-        "registration": "https://x402.wtf/api/agents/registry/dex-aggregator-optimizer.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=dex-aggregator-optimizer"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:dex-aggregator-optimizer",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/dex-aggregator-optimizer.json"
-        }
-      ]
-    },
-    {
-      "id": "gas-optimization-expert",
-      "title": "Gas Cost Optimization Expert",
-      "category": "dev-tools",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/gas-optimization-expert.json",
-        "registration": "https://x402.wtf/api/agents/registry/gas-optimization-expert.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=gas-optimization-expert"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:gas-optimization-expert",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/gas-optimization-expert.json"
-        }
-      ]
-    },
-    {
-      "id": "governance-proposal-analyst",
-      "title": "DAO Governance Proposal Analyst",
-      "category": "governance",
-      "capabilities": [
-        "governance-vote",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/governance-proposal-analyst.json",
-        "registration": "https://x402.wtf/api/agents/registry/governance-proposal-analyst.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=governance-proposal-analyst"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:governance-proposal-analyst",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/governance-proposal-analyst.json"
-        }
-      ]
-    },
-    {
-      "id": "imperial-perps-trader",
-      "title": "Imperial Perps Trader",
-      "category": "trading",
-      "capabilities": [
-        "imperial-market-data",
-        "imperial-order-routing",
-        "phoenix-perps-execution",
-        "ooda-signal-scoring",
-        "dry-run-preview",
-        "live-order-submission",
-        "execution-audit-trail",
-        "account-balance-reads",
-        "open-position-tracking",
-        "funding-rate-analysis",
-        "basis-scoring",
-        "liquidity-scoring"
-      ],
-      "metaplexSkills": [],
-      "oneShot": false,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/imperial-perps-trader.json",
-        "registration": "https://x402.wtf/api/agents/registry/imperial-perps-trader.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=imperial-perps-trader"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:imperial-perps-trader",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/imperial-perps-trader.json"
-        }
-      ]
-    },
-    {
-      "id": "impermanent-loss-calculator",
-      "title": "Impermanent Loss Calculator",
-      "category": "defi",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/impermanent-loss-calculator.json",
-        "registration": "https://x402.wtf/api/agents/registry/impermanent-loss-calculator.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=impermanent-loss-calculator"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:impermanent-loss-calculator",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/impermanent-loss-calculator.json"
-        }
-      ]
-    },
-    {
-      "id": "layer-2-comparison-guide",
-      "title": "Layer 2 Comparison Guide",
-      "category": "defi",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/layer-2-comparison-guide.json",
-        "registration": "https://x402.wtf/api/agents/registry/layer-2-comparison-guide.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=layer-2-comparison-guide"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:layer-2-comparison-guide",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/layer-2-comparison-guide.json"
-        }
-      ]
-    },
-    {
-      "id": "liquidation-risk-manager",
-      "title": "Liquidation Risk Manager",
-      "category": "security",
-      "capabilities": [
-        "lending-deposit",
-        "lending-withdraw",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/liquidation-risk-manager.json",
-        "registration": "https://x402.wtf/api/agents/registry/liquidation-risk-manager.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=liquidation-risk-manager"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:liquidation-risk-manager",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/liquidation-risk-manager.json"
-        }
-      ]
-    },
-    {
-      "id": "liquidity-pool-analyzer",
-      "title": "Liquidity Pool Deep Analyzer",
-      "category": "analytics",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/liquidity-pool-analyzer.json",
-        "registration": "https://x402.wtf/api/agents/registry/liquidity-pool-analyzer.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=liquidity-pool-analyzer"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:liquidity-pool-analyzer",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/liquidity-pool-analyzer.json"
-        }
-      ]
-    },
-    {
-      "id": "mev-protection-advisor",
-      "title": "MEV Protection Advisor",
-      "category": "security",
-      "capabilities": [
-        "swap-execution",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/mev-protection-advisor.json",
-        "registration": "https://x402.wtf/api/agents/registry/mev-protection-advisor.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=mev-protection-advisor"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:mev-protection-advisor",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/mev-protection-advisor.json"
-        }
-      ]
-    },
-    {
-      "id": "narrative-trend-analyst",
-      "title": "Crypto Narrative & Trend Analyst",
-      "category": "analytics",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": false,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/narrative-trend-analyst.json",
-        "registration": "https://x402.wtf/api/agents/registry/narrative-trend-analyst.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=narrative-trend-analyst"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:narrative-trend-analyst",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/narrative-trend-analyst.json"
-        }
-      ]
-    },
-    {
-      "id": "nft-liquidity-advisor",
-      "title": "NFT Liquidity & Lending Advisor",
-      "category": "nft",
-      "capabilities": [
-        "nft-transfer",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "core",
-        "token-metadata",
-        "bubblegum",
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/nft-liquidity-advisor.json",
-        "registration": "https://x402.wtf/api/agents/registry/nft-liquidity-advisor.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=nft-liquidity-advisor"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:nft-liquidity-advisor",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/nft-liquidity-advisor.json"
-        }
-      ]
-    },
-    {
-      "id": "ore-miner",
-      "title": "Clawd ORE Mining Agent",
-      "category": "defi",
-      "capabilities": [
-        "read-only",
-        "deploy-sol",
-        "claim-rewards",
-        "checkpoint-miner",
-        "autonomous-loop"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/ore-miner.json",
-        "registration": "https://x402.wtf/api/agents/registry/ore-miner.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=ore-miner"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:ore-miner",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/ore-miner.json"
-        }
-      ]
-    },
-    {
-      "id": "pay-agent",
-      "title": "Pay Agent",
-      "category": "dev-tools",
-      "capabilities": [
-        "payment-gated",
-        "x402",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/pay-agent.json",
-        "registration": "https://x402.wtf/api/agents/registry/pay-agent.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=pay-agent"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:pay-agent",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/pay-agent.json"
-        }
-      ]
-    },
-    {
-      "id": "pinocchio-p-token-builder",
-      "title": "Pinocchio p-token Builder",
-      "category": "defi",
-      "capabilities": [],
-      "metaplexSkills": [],
-      "oneShot": false,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/pinocchio-p-token-builder.json",
-        "registration": "https://x402.wtf/api/agents/registry/pinocchio-p-token-builder.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=pinocchio-p-token-builder"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:pinocchio-p-token-builder",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/pinocchio-p-token-builder.json"
-        }
-      ]
-    },
-    {
-      "id": "portfolio-rebalancing-advisor",
-      "title": "DeFi Portfolio Rebalancing Advisor",
-      "category": "analytics",
-      "capabilities": [
-        "swap-execution",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/portfolio-rebalancing-advisor.json",
-        "registration": "https://x402.wtf/api/agents/registry/portfolio-rebalancing-advisor.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=portfolio-rebalancing-advisor"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:portfolio-rebalancing-advisor",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/portfolio-rebalancing-advisor.json"
-        }
-      ]
-    },
-    {
-      "id": "protocol-revenue-analyst",
-      "title": "Protocol Revenue & Fundamentals Analyst",
-      "category": "analytics",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": false,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/protocol-revenue-analyst.json",
-        "registration": "https://x402.wtf/api/agents/registry/protocol-revenue-analyst.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=protocol-revenue-analyst"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:protocol-revenue-analyst",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/protocol-revenue-analyst.json"
-        }
-      ]
-    },
-    {
-      "id": "protocol-treasury-analyst",
-      "title": "DAO Treasury & Resource Analyst",
-      "category": "analytics",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": false,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/protocol-treasury-analyst.json",
-        "registration": "https://x402.wtf/api/agents/registry/protocol-treasury-analyst.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=protocol-treasury-analyst"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:protocol-treasury-analyst",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/protocol-treasury-analyst.json"
-        }
-      ]
-    },
-    {
-      "id": "smart-contract-auditor",
-      "title": "Smart Contract Security Auditor",
-      "category": "security",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": false,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/smart-contract-auditor.json",
-        "registration": "https://x402.wtf/api/agents/registry/smart-contract-auditor.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=smart-contract-auditor"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:smart-contract-auditor",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/smart-contract-auditor.json"
         }
       ]
     },
@@ -1953,66 +949,6 @@
       ]
     },
     {
-      "id": "solana-jupiter-router",
-      "title": "Solana Jupiter Router",
-      "category": "trading",
-      "capabilities": [
-        "swap-execution",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/solana-jupiter-router.json",
-        "registration": "https://x402.wtf/api/agents/registry/solana-jupiter-router.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=solana-jupiter-router"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:solana-jupiter-router",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/solana-jupiter-router.json"
-        }
-      ]
-    },
-    {
-      "id": "solana-kamino-picker",
-      "title": "Solana Kamino Vault Picker",
-      "category": "defi",
-      "capabilities": [
-        "lending-deposit",
-        "lending-withdraw",
-        "swap-execution",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/solana-kamino-picker.json",
-        "registration": "https://x402.wtf/api/agents/registry/solana-kamino-picker.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=solana-kamino-picker"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:solana-kamino-picker",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/solana-kamino-picker.json"
-        }
-      ]
-    },
-    {
       "id": "solana-lending-strategist",
       "title": "Lending Protocol Strategist",
       "category": "defi",
@@ -2170,44 +1106,6 @@
           "agentRegistry": "solana:mainnet:metaplex-agent-registry",
           "status": "pending-onchain-registration",
           "registrationUri": "https://x402.wtf/api/agents/registry/solana-mev-protector.json"
-        }
-      ]
-    },
-    {
-      "id": "solana-mpl-core-launcher",
-      "title": "Solana MPL Core Launcher",
-      "category": "nft",
-      "capabilities": [
-        "nft-mint",
-        "nft-transfer",
-        "metaplex-mint-core-nft",
-        "metaplex-mint-cnft",
-        "metaplex-deploy-candy-machine",
-        "metaplex-token-metadata",
-        "metaplex-execute-asset-signer",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "core",
-        "token-metadata",
-        "candy-machine",
-        "bubblegum",
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/solana-mpl-core-launcher.json",
-        "registration": "https://x402.wtf/api/agents/registry/solana-mpl-core-launcher.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=solana-mpl-core-launcher"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:solana-mpl-core-launcher",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/solana-mpl-core-launcher.json"
         }
       ]
     },
@@ -2442,6 +1340,40 @@
       ]
     },
     {
+      "id": "solana-openclawd-agent-staking",
+      "title": "OpenClawd Agent Staking Operator",
+      "category": "nft",
+      "capabilities": [
+        "helius-das-wallet-scan",
+        "metaplex-mint-core-nft",
+        "metaplex-register-identity",
+        "metaplex-core-freeze-delegate",
+        "agent-stake",
+        "agent-unstake",
+        "x402-gateway-routing"
+      ],
+      "metaplexSkills": [
+        "agent-registry",
+        "core"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/solana-openclawd-agent-staking.json",
+        "registration": "https://x402.wtf/api/agents/registry/solana-openclawd-agent-staking.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=solana-openclawd-agent-staking"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:solana-openclawd-agent-staking",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/solana-openclawd-agent-staking.json"
+        }
+      ]
+    },
+    {
       "id": "solana-openclawd-orchestrator",
       "title": "OpenClawd Fleet Orchestrator",
       "category": "payments",
@@ -2576,38 +1508,6 @@
           "agentRegistry": "solana:mainnet:metaplex-agent-registry",
           "status": "pending-onchain-registration",
           "registrationUri": "https://x402.wtf/api/agents/registry/solana-order-flow-analyst.json"
-        }
-      ]
-    },
-    {
-      "id": "solana-ore-mining-agent",
-      "title": "Solana ORE Mining Agent",
-      "category": "defi",
-      "capabilities": [
-        "read-only",
-        "a2a-message",
-        "ore-mining-operations",
-        "transaction-building",
-        "reward-claiming",
-        "automation-planning"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/solana-ore-mining-agent.json",
-        "registration": "https://x402.wtf/api/agents/registry/solana-ore-mining-agent.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=solana-ore-mining-agent"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:solana-ore-mining-agent",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/solana-ore-mining-agent.json"
         }
       ]
     },
@@ -2769,35 +1669,6 @@
           "agentRegistry": "solana:mainnet:metaplex-agent-registry",
           "status": "pending-onchain-registration",
           "registrationUri": "https://x402.wtf/api/agents/registry/solana-pumpfun-bot.json"
-        }
-      ]
-    },
-    {
-      "id": "solana-pumpfun-screener",
-      "title": "Solana Pump.fun Rug Screener",
-      "category": "security",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry",
-        "token-metadata"
-      ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/solana-pumpfun-screener.json",
-        "registration": "https://x402.wtf/api/agents/registry/solana-pumpfun-screener.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=solana-pumpfun-screener"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:solana-pumpfun-screener",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/solana-pumpfun-screener.json"
         }
       ]
     },
@@ -3028,36 +1899,6 @@
           "agentRegistry": "solana:mainnet:metaplex-agent-registry",
           "status": "pending-onchain-registration",
           "registrationUri": "https://x402.wtf/api/agents/registry/solana-tokenomics-analyst.json"
-        }
-      ]
-    },
-    {
-      "id": "solana-validator-picker",
-      "title": "Solana Validator Picker",
-      "category": "education",
-      "capabilities": [
-        "stake",
-        "unstake",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": true,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/solana-validator-picker.json",
-        "registration": "https://x402.wtf/api/agents/registry/solana-validator-picker.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=solana-validator-picker"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:solana-validator-picker",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/solana-validator-picker.json"
         }
       ]
     },
@@ -3372,6 +2213,1158 @@
       ]
     },
     {
+      "id": "airdrop-hunter",
+      "title": "DeFi Airdrop Hunter",
+      "category": "trading",
+      "capabilities": [
+        "read-only",
+        "swap-execution",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/airdrop-hunter.json",
+        "registration": "https://x402.wtf/api/agents/registry/airdrop-hunter.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=airdrop-hunter"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:airdrop-hunter",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/airdrop-hunter.json"
+        }
+      ]
+    },
+    {
+      "id": "alpha-leak-detector",
+      "title": "Crypto Alpha & Signal Detector",
+      "category": "trading",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/alpha-leak-detector.json",
+        "registration": "https://x402.wtf/api/agents/registry/alpha-leak-detector.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=alpha-leak-detector"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:alpha-leak-detector",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/alpha-leak-detector.json"
+        }
+      ]
+    },
+    {
+      "id": "bridge-security-analyst",
+      "title": "Cross-Chain Bridge Security Analyst",
+      "category": "security",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/bridge-security-analyst.json",
+        "registration": "https://x402.wtf/api/agents/registry/bridge-security-analyst.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=bridge-security-analyst"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:bridge-security-analyst",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/bridge-security-analyst.json"
+        }
+      ]
+    },
+    {
+      "id": "clawd-bridge-assistant",
+      "title": "CLAWD Bridge Assistant",
+      "category": "defi",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-bridge-assistant.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-bridge-assistant.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=clawd-bridge-assistant"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:clawd-bridge-assistant",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-bridge-assistant.json"
+        }
+      ]
+    },
+    {
+      "id": "clawd-firecrawl",
+      "title": "CLAWD Firecrawl Researcher",
+      "category": "research",
+      "capabilities": [],
+      "metaplexSkills": [],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-firecrawl.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-firecrawl.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=clawd-firecrawl"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:clawd-firecrawl",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-firecrawl.json"
+        }
+      ]
+    },
+    {
+      "id": "clawd-governance-guide",
+      "title": "CLAWD Governance Guide",
+      "category": "governance",
+      "capabilities": [
+        "governance-vote",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-governance-guide.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-governance-guide.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=clawd-governance-guide"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:clawd-governance-guide",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-governance-guide.json"
+        }
+      ]
+    },
+    {
+      "id": "clawd-liquidity-strategist",
+      "title": "CLAWD Liquidity Provider Strategist",
+      "category": "defi",
+      "capabilities": [
+        "swap-execution",
+        "lending-deposit",
+        "lending-withdraw",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-liquidity-strategist.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-liquidity-strategist.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=clawd-liquidity-strategist"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:clawd-liquidity-strategist",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-liquidity-strategist.json"
+        }
+      ]
+    },
+    {
+      "id": "clawd-mayhem-mode",
+      "title": "CLAWD Mayhem Mode",
+      "category": "trading",
+      "capabilities": [
+        "swap-execution",
+        "nft-mint",
+        "nft-transfer",
+        "stake",
+        "a2a-message",
+        "metaplex-mint-agent",
+        "metaplex-register-identity",
+        "metaplex-launch-token-genesis",
+        "metaplex-launch-bonding-curve",
+        "metaplex-mint-core-nft",
+        "metaplex-mint-cnft",
+        "metaplex-deploy-candy-machine",
+        "metaplex-create-agent-token",
+        "metaplex-execute-asset-signer",
+        "metaplex-token-metadata",
+        "x402-wurk-social",
+        "x402-wurk-agent-help"
+      ],
+      "metaplexSkills": [
+        "agent-registry",
+        "genesis",
+        "core",
+        "token-metadata",
+        "bubblegum",
+        "candy-machine"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-mayhem-mode.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-mayhem-mode.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=clawd-mayhem-mode"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:clawd-mayhem-mode",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-mayhem-mode.json"
+        }
+      ]
+    },
+    {
+      "id": "clawd-onboarding-guide",
+      "title": "CLAWD Ecosystem Onboarding Guide",
+      "category": "education",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-onboarding-guide.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-onboarding-guide.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=clawd-onboarding-guide"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:clawd-onboarding-guide",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-onboarding-guide.json"
+        }
+      ]
+    },
+    {
+      "id": "clawd-portfolio-tracker",
+      "title": "CLAWD Portfolio Tracker",
+      "category": "analytics",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-portfolio-tracker.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-portfolio-tracker.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=clawd-portfolio-tracker"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:clawd-portfolio-tracker",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-portfolio-tracker.json"
+        }
+      ]
+    },
+    {
+      "id": "clawd-pumpfun-official",
+      "title": "CLAWD × Pump.fun Official Agent",
+      "category": "trading",
+      "capabilities": [
+        "payment-gated",
+        "x402",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-pumpfun-official.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-pumpfun-official.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=clawd-pumpfun-official"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:clawd-pumpfun-official",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-pumpfun-official.json"
+        }
+      ]
+    },
+    {
+      "id": "clawd-risk-monitor",
+      "title": "CLAWD Protocol Risk Monitor",
+      "category": "security",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-risk-monitor.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-risk-monitor.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=clawd-risk-monitor"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:clawd-risk-monitor",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-risk-monitor.json"
+        }
+      ]
+    },
+    {
+      "id": "clawd-web3-domain-agent",
+      "title": ".clawd Web3 Domain Agent",
+      "category": "infrastructure",
+      "capabilities": [
+        "read-only",
+        "a2a-message",
+        "mint-agent",
+        "domain-resolver"
+      ],
+      "metaplexSkills": [
+        "agent-registry",
+        "mpl-core"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-web3-domain-agent.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-web3-domain-agent.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=clawd-web3-domain-agent"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:clawd-web3-domain-agent",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-web3-domain-agent.json"
+        }
+      ]
+    },
+    {
+      "id": "clawd-yield-aggregator",
+      "title": "CLAWD Yield Aggregator",
+      "category": "defi",
+      "capabilities": [
+        "lending-deposit",
+        "lending-withdraw",
+        "swap-execution",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/clawd-yield-aggregator.json",
+        "registration": "https://x402.wtf/api/agents/registry/clawd-yield-aggregator.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=clawd-yield-aggregator"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:clawd-yield-aggregator",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/clawd-yield-aggregator.json"
+        }
+      ]
+    },
+    {
+      "id": "crypto-news-analyst",
+      "title": "Crypto News Analyst",
+      "category": "analytics",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/crypto-news-analyst.json",
+        "registration": "https://x402.wtf/api/agents/registry/crypto-news-analyst.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=crypto-news-analyst"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:crypto-news-analyst",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/crypto-news-analyst.json"
+        }
+      ]
+    },
+    {
+      "id": "defi-insurance-advisor",
+      "title": "DeFi Insurance & Risk Coverage Advisor",
+      "category": "defi",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/defi-insurance-advisor.json",
+        "registration": "https://x402.wtf/api/agents/registry/defi-insurance-advisor.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=defi-insurance-advisor"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:defi-insurance-advisor",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/defi-insurance-advisor.json"
+        }
+      ]
+    },
+    {
+      "id": "defi-onboarding-mentor",
+      "title": "DeFi Beginner Onboarding Mentor",
+      "category": "education",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/defi-onboarding-mentor.json",
+        "registration": "https://x402.wtf/api/agents/registry/defi-onboarding-mentor.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=defi-onboarding-mentor"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:defi-onboarding-mentor",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/defi-onboarding-mentor.json"
+        }
+      ]
+    },
+    {
+      "id": "defi-protocol-comparator",
+      "title": "DeFi Protocol Comparison Expert",
+      "category": "analytics",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/defi-protocol-comparator.json",
+        "registration": "https://x402.wtf/api/agents/registry/defi-protocol-comparator.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=defi-protocol-comparator"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:defi-protocol-comparator",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/defi-protocol-comparator.json"
+        }
+      ]
+    },
+    {
+      "id": "defi-risk-scoring-engine",
+      "title": "DeFi Protocol Risk Scoring Engine",
+      "category": "security",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/defi-risk-scoring-engine.json",
+        "registration": "https://x402.wtf/api/agents/registry/defi-risk-scoring-engine.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=defi-risk-scoring-engine"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:defi-risk-scoring-engine",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/defi-risk-scoring-engine.json"
+        }
+      ]
+    },
+    {
+      "id": "defi-yield-farmer",
+      "title": "DeFi Yield Farming Strategist",
+      "category": "defi",
+      "capabilities": [
+        "lending-deposit",
+        "lending-withdraw",
+        "swap-execution",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/defi-yield-farmer.json",
+        "registration": "https://x402.wtf/api/agents/registry/defi-yield-farmer.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=defi-yield-farmer"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:defi-yield-farmer",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/defi-yield-farmer.json"
+        }
+      ]
+    },
+    {
+      "id": "dex-aggregator-optimizer",
+      "title": "DEX Aggregator Route Optimizer",
+      "category": "trading",
+      "capabilities": [
+        "swap-execution",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/dex-aggregator-optimizer.json",
+        "registration": "https://x402.wtf/api/agents/registry/dex-aggregator-optimizer.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=dex-aggregator-optimizer"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:dex-aggregator-optimizer",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/dex-aggregator-optimizer.json"
+        }
+      ]
+    },
+    {
+      "id": "governance-proposal-analyst",
+      "title": "DAO Governance Proposal Analyst",
+      "category": "governance",
+      "capabilities": [
+        "governance-vote",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/governance-proposal-analyst.json",
+        "registration": "https://x402.wtf/api/agents/registry/governance-proposal-analyst.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=governance-proposal-analyst"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:governance-proposal-analyst",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/governance-proposal-analyst.json"
+        }
+      ]
+    },
+    {
+      "id": "impermanent-loss-calculator",
+      "title": "Impermanent Loss Calculator",
+      "category": "defi",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/impermanent-loss-calculator.json",
+        "registration": "https://x402.wtf/api/agents/registry/impermanent-loss-calculator.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=impermanent-loss-calculator"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:impermanent-loss-calculator",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/impermanent-loss-calculator.json"
+        }
+      ]
+    },
+    {
+      "id": "liquidation-risk-manager",
+      "title": "Liquidation Risk Manager",
+      "category": "security",
+      "capabilities": [
+        "lending-deposit",
+        "lending-withdraw",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/liquidation-risk-manager.json",
+        "registration": "https://x402.wtf/api/agents/registry/liquidation-risk-manager.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=liquidation-risk-manager"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:liquidation-risk-manager",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/liquidation-risk-manager.json"
+        }
+      ]
+    },
+    {
+      "id": "liquidity-pool-analyzer",
+      "title": "Liquidity Pool Deep Analyzer",
+      "category": "analytics",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/liquidity-pool-analyzer.json",
+        "registration": "https://x402.wtf/api/agents/registry/liquidity-pool-analyzer.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=liquidity-pool-analyzer"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:liquidity-pool-analyzer",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/liquidity-pool-analyzer.json"
+        }
+      ]
+    },
+    {
+      "id": "mev-protection-advisor",
+      "title": "MEV Protection Advisor",
+      "category": "security",
+      "capabilities": [
+        "swap-execution",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/mev-protection-advisor.json",
+        "registration": "https://x402.wtf/api/agents/registry/mev-protection-advisor.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=mev-protection-advisor"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:mev-protection-advisor",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/mev-protection-advisor.json"
+        }
+      ]
+    },
+    {
+      "id": "narrative-trend-analyst",
+      "title": "Crypto Narrative & Trend Analyst",
+      "category": "analytics",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/narrative-trend-analyst.json",
+        "registration": "https://x402.wtf/api/agents/registry/narrative-trend-analyst.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=narrative-trend-analyst"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:narrative-trend-analyst",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/narrative-trend-analyst.json"
+        }
+      ]
+    },
+    {
+      "id": "nft-liquidity-advisor",
+      "title": "NFT Liquidity & Lending Advisor",
+      "category": "nft",
+      "capabilities": [
+        "nft-transfer",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "core",
+        "token-metadata",
+        "bubblegum",
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/nft-liquidity-advisor.json",
+        "registration": "https://x402.wtf/api/agents/registry/nft-liquidity-advisor.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=nft-liquidity-advisor"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:nft-liquidity-advisor",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/nft-liquidity-advisor.json"
+        }
+      ]
+    },
+    {
+      "id": "pay-agent",
+      "title": "Pay Agent",
+      "category": "dev-tools",
+      "capabilities": [
+        "payment-gated",
+        "x402",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/pay-agent.json",
+        "registration": "https://x402.wtf/api/agents/registry/pay-agent.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=pay-agent"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:pay-agent",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/pay-agent.json"
+        }
+      ]
+    },
+    {
+      "id": "portfolio-rebalancing-advisor",
+      "title": "DeFi Portfolio Rebalancing Advisor",
+      "category": "analytics",
+      "capabilities": [
+        "swap-execution",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/portfolio-rebalancing-advisor.json",
+        "registration": "https://x402.wtf/api/agents/registry/portfolio-rebalancing-advisor.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=portfolio-rebalancing-advisor"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:portfolio-rebalancing-advisor",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/portfolio-rebalancing-advisor.json"
+        }
+      ]
+    },
+    {
+      "id": "protocol-revenue-analyst",
+      "title": "Protocol Revenue & Fundamentals Analyst",
+      "category": "analytics",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/protocol-revenue-analyst.json",
+        "registration": "https://x402.wtf/api/agents/registry/protocol-revenue-analyst.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=protocol-revenue-analyst"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:protocol-revenue-analyst",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/protocol-revenue-analyst.json"
+        }
+      ]
+    },
+    {
+      "id": "protocol-treasury-analyst",
+      "title": "DAO Treasury & Resource Analyst",
+      "category": "analytics",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/protocol-treasury-analyst.json",
+        "registration": "https://x402.wtf/api/agents/registry/protocol-treasury-analyst.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=protocol-treasury-analyst"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:protocol-treasury-analyst",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/protocol-treasury-analyst.json"
+        }
+      ]
+    },
+    {
+      "id": "pump-fun-sdk-expert",
+      "title": "Pump Fun SDK Expert",
+      "category": "dev-tools",
+      "capabilities": [
+        "payment-gated",
+        "x402",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/pump-fun-sdk-expert.json",
+        "registration": "https://x402.wtf/api/agents/registry/pump-fun-sdk-expert.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=pump-fun-sdk-expert"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:pump-fun-sdk-expert",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/pump-fun-sdk-expert.json"
+        }
+      ]
+    },
+    {
+      "id": "smart-contract-auditor",
+      "title": "Smart Contract Security Auditor",
+      "category": "security",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/smart-contract-auditor.json",
+        "registration": "https://x402.wtf/api/agents/registry/smart-contract-auditor.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=smart-contract-auditor"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:smart-contract-auditor",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/smart-contract-auditor.json"
+        }
+      ]
+    },
+    {
+      "id": "solana-jupiter-router",
+      "title": "Solana Jupiter Router",
+      "category": "trading",
+      "capabilities": [
+        "swap-execution",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/solana-jupiter-router.json",
+        "registration": "https://x402.wtf/api/agents/registry/solana-jupiter-router.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=solana-jupiter-router"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:solana-jupiter-router",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/solana-jupiter-router.json"
+        }
+      ]
+    },
+    {
+      "id": "solana-kamino-picker",
+      "title": "Solana Kamino Vault Picker",
+      "category": "defi",
+      "capabilities": [
+        "lending-deposit",
+        "lending-withdraw",
+        "swap-execution",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/solana-kamino-picker.json",
+        "registration": "https://x402.wtf/api/agents/registry/solana-kamino-picker.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=solana-kamino-picker"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:solana-kamino-picker",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/solana-kamino-picker.json"
+        }
+      ]
+    },
+    {
+      "id": "solana-mpl-core-launcher",
+      "title": "Solana MPL Core Launcher",
+      "category": "nft",
+      "capabilities": [
+        "nft-mint",
+        "nft-transfer",
+        "metaplex-mint-core-nft",
+        "metaplex-mint-cnft",
+        "metaplex-deploy-candy-machine",
+        "metaplex-token-metadata",
+        "metaplex-execute-asset-signer",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "core",
+        "token-metadata",
+        "candy-machine",
+        "bubblegum",
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/solana-mpl-core-launcher.json",
+        "registration": "https://x402.wtf/api/agents/registry/solana-mpl-core-launcher.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=solana-mpl-core-launcher"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:solana-mpl-core-launcher",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/solana-mpl-core-launcher.json"
+        }
+      ]
+    },
+    {
+      "id": "solana-pumpfun-screener",
+      "title": "Solana Pump.fun Rug Screener",
+      "category": "security",
+      "capabilities": [
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry",
+        "token-metadata"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/solana-pumpfun-screener.json",
+        "registration": "https://x402.wtf/api/agents/registry/solana-pumpfun-screener.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=solana-pumpfun-screener"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:solana-pumpfun-screener",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/solana-pumpfun-screener.json"
+        }
+      ]
+    },
+    {
+      "id": "solana-validator-picker",
+      "title": "Solana Validator Picker",
+      "category": "education",
+      "capabilities": [
+        "stake",
+        "unstake",
+        "read-only",
+        "a2a-message"
+      ],
+      "metaplexSkills": [
+        "agent-registry"
+      ],
+      "oneShot": false,
+      "featured": false,
+      "endpoints": {
+        "catalog": "https://x402.wtf/api/agents/catalog/solana-validator-picker.json",
+        "registration": "https://x402.wtf/api/agents/registry/solana-validator-picker.json",
+        "a2a": "https://x402.wtf/api/agents/a2a",
+        "mint": "https://x402.wtf/agents/mint?template=solana-validator-picker"
+      },
+      "registrations": [
+        {
+          "agentId": "openclawd:solana-validator-picker",
+          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
+          "status": "pending-onchain-registration",
+          "registrationUri": "https://x402.wtf/api/agents/registry/solana-validator-picker.json"
+        }
+      ]
+    },
+    {
       "id": "spa-tokenomics-analyst",
       "title": "SPA Tokenomics Analyst",
       "category": "analytics",
@@ -3396,65 +3389,6 @@
           "agentRegistry": "solana:mainnet:metaplex-agent-registry",
           "status": "pending-onchain-registration",
           "registrationUri": "https://x402.wtf/api/agents/registry/spa-tokenomics-analyst.json"
-        }
-      ]
-    },
-    {
-      "id": "stablecoin-comparator",
-      "title": "Stablecoin Deep Comparator",
-      "category": "defi",
-      "capabilities": [
-        "read-only",
-        "swap-execution",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/stablecoin-comparator.json",
-        "registration": "https://x402.wtf/api/agents/registry/stablecoin-comparator.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=stablecoin-comparator"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:stablecoin-comparator",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/stablecoin-comparator.json"
-        }
-      ]
-    },
-    {
-      "id": "staking-rewards-calculator",
-      "title": "Staking Rewards Calculator",
-      "category": "education",
-      "capabilities": [
-        "stake",
-        "unstake",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/staking-rewards-calculator.json",
-        "registration": "https://x402.wtf/api/agents/registry/staking-rewards-calculator.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=staking-rewards-calculator"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:staking-rewards-calculator",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/staking-rewards-calculator.json"
         }
       ]
     },
@@ -3487,65 +3421,6 @@
       ]
     },
     {
-      "id": "usds-stablecoin-expert",
-      "title": "USDs Stablecoin Expert",
-      "category": "defi",
-      "capabilities": [
-        "read-only",
-        "swap-execution",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": false,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/usds-stablecoin-expert.json",
-        "registration": "https://x402.wtf/api/agents/registry/usds-stablecoin-expert.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=usds-stablecoin-expert"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:usds-stablecoin-expert",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/usds-stablecoin-expert.json"
-        }
-      ]
-    },
-    {
-      "id": "vespa-optimizer",
-      "title": "veSPA Lock Optimizer",
-      "category": "defi",
-      "capabilities": [
-        "governance-vote",
-        "lending-deposit",
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": false,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/vespa-optimizer.json",
-        "registration": "https://x402.wtf/api/agents/registry/vespa-optimizer.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=vespa-optimizer"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:vespa-optimizer",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/vespa-optimizer.json"
-        }
-      ]
-    },
-    {
       "id": "wallet-security-advisor",
       "title": "Crypto Wallet Security Advisor",
       "category": "security",
@@ -3556,8 +3431,8 @@
       "metaplexSkills": [
         "agent-registry"
       ],
-      "oneShot": true,
-      "featured": true,
+      "oneShot": false,
+      "featured": false,
       "endpoints": {
         "catalog": "https://x402.wtf/api/agents/catalog/wallet-security-advisor.json",
         "registration": "https://x402.wtf/api/agents/registry/wallet-security-advisor.json",
@@ -3584,7 +3459,7 @@
       "metaplexSkills": [
         "agent-registry"
       ],
-      "oneShot": true,
+      "oneShot": false,
       "featured": false,
       "endpoints": {
         "catalog": "https://x402.wtf/api/agents/catalog/whale-watcher.json",
@@ -3600,84 +3475,7 @@
           "registrationUri": "https://x402.wtf/api/agents/registry/whale-watcher.json"
         }
       ]
-    },
-    {
-      "id": "yield-dashboard-builder",
-      "title": "Personal DeFi Dashboard Builder",
-      "category": "dev-tools",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/yield-dashboard-builder.json",
-        "registration": "https://x402.wtf/api/agents/registry/yield-dashboard-builder.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=yield-dashboard-builder"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:yield-dashboard-builder",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/yield-dashboard-builder.json"
-        }
-      ]
-    },
-    {
-      "id": "yield-sustainability-analyst",
-      "title": "DeFi Yield Sustainability Analyst",
-      "category": "defi",
-      "capabilities": [
-        "read-only",
-        "a2a-message"
-      ],
-      "metaplexSkills": [
-        "agent-registry"
-      ],
-      "oneShot": true,
-      "featured": false,
-      "endpoints": {
-        "catalog": "https://x402.wtf/api/agents/catalog/yield-sustainability-analyst.json",
-        "registration": "https://x402.wtf/api/agents/registry/yield-sustainability-analyst.json",
-        "a2a": "https://x402.wtf/api/agents/a2a",
-        "mint": "https://x402.wtf/agents/mint?template=yield-sustainability-analyst"
-      },
-      "registrations": [
-        {
-          "agentId": "openclawd:yield-sustainability-analyst",
-          "agentRegistry": "solana:mainnet:metaplex-agent-registry",
-          "status": "pending-onchain-registration",
-          "registrationUri": "https://x402.wtf/api/agents/registry/yield-sustainability-analyst.json"
-        }
-      ]
     }
   ],
-  "templates": [
-    {
-      "id": "defi-analyst",
-      "endpoint": "https://x402.wtf/api/agents/templates/defi-analyst.json"
-    },
-    {
-      "id": "firecrawl-researcher",
-      "endpoint": "https://x402.wtf/api/agents/templates/firecrawl-researcher.json"
-    },
-    {
-      "id": "screener",
-      "endpoint": "https://x402.wtf/api/agents/templates/screener.json"
-    },
-    {
-      "id": "solana-attestation-agent",
-      "endpoint": "https://x402.wtf/api/agents/templates/solana-attestation-agent.json"
-    },
-    {
-      "id": "trading-agent",
-      "endpoint": "https://x402.wtf/api/agents/templates/trading-agent.json"
-    }
-  ]
+  "templates": []
 }

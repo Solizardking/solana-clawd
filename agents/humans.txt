@@ -1,6 +1,6 @@
 /* TEAM */
-Creator: x402agent
-GitHub: https://github.com/x402agent
+Creator: 8bitsats
+GitHub: https://github.com/8bitsats
 From: Earth
 
 /* SITE */

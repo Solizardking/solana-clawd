@@ -15,9 +15,7 @@
       "indexing",
       "analytics",
       "geyser",
-      "helius",
-      "clawd",
-      "solana-clawd"
+      "helius"
     ],
     "title": "Blockchain Data Pipeline"
   },

@@ -7,7 +7,7 @@
   "external_url": "https://x402.wtf/agents/defi-yield-farmer",
   "active": true,
   "createdAt": "2026-04-16",
-  "updatedAt": "2026-05-24T20:34:54.440Z",
+  "updatedAt": "2026-06-10T02:06:27.541Z",
   "tags": [
     "defi",
     "yield-farming",
@@ -19,8 +19,7 @@
     "kamino",
     "meteora",
     "drift",
-    "one-shot",
-    "solana-clawd"
+    "one-shot"
   ],
   "categories": [
     "defi"

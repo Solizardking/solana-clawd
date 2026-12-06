@@ -15,9 +15,7 @@
       "metrics",
       "tvl",
       "analytics",
-      "dashboard",
-      "clawd",
-      "solana-clawd"
+      "dashboard"
     ],
     "title": "On-Chain Metrics Dashboard"
   },

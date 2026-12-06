@@ -84,9 +84,7 @@
       "catalog",
       "authoring",
       "pay",
-      "gateway",
-      "clawd",
-      "solana-clawd"
+      "gateway"
     ],
     "title": "x402 Provider Author"
   },

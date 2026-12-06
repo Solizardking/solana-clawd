@@ -86,9 +86,7 @@
       "live-data",
       "narratives",
       "payments",
-      "openclawd",
-      "clawd",
-      "solana-clawd"
+      "openclawd"
     ],
     "title": "x402 Research Broker"
   },

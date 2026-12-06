@@ -15,9 +15,7 @@
       "das",
       "webhooks",
       "enhanced-api",
-      "rpc",
-      "clawd",
-      "solana-clawd"
+      "rpc"
     ],
     "title": "Helius API Specialist"
   },
