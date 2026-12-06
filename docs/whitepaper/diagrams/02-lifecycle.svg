@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" font-family="Inter, 'Fira Sans', sans-serif">
+<title>Agent lifecycle</title>
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9d95c4"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14F195"/></marker>
+</defs>
+<rect width="760" height="380" rx="14" fill="#0b0716"/>
+<rect x="1" y="1" width="758" height="378" rx="14" fill="none" stroke="#9945FF" stroke-opacity=".45"/>
+<rect x="24" y="100" width="120" height="64" rx="9" fill="#17102b" stroke="#14F195" stroke-width="1.6"/>
+<text x="84.0" y="128.0" font-size="14.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Spawn</text>
+<text x="84.0" y="146.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">keypair + SHELL.md</text>
+<rect x="204" y="92" width="160" height="80" rx="9" fill="#17102b" stroke="#9945FF" stroke-width="1.6"/>
+<text x="284.0" y="128.0" font-size="14.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Operate</text>
+<text x="284.0" y="146.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">spend · trade · talk</text>
+<rect x="470" y="24" width="150" height="60" rx="9" fill="#17102b" stroke="#29d3ff" stroke-width="1.6"/>
+<text x="545.0" y="50.0" font-size="14.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Molt</text>
+<text x="545.0" y="68.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">shell changes</text>
+<rect x="470" y="118" width="150" height="60" rx="9" fill="#17102b" stroke="#ff3df2" stroke-width="1.6"/>
+<text x="545.0" y="144.0" font-size="14.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Drift</text>
+<text x="545.0" y="162.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">uncertain: do nothing</text>
+<rect x="640" y="200" width="100" height="60" rx="9" fill="#17102b" stroke="#ff5a4e" stroke-width="1.6"/>
+<text x="690.0" y="217.0" font-size="14.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Beach</text>
+<text x="690.0" y="235.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">controlled</text>
+<text x="690.0" y="253.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">shutdown</text>
+<line x1="144" y1="132" x2="202" y2="132" stroke="#14F195" stroke-width="1.6" marker-end="url(#ag)"/>
+<line x1="364" y1="112" x2="468" y2="60" stroke="#29d3ff" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="420" y="70" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">update</text>
+<path d="M468 74 L 400 78 L 364 100" fill="none" stroke="#29d3ff" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="430" y="102" font-size="12.5" fill="#29d3ff" font-weight="400" text-anchor="middle" fill-opacity="1">same laws</text>
+<line x1="364" y1="140" x2="468" y2="140" stroke="#9d95c4" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="416" y="134" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">ambiguity</text>
+<path d="M468 166 L 414 166 L 364 156" fill="none" stroke="#ff3df2" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="412" y="184" font-size="12.5" fill="#ff3df2" font-weight="400" text-anchor="middle" fill-opacity="1">clarity</text>
+<path d="M284 172 C 290 250, 520 250, 638 235" fill="none" stroke="#ff5a4e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="450" y="262" font-size="12.5" fill="#ff5a4e" font-weight="400" text-anchor="middle" fill-opacity="1">harm is the only path, or a legitimate stop</text>
+<rect x="24" y="296" width="716" height="70" rx="9" fill="#17102b" stroke="#14F195" stroke-dasharray="5 4"/>
+<text x="40" y="318" font-size="13.5" fill="#14F195" font-weight="700" text-anchor="start" fill-opacity="1">Inheritance</text>
+<rect x="40" y="326" width="150" height="30" rx="9" fill="#17102b" stroke="#9945FF" stroke-width="1.6"/>
+<text x="115.0" y="346.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Parent Clawd</text>
+<rect x="560" y="326" width="160" height="30" rx="9" fill="#17102b" stroke="#14F195" stroke-width="1.6"/>
+<text x="640.0" y="346.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Spawnling</text>
+<line x1="190" y1="341" x2="558" y2="341" stroke="#14F195" stroke-width="1.6" marker-end="url(#ag)"/>
+<text x="375" y="336" font-size="12.5" fill="#14F195" font-weight="400" text-anchor="middle" fill-opacity="1">on-chain laws copied byte-for-byte · hash-attested at spawn</text>
+</svg>

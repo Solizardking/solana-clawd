@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" font-family="Inter, 'Fira Sans', sans-serif">
+<title>Architecture</title>
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9d95c4"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14F195"/></marker>
+</defs>
+<rect width="760" height="480" rx="14" fill="#0b0716"/>
+<rect x="1" y="1" width="758" height="478" rx="14" fill="none" stroke="#9945FF" stroke-opacity=".45"/>
+<rect x="30" y="20" width="700" height="46" rx="9" fill="#17102b" stroke="#9d95c4" stroke-width="1.6"/>
+<text x="380.0" y="39.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Principals &amp; clients</text>
+<text x="380.0" y="57.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">Creator keypair · users · clawmates · MCP-capable clients</text>
+<rect x="30" y="86" width="490" height="92" rx="9" fill="#17102b" stroke="#9945FF" stroke-width="1.6"/>
+<text x="275.0" y="119.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Clawd runtime (OpenClawd)</text>
+<text x="275.0" y="137.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">src/ · characters/ (50+) · skills/ (95+)</text>
+<text x="275.0" y="155.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">MCP servers · LiveKit voice/video</text>
+<rect x="540" y="86" width="190" height="92" rx="9" fill="#17102b" stroke="#ff5a4e" stroke-width="1.6"/>
+<text x="635.0" y="119.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Constitution layer</text>
+<text x="635.0" y="137.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">CONSTITUTION.md</text>
+<text x="635.0" y="155.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">three-laws.md · SHELL.md</text>
+<rect x="30" y="198" width="490" height="70" rx="9" fill="#17102b" stroke="#14F195" stroke-width="1.6"/>
+<text x="275.0" y="220.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">x402 gateway &amp; payments</text>
+<text x="275.0" y="238.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">clawdrouter/ · gateway/ · pay.sh sessions</text>
+<text x="275.0" y="256.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">USDC or $CLAWD</text>
+<rect x="540" y="198" width="190" height="70" rx="9" fill="#17102b" stroke="#29d3ff" stroke-width="1.6"/>
+<text x="635.0" y="220.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Discovery</text>
+<text x="635.0" y="238.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">agent.json · did.json</text>
+<text x="635.0" y="256.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">agents-catalog.json</text>
+<rect x="30" y="288" width="700" height="92" rx="9" fill="#17102b" stroke="#9945FF" stroke-width="1.6"/>
+<text x="380.0" y="321.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Solana</text>
+<text x="380.0" y="339.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">programs/ · PDAs · token extensions · SAS attestations</text>
+<text x="380.0" y="357.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">Metaplex Agent Registry (MPL Core) · Helius DAS</text>
+<rect x="30" y="400" width="340" height="56" rx="9" fill="#17102b" stroke="#ff3df2" stroke-width="1.6"/>
+<text x="200.0" y="424.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Integrations</text>
+<text x="200.0" y="442.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">Vulcan · DFlow · Imperial · Phantom · ClawdPump</text>
+<rect x="390" y="400" width="340" height="56" rx="9" fill="#17102b" stroke="#9d95c4" stroke-width="1.6"/>
+<text x="560.0" y="424.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Deployment targets</text>
+<text x="560.0" y="442.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">Vercel · Vertex AI · Fly.io · Railway · Upstash</text>
+<line x1="150" y1="66" x2="150" y2="84" stroke="#9d95c4" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="400" y1="66" x2="400" y2="84" stroke="#9d95c4" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="634" y1="66" x2="634" y2="84" stroke="#9d95c4" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="275" y1="178" x2="275" y2="196" stroke="#9d95c4" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="634" y1="178" x2="634" y2="196" stroke="#9d95c4" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="275" y1="268" x2="275" y2="286" stroke="#9d95c4" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="634" y1="268" x2="634" y2="286" stroke="#9d95c4" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M520 132 L 540 132" fill="none" stroke="#ff5a4e" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+</svg>

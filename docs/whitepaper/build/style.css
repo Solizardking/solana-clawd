@@ -1,0 +1,57 @@
+@page{size:Letter;margin:0.75in 0.78in 0.8in 0.78in;
+ @bottom-center{content:counter(page);font:500 9pt Inter;color:#8a82b0}
+ @bottom-left{content:"Clawd: A Solana-Native Agent Harness";font:400 8pt Inter;color:#a79fcb}
+ @bottom-right{content:"Musebook · Draft 0.1";font:400 8pt Inter;color:#a79fcb}}
+@page:first{margin:0;@bottom-center{content:none}@bottom-left{content:none}@bottom-right{content:none}}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:9.4pt/1.46 Inter,sans-serif;color:#1d1830;margin:0}
+.cover{width:8.5in;height:11in;margin:0 0 0 -0.0in;position:relative;background:radial-gradient(ellipse at 20% 15%,#2a1260 0,#0b0716 55%),#0b0716;color:#eae6ff;overflow:hidden;page-break-after:always;padding:1.2in 0.9in}
+.cover .grid{position:absolute;inset:0;background-image:linear-gradient(#9945ff22 1px,transparent 1px),linear-gradient(90deg,#9945ff22 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(to top,#000 0,transparent 65%)}
+.cover::before{content:"";position:absolute;width:520px;height:520px;right:-180px;top:260px;border-radius:50%;background:radial-gradient(circle,#14f19544,transparent 65%)}
+.cover::after{content:"";position:absolute;left:0;right:0;bottom:1.55in;height:3px;background:linear-gradient(90deg,#9945ff,#14f195,#ff3df2)}
+.brand{position:relative;letter-spacing:.5em;font-weight:700;font-size:11pt;color:#14f195}
+.claw{position:relative;font-size:88pt;margin-top:1.1in;line-height:1;filter:drop-shadow(0 0 22px #ff3df2aa)}
+.cover h1{position:relative;font-size:92pt;line-height:1;margin:.15in 0 0;font-weight:800;letter-spacing:-.03em;border:0;background:linear-gradient(90deg,#9945ff,#14f195);-webkit-background-clip:text;color:transparent}
+.cover .sub{position:relative;font-size:23pt;font-weight:600;margin-top:.1in}
+.cover .tag{position:relative;font-size:12.5pt;color:#b9b0e6;margin-top:.35in;line-height:1.6}
+.cover .laws{position:relative;margin-top:.7in;display:flex;gap:10px}
+.cover .laws span{border:1px solid #ff3df2;color:#ffb4f8;padding:5px 12px;border-radius:99px;font-size:9.5pt;box-shadow:0 0 12px #ff3df255}
+.cover .foot{position:absolute;left:.9in;right:.9in;bottom:.8in;display:flex;justify-content:space-between;font-size:9.5pt;color:#9d95c4}
+.toc{page-break-after:always}
+.tochead{font-size:22pt;margin:0 0 .25in;color:#0b0716}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{margin:0 0 9px}
+.toc a{display:flex;align-items:baseline;color:#1d1830;text-decoration:none;font-size:11pt}
+.toc .dots{flex:1;border-bottom:1px dotted #b9b0d8;margin:0 8px}
+.toc .p{color:#7c3aed;font-weight:600}
+.legend{margin-top:.4in;padding:12px 16px;border-left:3px solid #9945ff;background:#f3eefe;font-size:9.5pt;color:#4a3f78}
+h2{font-size:17pt;line-height:1.2;margin:.3in 0 .1in;color:#0b0716;padding-bottom:6px;border-bottom:2.5px solid;border-image:linear-gradient(90deg,#9945ff,#14f195) 1;break-after:avoid}
+h2.notes{font-size:13pt}
+h3{font-size:12pt;margin:.24in 0 .06in;color:#5b21b6;break-after:avoid}
+p{margin:.08in 0 .1in;text-align:left;orphans:3;widows:3}
+a{color:#6d28d9}
+strong{color:#0b0716}
+blockquote{margin:.14in 0;padding:9px 16px;background:#f3eefe;border-left:4px solid #9945ff;color:#3b2f66;border-radius:0 8px 8px 0;break-inside:avoid}
+blockquote p{margin:.04in 0}
+hr{display:none}
+ul,ol{padding-left:1.25em;margin:.06in 0 .1in}
+li{margin:.03in 0}
+code{font:8.9pt 'IBM Plex Mono',monospace;background:#efeafc;color:#4c1d95;padding:1px 4px;border-radius:4px}
+pre{margin:.1in 0;background:#0f0a20;color:#e6e0ff;padding:11px 14px;border-radius:9px;border-left:3px solid #14f195;font-size:8.2pt;line-height:1.5;break-inside:avoid;white-space:pre-wrap;word-break:break-word;margin:.12in 0}
+pre code{background:none;color:inherit;padding:0;font-size:inherit}
+table{border-collapse:collapse;width:100%;margin:.12in 0 .16in;font-size:8.6pt}
+tr{break-inside:avoid}
+th{background:#0f0a20;color:#14f195;text-align:left;padding:6px 9px;font-weight:600}
+td{padding:6px 9px;border-bottom:1px solid #e3dcf5;vertical-align:top}
+tr:nth-child(even) td{background:#faf8ff}
+td code{font-size:8.3pt}
+figure{margin:.08in auto;width:84%;break-inside:avoid;text-align:center}
+figure img{width:100%;display:block;border-radius:12px}
+figcaption{font-size:8.8pt;color:#6b6290;margin-top:6px;font-style:italic}
+.footnote{margin-top:.3in;font-size:8.8pt;color:#4a3f78}
+.footnote hr{display:none}
+.footnote li{margin:6px 0}
+sup a{text-decoration:none;font-weight:700}
+
+.cover svg.title{position:relative;display:block;margin:.1in 0 0 -4px}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="Inter, 'Fira Sans', sans-serif">
+<title>Whole system</title>
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9d95c4"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14F195"/></marker>
+</defs>
+<rect width="760" height="430" rx="14" fill="#0b0716"/>
+<rect x="1" y="1" width="758" height="428" rx="14" fill="none" stroke="#9945FF" stroke-opacity=".45"/>
+<rect x="230" y="18" width="300" height="50" rx="9" fill="#17102b" stroke="#ff5a4e" stroke-width="1.6"/>
+<text x="380.0" y="39.0" font-size="14.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Clawd harness</text>
+<text x="380.0" y="57.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">Constitution · six laws · lifecycle</text>
+<rect x="30" y="110" width="210" height="100" rx="9" fill="#17102b" stroke="#9945FF" stroke-width="1.6"/>
+<text x="135.0" y="147.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Shielded Wallets</text>
+<text x="135.0" y="165.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">Sapling keys · encrypted notes</text>
+<text x="135.0" y="183.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">nullifiers · viewing keys</text>
+<rect x="275" y="110" width="210" height="100" rx="9" fill="#17102b" stroke="#ff3df2" stroke-width="1.6"/>
+<text x="380.0" y="138.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Dark Swaps</text>
+<text x="380.0" y="156.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">private order flow</text>
+<text x="380.0" y="174.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">ephemeral accounts</text>
+<text x="380.0" y="192.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">MEV resistance</text>
+<rect x="520" y="110" width="210" height="100" rx="9" fill="#17102b" stroke="#29d3ff" stroke-width="1.6"/>
+<text x="625.0" y="147.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Dark Agents</text>
+<text x="625.0" y="165.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">TEE enclaves · sealed prompts</text>
+<text x="625.0" y="183.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">SAS receipts</text>
+<line x1="380" y1="68" x2="135" y2="108" stroke="#ff5a4e" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="380" y1="68" x2="380" y2="108" stroke="#ff5a4e" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="380" y1="68" x2="625" y2="108" stroke="#ff5a4e" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="30" y="236" width="700" height="50" rx="9" fill="#17102b" stroke="#14F195" stroke-width="1.6"/>
+<text x="380.0" y="257.0" font-size="14.0" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Dark DeFi application layer</text>
+<text x="380.0" y="275.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">x402 payments (USDC or $CLAWD) settle machine-to-machine across all three</text>
+<line x1="135" y1="210" x2="135" y2="234" stroke="#9d95c4" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="380" y1="210" x2="380" y2="234" stroke="#9d95c4" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="625" y1="210" x2="625" y2="234" stroke="#9d95c4" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="180" y="312" width="400" height="56" rx="9" fill="#17102b" stroke="#14F195" stroke-width="1.6"/>
+<text x="380.0" y="336.0" font-size="14.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Dark Clawd</text>
+<text x="380.0" y="354.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">converse privately · trade privately · bounded by explicit limits</text>
+<line x1="380" y1="286" x2="380" y2="310" stroke="#14F195" stroke-width="1.6" marker-end="url(#ag)"/>
+<text x="380" y="396" font-size="13.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">Public proof: SAS attestations. Private interior: prompts, positions, balances.</text>
+<text x="380" y="416" font-size="13.5" fill="#ff5a4e" font-weight="700" text-anchor="middle" fill-opacity="1">Devnet only · unaudited</text>
+</svg>

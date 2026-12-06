@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="Inter, 'Fira Sans', sans-serif">
+<title>Shielded notes and dark swap</title>
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9d95c4"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14F195"/></marker>
+</defs>
+<rect width="760" height="430" rx="14" fill="#0b0716"/>
+<rect x="1" y="1" width="758" height="428" rx="14" fill="none" stroke="#9945FF" stroke-opacity=".45"/>
+<text x="30" y="34" font-size="14.5" fill="#14F195" font-weight="700" text-anchor="start" fill-opacity="1">A. Shielded-note lifecycle</text>
+<rect x="30" y="50" width="118" height="58" rx="9" fill="#17102b" stroke="#9d95c4" stroke-width="1.6"/>
+<text x="89.0" y="84.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Public wallet</text>
+<rect x="224" y="50" width="118" height="58" rx="9" fill="#17102b" stroke="#9945FF" stroke-width="1.6"/>
+<text x="283.0" y="84.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Shielded pool</text>
+<rect x="418" y="50" width="118" height="58" rx="9" fill="#17102b" stroke="#ff3df2" stroke-width="1.6"/>
+<text x="477.0" y="75.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Private</text>
+<text x="477.0" y="93.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">transfer</text>
+<rect x="612" y="50" width="118" height="58" rx="9" fill="#17102b" stroke="#9d95c4" stroke-width="1.6"/>
+<text x="671.0" y="84.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Public wallet</text>
+<line x1="150" y1="79" x2="222" y2="79" stroke="#14F195" stroke-width="1.6" marker-end="url(#ag)"/>
+<text x="186" y="70" font-size="12.0" fill="#14F195" font-weight="400" text-anchor="middle" fill-opacity="1">shield</text>
+<line x1="344" y1="79" x2="416" y2="79" stroke="#14F195" stroke-width="1.6" marker-end="url(#ag)"/>
+<text x="380" y="70" font-size="12.0" fill="#14F195" font-weight="400" text-anchor="middle" fill-opacity="1">ZK proof</text>
+<line x1="538" y1="79" x2="610" y2="79" stroke="#14F195" stroke-width="1.6" marker-end="url(#ag)"/>
+<text x="574" y="70" font-size="12.0" fill="#14F195" font-weight="400" text-anchor="middle" fill-opacity="1">unshield</text>
+<rect x="224" y="122" width="118" height="48" rx="9" fill="#17102b" stroke="#9945FF" stroke-width="1.6"/>
+<text x="283.0" y="142.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Encrypted notes</text>
+<text x="283.0" y="160.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">commitments</text>
+<rect x="418" y="122" width="118" height="48" rx="9" fill="#17102b" stroke="#ff3df2" stroke-width="1.6"/>
+<text x="477.0" y="142.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Nullifiers</text>
+<text x="477.0" y="160.0" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">spent, unlinkable</text>
+<text x="380" y="194" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">Keys: Sapling-style HD · diversified addresses · viewing keys for selective disclosure</text>
+<text x="30" y="236" font-size="14.5" fill="#14F195" font-weight="700" text-anchor="start" fill-opacity="1">B. Dark swap (private, MEV-resistant)</text>
+<rect x="30" y="256" width="118" height="58" rx="9" fill="#17102b" stroke="#9945FF" stroke-width="1.6"/>
+<text x="89.0" y="281.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Shielded</text>
+<text x="89.0" y="299.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">wallet</text>
+<rect x="224" y="256" width="118" height="58" rx="9" fill="#17102b" stroke="#29d3ff" stroke-width="1.6"/>
+<text x="283.0" y="281.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Ephemeral</text>
+<text x="283.0" y="299.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">account</text>
+<rect x="418" y="256" width="118" height="58" rx="9" fill="#17102b" stroke="#ff3df2" stroke-width="1.6"/>
+<text x="477.0" y="281.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Routing</text>
+<text x="477.0" y="299.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">layer</text>
+<rect x="612" y="256" width="118" height="58" rx="9" fill="#17102b" stroke="#14F195" stroke-width="1.6"/>
+<text x="671.0" y="281.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">Fresh shielded</text>
+<text x="671.0" y="299.0" font-size="13.5" fill="#eae6ff" font-weight="600" text-anchor="middle" fill-opacity="1">address</text>
+<line x1="150" y1="285" x2="222" y2="285" stroke="#9d95c4" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="344" y1="285" x2="416" y2="285" stroke="#9d95c4" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="538" y1="285" x2="610" y2="285" stroke="#14F195" stroke-width="1.6" marker-end="url(#ag)"/>
+<text x="186" y="276" font-size="12.0" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">fund</text>
+<text x="380" y="276" font-size="12.0" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">swap</text>
+<text x="574" y="276" font-size="12.0" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">return</text>
+<text x="380" y="336" font-size="12.5" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">encrypted route · private quote · Jupiter-style best execution · ephemeral account disappears after use</text>
+<rect x="30" y="360" width="700" height="52" rx="9" fill="#17102b" stroke="#ff5a4e" stroke-dasharray="5 4"/>
+<text x="380" y="383" font-size="13.5" fill="#ff5a4e" font-weight="700" text-anchor="middle" fill-opacity="1">Status: devnet only · not audited · earlier program keypairs compromised</text>
+<text x="380" y="402" font-size="13.0" fill="#9d95c4" font-weight="400" text-anchor="middle" fill-opacity="1">Upgrade authority unaccounted for · do not shield mainnet value (see Section 10)</text>
+</svg>

@@ -11,6 +11,7 @@
 | File | Purpose |
 | --- | --- |
 | [`REPO_MAP.md`](./REPO_MAP.md) | Repository map and ownership boundaries. |
+| [`whitepaper/WHITEPAPER.md`](./whitepaper/WHITEPAPER.md) | Clawd whitepaper: six-law constitution, harness, and Dark Protocol ([PDF](./whitepaper/Clawd-Solana-Agent-Harness-Whitepaper.pdf)). |
 | [`architecture.md`](./architecture.md) | System architecture. |
 | [`DFLOW_STACK.md`](./DFLOW_STACK.md) | dFlow integration notes. |
 | [`PTOKEN_LAUNCHPAD.md`](./PTOKEN_LAUNCHPAD.md) | P-token launchpad guide. |
