@@ -210,21 +210,21 @@ Pairs with the arena client/UI at [github.com/Solizardking/Agentarena](https://g
 <!-- COMMIT_LEADERBOARD:START -->
 | # | Commit | Message | Author | Date |
 |---|---|---|---|---|
-| 🥇 | [`bd14c349`](../../commit/bd14c349) | LEAN on-chain registry: immutable intent and offline receipt | Clawd | Dec 11 |
-| 🥈 | [`1ad8ec63`](../../commit/1ad8ec63) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 🥉 | [`ce7023e6`](../../commit/ce7023e6) | LEAN Witness: offline action commitments and non-authorizing | Clawd | Dec 11 |
-| 4️⃣ | [`16b9d0c4`](../../commit/16b9d0c4) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 5️⃣ | [`cefbbecc`](../../commit/cefbbecc) | Connect LEAN Agents to the Lean Solana client evidence layer | Clawd | Dec 11 |
-| 6️⃣ | [`afdd7136`](../../commit/afdd7136) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 7️⃣ | [`5f00db71`](../../commit/5f00db71) | Introduce LEAN Agents: proof-carrying trading and coding (#6 | Clawd | Dec 11 |
-| 8️⃣ | [`aa6d47c2`](../../commit/aa6d47c2) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 9️⃣ | [`14779777`](../../commit/14779777) | docs: resolve committed README conflict markers (#67) | Clawd | Dec 11 |
-| 🔟 | [`3d41b9ae`](../../commit/3d41b9ae) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 🥇 | [`bf45cace`](../../commit/bf45cace) | Harden vault defaults and add local inference privacy bounda | Clawd | Dec 11 |
+| 🥈 | [`c1d98f7d`](../../commit/c1d98f7d) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 🥉 | [`bd14c349`](../../commit/bd14c349) | LEAN on-chain registry: immutable intent and offline receipt | Clawd | Dec 11 |
+| 4️⃣ | [`1ad8ec63`](../../commit/1ad8ec63) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 5️⃣ | [`ce7023e6`](../../commit/ce7023e6) | LEAN Witness: offline action commitments and non-authorizing | Clawd | Dec 11 |
+| 6️⃣ | [`16b9d0c4`](../../commit/16b9d0c4) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 7️⃣ | [`cefbbecc`](../../commit/cefbbecc) | Connect LEAN Agents to the Lean Solana client evidence layer | Clawd | Dec 11 |
+| 8️⃣ | [`afdd7136`](../../commit/afdd7136) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 9️⃣ | [`5f00db71`](../../commit/5f00db71) | Introduce LEAN Agents: proof-carrying trading and coding (#6 | Clawd | Dec 11 |
+| 🔟 | [`aa6d47c2`](../../commit/aa6d47c2) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| · | [`14779777`](../../commit/14779777) | docs: resolve committed README conflict markers (#67) | Clawd | Dec 11 |
+| · | [`3d41b9ae`](../../commit/3d41b9ae) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
 | · | [`bbf91747`](../../commit/bbf91747) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
 | · | [`3f20d797`](../../commit/3f20d797) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 10 |
 | · | [`ac486a88`](../../commit/ac486a88) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 09 |
-| · | [`904dd8b0`](../../commit/904dd8b0) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 09 |
-| · | [`b9c51720`](../../commit/b9c51720) | docs: add Clawd Solana-native agent harness whitepaper (#66) | Clawd | Dec 06 |
 <!-- COMMIT_LEADERBOARD:END -->
 
 ---
