@@ -48,6 +48,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Build AgentWallet declarations before root consumers
+        run: pnpm --dir packages/agentwallet run build
+
       - name: Root build
         run: pnpm run build
 
