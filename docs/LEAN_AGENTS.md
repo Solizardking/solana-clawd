@@ -43,3 +43,7 @@ Phase 4: implement Solana receipt registry and enforced authorization gate on lo
 Phase 5: review code-to-model refinement, independent audits, key custody and operational controls before any explicitly approved live rollout.
 
 Neon tracing remains off by default; local evidence storage must work without telemetry. Do not claim verification until the actual evidence is available.
+
+## Lean Solana client evidence integration
+
+Source: [lean-solana-client @ dc82b60a710b526149e30c15700395b691126ae9](https://github.com/Solizardking/lean-solana-client/tree/dc82b60a710b526149e30c15700395b691126ae9). The Agent Kit companion [PR #3](https://github.com/Solizardking/OpenClawd-agent-kit/pull/3) introduces a fail-closed `LightVerify` research backend. It does not invoke the client or authenticate state yet. Use shred signatures, program ELF attestations and transcript comparisons as separately labeled diagnostic inputs; never substitute them for finalized account inclusion. LEAN Trader must remain paper-only and LEAN Witness must distinguish evidence class from verified execution. Require independently authenticated roots, account witnesses, chain identity and fresh state before state-dependent consequential authorization. No RPC fallback for a requested authenticated-state check. No live signing or submission.
