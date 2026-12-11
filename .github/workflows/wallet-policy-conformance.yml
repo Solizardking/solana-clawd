@@ -1,0 +1,90 @@
+name: Wallet dependency candidate and policy conformance
+on:
+  pull_request:
+    paths:
+      - 'packages/agentwallet/**'
+      - '.github/workflows/wallet-policy-conformance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Install official pinned Lean
+        run: |
+          curl --fail --silent --show-error --location https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate finite authorization vectors from kernel-checked model
+        working-directory: packages/agentwallet/lean
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true -o WalletPolicy.olean WalletPolicy.lean
+          LEAN_PATH="$PWD" lean --run PolicyVectors.lean > "$RUNNER_TEMP/wallet-policy-vectors.csv"
+          test "$(wc -l < "$RUNNER_TEMP/wallet-policy-vectors.csv")" -eq 16
+      - name: Compile and compare real HTTP behavior using synthetic vault
+        working-directory: packages/agentwallet
+        run: |
+          npm --workspaces=false ci --ignore-scripts --no-audit
+          npm --workspaces=false run build
+          node scripts/policy-conformance.mjs "$RUNNER_TEMP/wallet-policy-vectors.csv"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wallet-policy-vectors
+          path: ${{ runner.temp }}/wallet-policy-vectors.csv
+          if-no-files-found: error
+  dependency-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Remove unused direct Solana SDK from candidate only
+        working-directory: packages/agentwallet
+        run: |
+          set -euo pipefail
+          if grep -R -F '@solana/web3.js' src scripts; then echo 'SDK reference exists; review required'; exit 1; fi
+          npm --workspaces=false pkg delete 'dependencies.@solana/web3.js'
+          npm --workspaces=false install --package-lock-only --ignore-scripts --no-audit
+          npm --workspaces=false ci --ignore-scripts --no-audit
+          npm --workspaces=false run build
+          npm --workspaces=false test
+          node --test scripts/migrate-v1.test.mjs
+          node --input-type=module -e 'import { generateSolanaKeypair,importSolanaKeypairFromBytes } from "./dist/keygen.js"; const a=await generateSolanaKeypair();const b=await importSolanaKeypairFromBytes(a.privateKey);if(a.address!==b.address)process.exit(1);a.privateKey.fill(0);b.privateKey.fill(0); console.log("Synthetic offline Solana key roundtrip passed")'
+          set +e
+          npm --workspaces=false audit --package-lock-only --json --audit-level=moderate > "$RUNNER_TEMP/wallet-cleanup-audit.json"
+          status=$?
+          set -e
+          node -e 'const d=require(process.env.RUNNER_TEMP+"/wallet-cleanup-audit.json");if(d.error||!d.metadata)process.exit(2);console.log(JSON.stringify(d.metadata.vulnerabilities))'
+          echo "Candidate audit exit: $status"
+      - name: Regenerate workspace lockfile for candidate
+        run: pnpm install --lockfile-only --no-frozen-lockfile --ignore-scripts
+      - name: Preserve reviewable candidate files
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/cleanup"
+          cp packages/agentwallet/package.json "$RUNNER_TEMP/cleanup/wallet-package.json"
+          cp packages/agentwallet/package-lock.json "$RUNNER_TEMP/cleanup/wallet-package-lock.json"
+          cp pnpm-lock.yaml "$RUNNER_TEMP/cleanup/"
+          if test -f "$RUNNER_TEMP/wallet-cleanup-audit.json"; then cp "$RUNNER_TEMP/wallet-cleanup-audit.json" "$RUNNER_TEMP/cleanup/"; fi
+          git diff --no-color -- package.json packages/agentwallet/package.json packages/agentwallet/package-lock.json pnpm-lock.yaml > "$RUNNER_TEMP/cleanup/review.diff"
+          sha256sum "$RUNNER_TEMP/cleanup/"*
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wallet-unused-sdk-removal-candidate
+          path: ${{ runner.temp }}/cleanup/
+          if-no-files-found: error
