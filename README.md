@@ -109,9 +109,22 @@ npm --prefix services/gateway test
 npm --prefix services/gateway start
 ```
 
-<<<<<<< HEAD
-Important gateway gates:
-=======
+Important gateway gates (production access policy):
+
+```bash
+CLAWD_PRODUCTION_MODE=true
+CLAWD_MIN_LIVE_TIER=SHORELINE
+CLAWD_GATE_PAID_FEATURES=true
+CLAWD_MIN_PAID_TIER=SHALLOW
+GATEWAY_ADMIN_KEY=<server-side-admin-key>
+```
+
+Public read-only routes remain open. Live mutation routes and paid hosted
+features require either `X-Clawd-Wallet` holder access or `X-Gateway-API-Key`
+admin access.
+
+## Clawd Router
+
 ```python
 from openai import OpenAI
 client = OpenAI(base_url="https://clawd-router.fly.dev/v1", api_key="clawd_sk_...")
@@ -436,20 +449,6 @@ What these cover:
 - `.github/workflows/x402-setup.yml` runs the same agents verifier and gateway smoke test on PRs/pushes touching `agents/`, `gateway/`, `formal_verification/`, `skills/`, or `install.sh`.
 - `install.sh --gateway` now builds the gateway and runs `npm run smoke:x402` before reporting the gateway as ready.
 
-Production access policy:
->>>>>>> 980bc0b1458c577094d86e612764f799abf3618b
-
-```bash
-CLAWD_PRODUCTION_MODE=true
-CLAWD_MIN_LIVE_TIER=SHORELINE
-CLAWD_GATE_PAID_FEATURES=true
-CLAWD_MIN_PAID_TIER=SHALLOW
-GATEWAY_ADMIN_KEY=<server-side-admin-key>
-```
-
-Public read-only routes remain open. Live mutation routes and paid hosted
-features require either `X-Clawd-Wallet` holder access or `X-Gateway-API-Key`
-admin access.
 
 ## Perps Agent
 
