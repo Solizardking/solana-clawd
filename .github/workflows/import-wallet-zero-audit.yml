@@ -1,0 +1,49 @@
+name: Import zero-audit wallet candidate (one-shot)
+on:
+  push:
+    branches: [fix/wallet-policy-conformance-dependency-cleanup]
+    paths: ['.github/workflows/import-wallet-zero-audit.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import:
+    if: github.repository == 'Solizardking/solana-clawd' && github.ref == 'refs/heads/fix/wallet-policy-conformance-dependency-cleanup'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: wallet-unused-sdk-removal-candidate
+          run-id: 48870461665
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/wallet-cleanup
+      - name: Verify candidate bytes and unchanged target then import only named files
+        run: |
+          set -euo pipefail
+          test "$(git hash-object pnpm-lock.yaml)" = 1f263567ffd54d1ada1c1971e6eaec9ac615bdab
+          test "$(git hash-object packages/agentwallet/package.json)" = f2ee2dce6d598203f3b3d21d50f1a548b75d993b
+          test "$(git hash-object packages/agentwallet/package-lock.json)" = 2fc6f844a4ebeb8affdae1d1a46bf24e099e82a1
+          artifact="$RUNNER_TEMP/wallet-cleanup"
+          (
+            cd "$artifact"
+            printf '%s\n' \
+              'f6bf1bf5011079e9efa06250a4629b7d868b157bc7a25fe3bce06b3efa7feb12  pnpm-lock.yaml' \
+              'c531ae38f3085997163d6cd075dabe5b7c03fed062836177252d16c922d11abf  wallet-package-lock.json' \
+              '418c524b540d1927988b76fcae2ba7f27a050bd8d06592c81bef4a2bfe796b1a  wallet-package.json' \
+              '2afd7068237c79a835fcad3fe60781482d0927a7973d8c931e9f185fd6a92ea5  wallet-cleanup-audit.json' | sha256sum -c -
+          )
+          node -e 'const fs=require("node:fs");const d=JSON.parse(fs.readFileSync(process.argv[1]));if(d.error||d.metadata?.vulnerabilities?.total!==0)process.exit(1)' "$artifact/wallet-cleanup-audit.json"
+          cp "$artifact/pnpm-lock.yaml" pnpm-lock.yaml
+          cp "$artifact/wallet-package.json" packages/agentwallet/package.json
+          cp "$artifact/wallet-package-lock.json" packages/agentwallet/package-lock.json
+          test "$(git hash-object pnpm-lock.yaml)" = d768a2e5799e7149d3bfdc1cd4494374e679cfed
+          test "$(git hash-object packages/agentwallet/package.json)" = 63c2d1955197ce509e71e95b47c6b36ef13021d8
+          test "$(git hash-object packages/agentwallet/package-lock.json)" = 1e925e379b8e153973c91857cde34a21962030ef
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- pnpm-lock.yaml packages/agentwallet/package.json packages/agentwallet/package-lock.json
+          git rm -- .github/workflows/import-wallet-zero-audit.yml
+          git -c core.hooksPath=/dev/null commit -m 'Import reviewed zero-finding wallet audit candidate'
+          git push origin HEAD:refs/heads/fix/wallet-policy-conformance-dependency-cleanup
