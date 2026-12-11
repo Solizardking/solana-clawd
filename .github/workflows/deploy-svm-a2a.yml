@@ -1,7 +1,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # SVM-A2A Deploy — GitHub Actions CI/CD
 #
-# On push to main:
+# On pull requests and pushes: validate only; live deployment requires manual dispatch.
 #   1. Install + lint + typecheck
 #   2. Build all packages
 #   3. Deploy Cloudflare Workers
@@ -15,12 +15,19 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy_devnet:
+        description: 'Explicitly authorize devnet deployment (may sign transactions)'
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
 
 env:
   NODE_VERSION: "22"
-  PNPM_VERSION: "10"
-  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-  HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
 
 jobs:
   quality:
@@ -28,10 +35,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
+        # Use the exact root packageManager version, not a second version input.
 
       - uses: actions/setup-node@v4
         with:
@@ -44,30 +52,31 @@ jobs:
         run: pnpm run build
 
       - name: Typecheck SVM-A2A
-        run: npm --prefix a2a run check
+        run: pnpm --dir a2a run check
 
       - name: Build SVM-A2A
-        run: npm --prefix a2a run build
+        run: pnpm --dir a2a run build
 
       - name: Validate SVM-A2A mint metadata
-        run: npm --prefix a2a run mint:dry
+        run: pnpm --dir a2a run mint:dry
 
       - name: Validate Cloudflare Worker bundle
-        run: npx wrangler deploy --dry-run
+        run: pnpm dlx wrangler@4.98.0 deploy --dry-run
         working-directory: a2a
 
   deploy:
     name: Deploy SVM-A2A framework
     needs: quality
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.deploy_devnet == true
     runs-on: ubuntu-latest
     environment: production
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
+        # Use the exact root packageManager version, not a second version input.
 
       - uses: actions/setup-node@v4
         with:
@@ -77,7 +86,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Build SVM-A2A package
-        run: npm --prefix a2a run build
+        run: pnpm --dir a2a run build
 
       - name: Validate SVM-A2A deploy plan
         run: bash scripts/deploy-svm-a2a.sh --network devnet --dry-run
@@ -86,10 +95,13 @@ jobs:
         run: bash scripts/deploy-svm-a2a.sh --network devnet
         env:
           SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
 
       - name: Verify agent card endpoint
         run: |
-          curl -s https://api.svm-a2a.ai/.well-known/agent-card.json | head -5
+          curl --fail --silent --show-error --max-time 30 https://api.svm-a2a.ai/.well-known/agent-card.json -o /tmp/agent-card.json
+          node -e "JSON.parse(require('node:fs').readFileSync('/tmp/agent-card.json', 'utf8'))"
           echo "✓ Agent card accessible"
 
       - name: Upload SVM-A2A dist artifact

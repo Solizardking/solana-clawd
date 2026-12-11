@@ -1,0 +1,63 @@
+name: Security lockfile candidate
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/security-lockfile-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Propose wallet dependency updates
+        working-directory: packages/agentwallet
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm --workspaces=false pkg set optionalDependencies.wrangler=4.172.1
+          npm --workspaces=false install --package-lock-only --ignore-scripts --no-audit --no-fund
+          set +e
+          npm --workspaces=false audit fix --package-lock-only --ignore-scripts --no-fund
+          status=$?
+          set -e
+          echo "Non-forced audit fix exit: $status"
+          npm --workspaces=false ci --ignore-scripts --no-audit --no-fund
+          npm --workspaces=false run build
+          npm --workspaces=false test
+          set +e
+          npm --workspaces=false audit --package-lock-only --json --audit-level=high > /tmp/wallet-candidate-audit.json
+          audit_status=$?
+          set -e
+          node -e 'const d=require("/tmp/wallet-candidate-audit.json"); if(d.error||!d.metadata)process.exit(2);console.log(JSON.stringify({counts:d.metadata.vulnerabilities,packages:Object.entries(d.vulnerabilities).map(([name,v])=>({name,severity:v.severity,fixAvailable:v.fixAvailable}))},null,2))'
+          echo "Candidate audit exit: $audit_status"
+      - name: Regenerate shared workspace lockfile
+        run: pnpm install --lockfile-only --no-frozen-lockfile --ignore-scripts
+      - name: Preserve exact candidate and diff for review
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /tmp/lockfile-candidate
+          cp pnpm-lock.yaml /tmp/lockfile-candidate/
+          cp packages/agentwallet/package.json /tmp/lockfile-candidate/wallet-package.json
+          cp packages/agentwallet/package-lock.json /tmp/lockfile-candidate/wallet-package-lock.json
+          if test -f /tmp/wallet-candidate-audit.json; then cp /tmp/wallet-candidate-audit.json /tmp/lockfile-candidate/; fi
+          git diff --stat -- pnpm-lock.yaml packages/agentwallet/package.json packages/agentwallet/package-lock.json
+          git diff --no-color --no-ext-diff -- pnpm-lock.yaml packages/agentwallet/package.json packages/agentwallet/package-lock.json > /tmp/lockfile-candidate/review.diff
+          sha256sum /tmp/lockfile-candidate/*
+      - name: Upload candidate files (not automatically committed)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-lockfile-candidate
+          path: /tmp/lockfile-candidate/
+          if-no-files-found: error
+          retention-days: 7
