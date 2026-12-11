@@ -1,3 +1,5 @@
+> **Security migration:** HTTP serving now requires a randomly generated bearer token of at least 32 characters. Bind to loopback by default. Raw private-key retrieval and vault export are no longer available via HTTP; use the local vault interface for authorized offline backup. Remote deployment helpers are disabled pending authenticated transport validation. Do not expose the vault directly to the internet. See [security migration](../../docs/vault-privacy-migration.md).
+
 # agentwallet-vault
 
 Encrypted agentic wallet vault for Solana and EVM chains. Stores keypairs with AES-256-GCM encryption, exposes a REST API server, and deploys to E2B sandboxes or Cloudflare Workers for remote agent access.
