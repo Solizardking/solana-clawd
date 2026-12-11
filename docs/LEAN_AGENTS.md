@@ -51,3 +51,7 @@ Source: [lean-solana-client @ dc82b60a710b526149e30c15700395b691126ae9](https://
 ## LEAN Witness stage 0
 
 [Offline commitment reference and tests](LEAN_WITNESS.md) define a versioned action digest and non-authorizing local receipt for paper trading and sandbox coding. Independent proof checking, durable storage and on-chain anchoring remain pending. [Guardian lockdown](https://github.com/Solizardking/OpenClawd-agent-kit/pull/4) remains mandatory.
+
+## LEAN on-chain registry stage 1
+
+[On-chain registry candidate](LEAN_ONCHAIN.md) adds an isolated Solana program for signer-attributed intent and offline outcome commitments. It does not verify proofs, authorize actions or establish execution. Deployment and Guardian release remain blocked pending independent validation.
