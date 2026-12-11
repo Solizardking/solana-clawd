@@ -1,0 +1,45 @@
+{
+  "schema": "clawd.lean-fleet.v1",
+  "status": "proposed",
+  "defaults": {
+    "execution": "simulation-only",
+    "require_consequential_proof": true,
+    "require_independent_check": true,
+    "mainnet_enabled": false,
+    "external_prover_requires_approval": true,
+    "tracing_enabled": false
+  },
+  "roles": [
+    {
+      "id": "lean-trader",
+      "purpose": "paper trading policy proofs",
+      "mode": "paper"
+    },
+    {
+      "id": "lean-coder",
+      "purpose": "sandbox code changes and specification proofs",
+      "mode": "sandbox"
+    },
+    {
+      "id": "son-of-anton",
+      "purpose": "approved specialist proof research",
+      "repository": "https://github.com/Solizardking/aristotle-agent",
+      "mode": "approval-gated"
+    },
+    {
+      "id": "lean-guardian",
+      "purpose": "independent proof and action authorization checks",
+      "mode": "deny-by-default"
+    },
+    {
+      "id": "lean-witness",
+      "purpose": "redacted evidence and receipt reconciliation",
+      "mode": "local-only"
+    },
+    {
+      "id": "lean-auditor",
+      "purpose": "proof coverage and evidence audit",
+      "mode": "read-only"
+    }
+  ]
+}
