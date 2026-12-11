@@ -105,4 +105,5 @@ export interface VaultEnvelope {
   data: string; // hex-encoded AES-256-GCM ciphertext
   nonce: string; // hex-encoded nonce
   version: number;
+  salt?: string; // required for v2; absent in legacy v1
 }
