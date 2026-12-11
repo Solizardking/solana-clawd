@@ -40,16 +40,16 @@
   },
   "dependencies": {
     "@solana/web3.js": "^1.95.0",
-    "ethers": "^6.13.0",
-    "express": "^4.21.0",
-    "tweetnacl": "^1.0.3",
     "bs58": "^6.0.0",
     "commander": "^12.1.0",
-    "dotenv": "^16.4.0"
+    "dotenv": "^16.4.0",
+    "ethers": "^6.13.0",
+    "express": "^4.21.0",
+    "tweetnacl": "^1.0.3"
   },
   "optionalDependencies": {
     "e2b": "^1.0.0",
-    "wrangler": "^3.80.0"
+    "wrangler": "4.172.1"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
