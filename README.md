@@ -19,6 +19,7 @@ The Clawd whitepaper (agent harness, constitution, and Dark Protocol) is in [doc
 
 - [OpenClawd Agent Kit](https://github.com/Solizardking/OpenClawd-agent-kit) — Rust tool execution, policy gates, Lean invariants.
 - [Son of Anton / Aristotle Agent](https://github.com/Solizardking/aristotle-agent) — specialist prover operator; Clawd prover first, external disclosure and credit approval required.
+- [Lean Solana Client](https://github.com/Solizardking/lean-solana-client/tree/dc82b60a710b526149e30c15700395b691126ae9) — experimental blockchain evidence, shred verification and RPC-backed program attestation; authenticated account state and finality remain pending.
 - [LEAN Agent Fleet](./agents/lean-agents/fleet.json) — proposed Trader, Coder, Guardian, Witness, Auditor and Son of Anton roles.
 - [Architecture and verification contract](./docs/LEAN_AGENTS.md) — action binding, proof requirements, execution and evidence lifecycle.
 

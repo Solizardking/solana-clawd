@@ -41,5 +41,15 @@
       "purpose": "proof coverage and evidence audit",
       "mode": "read-only"
     }
-  ]
+  ],
+  "integrations": {
+    "lean_solana_client": {
+      "repository": "https://github.com/Solizardking/lean-solana-client",
+      "revision": "dc82b60a710b526149e30c15700395b691126ae9",
+      "status": "research-seam-pending-validation",
+      "account_inclusion": false,
+      "finality": false,
+      "allow_consequential_authorization": false
+    }
+  }
 }
