@@ -30,7 +30,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          npm --workspaces=false audit --package-lock-only --json --audit-level=high > wallet-audit.json
+          npm --workspaces=false audit --package-lock-only --json --audit-level=low > wallet-audit.json
           status=$?
           set -e
           node -e 'const fs=require("node:fs");const d=JSON.parse(fs.readFileSync("wallet-audit.json"));if(d.error||!d.metadata?.vulnerabilities||!d.vulnerabilities)process.exit(2);console.log(JSON.stringify({counts:d.metadata.vulnerabilities,packages:Object.entries(d.vulnerabilities).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,fixAvailable:v.fixAvailable}))},null,2))'

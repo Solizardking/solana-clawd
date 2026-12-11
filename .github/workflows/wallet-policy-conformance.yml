@@ -1,0 +1,43 @@
+name: Wallet policy conformance
+on:
+  pull_request:
+    paths:
+      - 'packages/agentwallet/**'
+      - '.github/workflows/wallet-policy-conformance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Install official pinned Lean
+        run: |
+          curl --fail --silent --show-error --location https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate finite authorization vectors from kernel-checked model
+        working-directory: packages/agentwallet/lean
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true -o WalletPolicy.olean WalletPolicy.lean
+          LEAN_PATH="$PWD" lean --run PolicyVectors.lean > "$RUNNER_TEMP/wallet-policy-vectors.csv"
+          test "$(wc -l < "$RUNNER_TEMP/wallet-policy-vectors.csv")" -eq 16
+      - name: Compile and compare real HTTP behavior using synthetic vault
+        working-directory: packages/agentwallet
+        run: |
+          npm --workspaces=false ci --ignore-scripts --no-audit
+          npm --workspaces=false run build
+          node scripts/policy-conformance.mjs "$RUNNER_TEMP/wallet-policy-vectors.csv"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wallet-policy-vectors
+          path: ${{ runner.temp }}/wallet-policy-vectors.csv
+          if-no-files-found: error
