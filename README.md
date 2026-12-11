@@ -17,6 +17,17 @@ session state, and model checkpoints stay out of git.
 For the navigable codebase layout, see [docs/REPO_MAP.md](./docs/REPO_MAP.md).
 The Clawd whitepaper (agent harness, constitution, and Dark Protocol) is in [docs/whitepaper/WHITEPAPER.md](./docs/whitepaper/WHITEPAPER.md) ([PDF](./docs/whitepaper/Clawd-Solana-Agent-Harness-Whitepaper.pdf)).
 
+## LEAN Agents — Proof-Carrying Execution
+
+**Research and implementation roadmap.** LEAN Agents aim to bind consequential trading and coding actions to machine-checked safety obligations, independent verification, explicit authorization, and Solana evidence receipts.
+
+- [OpenClawd Agent Kit](https://github.com/Solizardking/OpenClawd-agent-kit) — Rust tool execution, policy gates, Lean invariants.
+- [Son of Anton / Aristotle Agent](https://github.com/Solizardking/aristotle-agent) — specialist prover operator; Clawd prover first, external disclosure and credit approval required.
+- [LEAN Agent Fleet](./agents/lean-agents/fleet.json) — proposed Trader, Coder, Guardian, Witness, Auditor and Son of Anton roles.
+- [Architecture and verification contract](./docs/LEAN_AGENTS.md) — action binding, proof requirements, execution and evidence lifecycle.
+
+Paper trading and sandbox coding first. This is not a claim that existing agents or their actions are formally verified or attested on chain.
+
 ## What Is Included
 
 | Area | Path | Purpose |
