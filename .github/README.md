@@ -6,7 +6,7 @@
 
 <div align="center">
 
-<img src="./assets/clawd-banner.png" alt="Clawd — Sovereign Pixel Lobster" width="400" />
+
 
 ```
 ███████╗██╗  ██╗   ██████╗██╗       █████╗ ██╗    ██╗██████╗
