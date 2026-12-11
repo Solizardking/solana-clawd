@@ -57,8 +57,14 @@ jobs:
         run: |
           set -euo pipefail
           if grep -R -F '@solana/web3.js' src scripts; then echo 'SDK reference exists; review required'; exit 1; fi
-          npm --workspaces=false pkg delete 'dependencies.@solana/web3.js'
-          npm --workspaces=false install --package-lock-only --ignore-scripts --no-audit
+          original="$PWD"
+          scratch="$RUNNER_TEMP/wallet-standalone"
+          mkdir -p "$scratch"
+          cp -R package.json package-lock.json tsconfig.json src scripts "$scratch/"
+          cd "$scratch"
+          node -e 'const fs=require("node:fs");const p=JSON.parse(fs.readFileSync("package.json","utf8"));if(!p.dependencies["@solana/web3.js"])process.exit(1);delete p.dependencies["@solana/web3.js"];fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n")'
+          npm install --package-lock-only --package-lock=true --ignore-scripts --no-audit
+          test -s package-lock.json
           npm --workspaces=false ci --ignore-scripts --no-audit
           npm --workspaces=false run build
           npm --workspaces=false test
@@ -70,6 +76,7 @@ jobs:
           set -e
           node -e 'const d=require(process.env.RUNNER_TEMP+"/wallet-cleanup-audit.json");if(d.error||!d.metadata)process.exit(2);console.log(JSON.stringify(d.metadata.vulnerabilities))'
           echo "Candidate audit exit: $status"
+          cp package.json package-lock.json "$original/"
       - name: Regenerate workspace lockfile for candidate
         run: pnpm install --lockfile-only --no-frozen-lockfile --ignore-scripts
       - name: Preserve reviewable candidate files
