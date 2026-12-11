@@ -1,0 +1,18 @@
+[package]
+name = "lean-receipt-registry"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+solana-program = "=1.18.26"
+
+# Isolated until SBF and integration tests pass; do not deploy with the
+# existing Anchor workspace or assign a placeholder program address.
+[workspace]
