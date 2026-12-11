@@ -354,21 +354,21 @@ Pairs with the arena client/UI at [github.com/Solizardking/Agentarena](https://g
 <!-- COMMIT_LEADERBOARD:START -->
 | # | Commit | Message | Author | Date |
 |---|---|---|---|---|
-| 🥇 | [`907cf702`](../../commit/907cf702) | Integrate wallet advisory fixes, repair SVM build order and  | Clawd | Dec 11 |
-| 🥈 | [`c2e5578b`](../../commit/c2e5578b) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 🥉 | [`3da94794`](../../commit/3da94794) | docs: brand CLAWD and lead with December SolanaOS and Lean e | Clawd | Dec 11 |
-| 4️⃣ | [`5c86f884`](../../commit/5c86f884) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 5️⃣ | [`81a100aa`](../../commit/81a100aa) | Update README.md | Clawd | Dec 11 |
-| 6️⃣ | [`1c44c553`](../../commit/1c44c553) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 7️⃣ | [`a7c13015`](../../commit/a7c13015) | Integrate verified wallet security and workspace lockfiles ( | Clawd | Dec 11 |
-| 8️⃣ | [`61686b21`](../../commit/61686b21) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 9️⃣ | [`f21abf60`](../../commit/f21abf60) | Repair CodeQL and SVM-A2A CI; add wallet dependency and Lean | Clawd | Dec 11 |
-| 🔟 | [`99d96982`](../../commit/99d96982) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 🥇 | [`69fcd2ff`](../../commit/69fcd2ff) | Eliminate wallet dependency findings and check Lean-to-runti | Clawd | Dec 11 |
+| 🥈 | [`a75013bf`](../../commit/a75013bf) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 🥉 | [`907cf702`](../../commit/907cf702) | Integrate wallet advisory fixes, repair SVM build order and  | Clawd | Dec 11 |
+| 4️⃣ | [`c2e5578b`](../../commit/c2e5578b) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 5️⃣ | [`3da94794`](../../commit/3da94794) | docs: brand CLAWD and lead with December SolanaOS and Lean e | Clawd | Dec 11 |
+| 6️⃣ | [`5c86f884`](../../commit/5c86f884) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 7️⃣ | [`81a100aa`](../../commit/81a100aa) | Update README.md | Clawd | Dec 11 |
+| 8️⃣ | [`1c44c553`](../../commit/1c44c553) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 9️⃣ | [`a7c13015`](../../commit/a7c13015) | Integrate verified wallet security and workspace lockfiles ( | Clawd | Dec 11 |
+| 🔟 | [`61686b21`](../../commit/61686b21) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| · | [`f21abf60`](../../commit/f21abf60) | Repair CodeQL and SVM-A2A CI; add wallet dependency and Lean | Clawd | Dec 11 |
+| · | [`99d96982`](../../commit/99d96982) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
 | · | [`15aa3cb9`](../../commit/15aa3cb9) | Offline vault migration, security regression CI and Lean pol | Clawd | Dec 11 |
 | · | [`f3d01137`](../../commit/f3d01137) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
 | · | [`66f1f9bf`](../../commit/66f1f9bf) | Remediate converter storage policy, vault KDF and unsafe out | Clawd | Dec 11 |
-| · | [`82dbd1c1`](../../commit/82dbd1c1) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| · | [`bf45cace`](../../commit/bf45cace) | Harden vault defaults and add local inference privacy bounda | Clawd | Dec 11 |
 <!-- COMMIT_LEADERBOARD:END -->
 
 ---
