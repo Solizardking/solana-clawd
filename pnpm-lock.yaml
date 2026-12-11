@@ -411,9 +411,6 @@ importers:
 
   packages/agentwallet:
     dependencies:
-      '@solana/web3.js':
-        specifier: ^1.95.0
-        version: 1.98.4(bufferutil@4.1.0)(encoding@0.1.13)(typescript@5.9.3)(utf-8-validate@5.0.10)
       bs58:
         specifier: ^6.0.0
         version: 6.0.0
@@ -425,7 +422,7 @@ importers:
         version: 16.6.1
       ethers:
         specifier: ^6.13.0
-        version: 6.16.0(bufferutil@4.1.0)(utf-8-validate@5.0.10)
+        version: 6.16.0(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       express:
         specifier: ^4.21.0
         version: 4.22.2
@@ -448,7 +445,7 @@ importers:
         version: 1.13.2
       wrangler:
         specifier: 4.172.1
-        version: 4.172.1(@types/node@22.19.19)(bufferutil@4.1.0)(encoding@0.1.13)(utf-8-validate@5.0.10)(vitest@2.1.9(@types/node@22.19.19)(lightningcss@1.32.0))
+        version: 4.172.1(@types/node@22.19.19)(bufferutil@4.1.0)(encoding@0.1.13)(utf-8-validate@6.0.6)(vitest@2.1.9(@types/node@22.19.19)(lightningcss@1.32.0))
 
   packages/clawd:
     dependencies:
@@ -20002,7 +19999,7 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  ethers@6.16.0(bufferutil@4.1.0)(utf-8-validate@5.0.10):
+  ethers@6.16.0(bufferutil@4.1.0)(utf-8-validate@6.0.6):
     dependencies:
       '@adraffy/ens-normalize': 1.10.1
       '@noble/curves': 1.2.0
@@ -20010,7 +20007,7 @@ snapshots:
       '@types/node': 22.7.5
       aes-js: 4.0.0-beta.5
       tslib: 2.7.0
-      ws: 8.23.1(bufferutil@4.1.0)(utf-8-validate@5.0.10)
+      ws: 8.23.1(bufferutil@4.1.0)(utf-8-validate@6.0.6)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -22044,7 +22041,7 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  miniflare@5.20261207.1(@types/node@22.19.19)(bufferutil@4.1.0)(utf-8-validate@5.0.10):
+  miniflare@5.20261207.1(@types/node@22.19.19)(bufferutil@4.1.0)(utf-8-validate@6.0.6):
     dependencies:
       '@cloudflare/workers-types': 5.20261207.1
       '@cspotcode/source-map-support': 0.8.1
@@ -22052,7 +22049,7 @@ snapshots:
       sharp: 0.35.5(@types/node@22.19.19)
       undici: 7.24.8
       workerd: 1.20261207.1
-      ws: 8.23.1(bufferutil@4.1.0)(utf-8-validate@5.0.10)
+      ws: 8.23.1(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       youch: 4.1.0-beta.10
       zod: 4.6.6
     transitivePeerDependencies:
@@ -25836,7 +25833,7 @@ snapshots:
       '@cloudflare/workerd-windows-64': 1.20261207.1
     optional: true
 
-  wrangler@4.172.1(@types/node@22.19.19)(bufferutil@4.1.0)(encoding@0.1.13)(utf-8-validate@5.0.10)(vitest@2.1.9(@types/node@22.19.19)(lightningcss@1.32.0)):
+  wrangler@4.172.1(@types/node@22.19.19)(bufferutil@4.1.0)(encoding@0.1.13)(utf-8-validate@6.0.6)(vitest@2.1.9(@types/node@22.19.19)(lightningcss@1.32.0)):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.5.1
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261207.1)
@@ -25847,7 +25844,7 @@ snapshots:
       cloudflare: 5.2.0(encoding@0.1.13)
       devtools-protocol: 0.0.1182435
       esbuild: 0.28.2
-      miniflare: 5.20261207.1(@types/node@22.19.19)(bufferutil@4.1.0)(utf-8-validate@5.0.10)
+      miniflare: 5.20261207.1(@types/node@22.19.19)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       path-to-regexp: 6.3.0
       undici: 7.24.8
       unenv: 2.0.0-rc.24
