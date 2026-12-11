@@ -33,5 +33,5 @@ jobs:
         with:
           node-version: '22.16.0'
       - run: npm ci --workspaces=false --ignore-scripts
-      - run: npm run build
-      - run: npm test
+      - run: npm --workspaces=false run build
+      - run: npm --workspaces=false test
