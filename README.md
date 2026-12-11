@@ -1,9 +1,5 @@
 # OpenClawd Solana
 
-<p align="center">
-  <img src="./docs/clawd-public-flow.svg" alt="Animated OpenClawd public release flow" width="100%" />
-</p>
-
 OpenClawd Solana is a public monorepo for Solana-native AI agents, tools, and
 runtime services. It combines the Leviathan agent runtime, the `clawd-code`
 coding CLI, an HTTP/Telegram gateway, a 95+ skill catalog, perps and x402
