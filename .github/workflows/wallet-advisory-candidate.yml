@@ -1,0 +1,61 @@
+name: Wallet remaining advisory candidate
+on:
+  push:
+    branches: [fix/wallet-remaining-advisories]
+    paths: ['.github/workflows/wallet-advisory-candidate.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Test narrowly scoped compatible overrides
+        working-directory: packages/agentwallet
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm --workspaces=false pkg set 'overrides.ethers.ws=8.23.1' 'overrides.express.qs=6.16.3'
+          npm --workspaces=false install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm --workspaces=false ci --ignore-scripts --no-audit --no-fund
+          npm --workspaces=false run build
+          npm --workspaces=false test
+          node --input-type=module -e 'import { Wallet, verifyMessage } from "ethers"; const w=Wallet.createRandom(); const m="synthetic offline fixture"; if(verifyMessage(m,await w.signMessage(m))!==w.address) process.exit(1); console.log("Synthetic EVM signing regression passed")'
+          node --test scripts/migrate-v1.test.mjs
+          set +e
+          npm --workspaces=false audit --package-lock-only --json --audit-level=high > /tmp/wallet-next-audit.json
+          status=$?
+          set -e
+          node -e 'const d=require("/tmp/wallet-next-audit.json"); if(d.error||!d.metadata)process.exit(2); console.log(JSON.stringify({counts:d.metadata.vulnerabilities,packages:Object.entries(d.vulnerabilities).map(([name,v])=>({name,severity:v.severity,fixAvailable:v.fixAvailable}))},null,2))'
+          echo "Candidate high-severity audit exit: $status"
+      - name: Mirror overrides into shared workspace and regenerate lock
+        shell: bash
+        run: |
+          node -e 'const fs=require("node:fs");const p=JSON.parse(fs.readFileSync("package.json","utf8"));p.pnpm??={};p.pnpm.overrides??={};p.pnpm.overrides["ethers@6>ws"]="8.23.1";p.pnpm.overrides["express@4>qs"]="6.16.3";fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n")'
+          pnpm install --lockfile-only --no-frozen-lockfile --ignore-scripts
+      - name: Preserve candidate and evidence for review
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /tmp/wallet-next
+          cp package.json /tmp/wallet-next/root-package.json
+          cp pnpm-lock.yaml /tmp/wallet-next/
+          cp packages/agentwallet/package.json /tmp/wallet-next/wallet-package.json
+          cp packages/agentwallet/package-lock.json /tmp/wallet-next/wallet-package-lock.json
+          if test -f /tmp/wallet-next-audit.json; then cp /tmp/wallet-next-audit.json /tmp/wallet-next/; fi
+          git diff --no-color --no-ext-diff -- package.json pnpm-lock.yaml packages/agentwallet/package.json packages/agentwallet/package-lock.json > /tmp/wallet-next/review.diff
+          sha256sum /tmp/wallet-next/*
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wallet-next-advisory-candidate
+          path: /tmp/wallet-next/
+          if-no-files-found: error
+          retention-days: 7
