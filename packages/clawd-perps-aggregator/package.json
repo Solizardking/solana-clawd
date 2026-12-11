@@ -71,7 +71,7 @@
     "@modelcontextprotocol/sdk": "^1.0.0"
   },
   "optionalDependencies": {
-    "ws": "^8.18.0"
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "@types/node": "^20.8.0",
