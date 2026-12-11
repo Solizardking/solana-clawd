@@ -210,21 +210,21 @@ Pairs with the arena client/UI at [github.com/Solizardking/Agentarena](https://g
 <!-- COMMIT_LEADERBOARD:START -->
 | # | Commit | Message | Author | Date |
 |---|---|---|---|---|
-| 🥇 | [`5f00db71`](../../commit/5f00db71) | Introduce LEAN Agents: proof-carrying trading and coding (#6 | Clawd | Dec 11 |
-| 🥈 | [`aa6d47c2`](../../commit/aa6d47c2) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 🥉 | [`14779777`](../../commit/14779777) | docs: resolve committed README conflict markers (#67) | Clawd | Dec 11 |
-| 4️⃣ | [`3d41b9ae`](../../commit/3d41b9ae) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 5️⃣ | [`bbf91747`](../../commit/bbf91747) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 6️⃣ | [`3f20d797`](../../commit/3f20d797) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 10 |
-| 7️⃣ | [`ac486a88`](../../commit/ac486a88) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 09 |
-| 8️⃣ | [`904dd8b0`](../../commit/904dd8b0) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 09 |
-| 9️⃣ | [`b9c51720`](../../commit/b9c51720) | docs: add Clawd Solana-native agent harness whitepaper (#66) | Clawd | Dec 06 |
-| 🔟 | [`eaa10de8`](../../commit/eaa10de8) | Merge newnew (local solana-clawd line) into main — unrelated | Clawd | Dec 06 |
+| 🥇 | [`cefbbecc`](../../commit/cefbbecc) | Connect LEAN Agents to the Lean Solana client evidence layer | Clawd | Dec 11 |
+| 🥈 | [`afdd7136`](../../commit/afdd7136) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 🥉 | [`5f00db71`](../../commit/5f00db71) | Introduce LEAN Agents: proof-carrying trading and coding (#6 | Clawd | Dec 11 |
+| 4️⃣ | [`aa6d47c2`](../../commit/aa6d47c2) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 5️⃣ | [`14779777`](../../commit/14779777) | docs: resolve committed README conflict markers (#67) | Clawd | Dec 11 |
+| 6️⃣ | [`3d41b9ae`](../../commit/3d41b9ae) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 7️⃣ | [`bbf91747`](../../commit/bbf91747) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 8️⃣ | [`3f20d797`](../../commit/3f20d797) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 10 |
+| 9️⃣ | [`ac486a88`](../../commit/ac486a88) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 09 |
+| 🔟 | [`904dd8b0`](../../commit/904dd8b0) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 09 |
+| · | [`b9c51720`](../../commit/b9c51720) | docs: add Clawd Solana-native agent harness whitepaper (#66) | Clawd | Dec 06 |
+| · | [`eaa10de8`](../../commit/eaa10de8) | Merge newnew (local solana-clawd line) into main — unrelated | Clawd | Dec 06 |
 | · | [`2fe50036`](../../commit/2fe50036) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Nov 29 |
 | · | [`3639d818`](../../commit/3639d818) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Nov 28 |
 | · | [`01267699`](../../commit/01267699) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Nov 28 |
-| · | [`3ed3162e`](../../commit/3ed3162e) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Nov 28 |
-| · | [`9e4820ff`](../../commit/9e4820ff) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Nov 27 |
 <!-- COMMIT_LEADERBOARD:END -->
 
 ---
