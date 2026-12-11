@@ -7,10 +7,17 @@ on:
       - 'plugin.delivery/**'
       - 'llm-wiki-tang/converter/**'
       - '.github/workflows/targeted-security-codeql.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/agentwallet/**'
+      - 'email-worker/**'
+      - 'plugin.delivery/**'
+      - 'llm-wiki-tang/converter/**'
+      - '.github/workflows/targeted-security-codeql.yml'
   workflow_dispatch:
 permissions:
   contents: read
-  security-events: write
 jobs:
   analyze:
     runs-on: ubuntu-latest
@@ -36,3 +43,12 @@ jobs:
       - uses: github/codeql-action/analyze@v4
         with:
           category: /targeted-wallet-security/${{ matrix.language }}
+          upload: never
+          output: ${{ runner.temp }}/targeted-sarif
+      - name: Preserve targeted analysis results (default setup owns dashboard)
+        uses: actions/upload-artifact@v4
+        with:
+          name: targeted-codeql-${{ matrix.language }}
+          path: ${{ runner.temp }}/targeted-sarif/*.sarif
+          if-no-files-found: error
+          retention-days: 14
