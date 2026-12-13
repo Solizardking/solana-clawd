@@ -354,21 +354,21 @@ Pairs with the arena client/UI at [github.com/Solizardking/Agentarena](https://g
 <!-- COMMIT_LEADERBOARD:START -->
 | # | Commit | Message | Author | Date |
 |---|---|---|---|---|
-| 🥇 | [`d59e4464`](../../commit/d59e4464) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 12 |
-| 🥈 | [`8e41279f`](../../commit/8e41279f) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 🥉 | [`69fcd2ff`](../../commit/69fcd2ff) | Eliminate wallet dependency findings and check Lean-to-runti | Clawd | Dec 11 |
-| 4️⃣ | [`a75013bf`](../../commit/a75013bf) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 5️⃣ | [`907cf702`](../../commit/907cf702) | Integrate wallet advisory fixes, repair SVM build order and  | Clawd | Dec 11 |
-| 6️⃣ | [`c2e5578b`](../../commit/c2e5578b) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 7️⃣ | [`3da94794`](../../commit/3da94794) | docs: brand CLAWD and lead with December SolanaOS and Lean e | Clawd | Dec 11 |
-| 8️⃣ | [`5c86f884`](../../commit/5c86f884) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 9️⃣ | [`81a100aa`](../../commit/81a100aa) | Update README.md | Clawd | Dec 11 |
-| 🔟 | [`1c44c553`](../../commit/1c44c553) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 🥇 | [`7a8876bc`](../../commit/7a8876bc) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 13 |
+| 🥈 | [`d59e4464`](../../commit/d59e4464) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 12 |
+| 🥉 | [`8e41279f`](../../commit/8e41279f) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 4️⃣ | [`69fcd2ff`](../../commit/69fcd2ff) | Eliminate wallet dependency findings and check Lean-to-runti | Clawd | Dec 11 |
+| 5️⃣ | [`a75013bf`](../../commit/a75013bf) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 6️⃣ | [`907cf702`](../../commit/907cf702) | Integrate wallet advisory fixes, repair SVM build order and  | Clawd | Dec 11 |
+| 7️⃣ | [`c2e5578b`](../../commit/c2e5578b) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 8️⃣ | [`3da94794`](../../commit/3da94794) | docs: brand CLAWD and lead with December SolanaOS and Lean e | Clawd | Dec 11 |
+| 9️⃣ | [`5c86f884`](../../commit/5c86f884) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 🔟 | [`81a100aa`](../../commit/81a100aa) | Update README.md | Clawd | Dec 11 |
+| · | [`1c44c553`](../../commit/1c44c553) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
 | · | [`a7c13015`](../../commit/a7c13015) | Integrate verified wallet security and workspace lockfiles ( | Clawd | Dec 11 |
 | · | [`61686b21`](../../commit/61686b21) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
 | · | [`f21abf60`](../../commit/f21abf60) | Repair CodeQL and SVM-A2A CI; add wallet dependency and Lean | Clawd | Dec 11 |
 | · | [`99d96982`](../../commit/99d96982) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| · | [`15aa3cb9`](../../commit/15aa3cb9) | Offline vault migration, security regression CI and Lean pol | Clawd | Dec 11 |
 <!-- COMMIT_LEADERBOARD:END -->
 
 ---
