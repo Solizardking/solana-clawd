@@ -354,21 +354,21 @@ Pairs with the arena client/UI at [github.com/Solizardking/Agentarena](https://g
 <!-- COMMIT_LEADERBOARD:START -->
 | # | Commit | Message | Author | Date |
 |---|---|---|---|---|
-| 🥇 | [`887f1ab6`](../../commit/887f1ab6) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 15 |
-| 🥈 | [`9b7f91ce`](../../commit/9b7f91ce) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 14 |
-| 🥉 | [`72ffdc4f`](../../commit/72ffdc4f) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 14 |
-| 4️⃣ | [`5173dd81`](../../commit/5173dd81) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 13 |
-| 5️⃣ | [`7a8876bc`](../../commit/7a8876bc) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 13 |
-| 6️⃣ | [`d59e4464`](../../commit/d59e4464) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 12 |
-| 7️⃣ | [`8e41279f`](../../commit/8e41279f) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 8️⃣ | [`69fcd2ff`](../../commit/69fcd2ff) | Eliminate wallet dependency findings and check Lean-to-runti | Clawd | Dec 11 |
-| 9️⃣ | [`a75013bf`](../../commit/a75013bf) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
-| 🔟 | [`907cf702`](../../commit/907cf702) | Integrate wallet advisory fixes, repair SVM build order and  | Clawd | Dec 11 |
+| 🥇 | [`340bbeef`](../../commit/340bbeef) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 16 |
+| 🥈 | [`887f1ab6`](../../commit/887f1ab6) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 15 |
+| 🥉 | [`9b7f91ce`](../../commit/9b7f91ce) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 14 |
+| 4️⃣ | [`72ffdc4f`](../../commit/72ffdc4f) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 14 |
+| 5️⃣ | [`5173dd81`](../../commit/5173dd81) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 13 |
+| 6️⃣ | [`7a8876bc`](../../commit/7a8876bc) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 13 |
+| 7️⃣ | [`d59e4464`](../../commit/d59e4464) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 12 |
+| 8️⃣ | [`8e41279f`](../../commit/8e41279f) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| 9️⃣ | [`69fcd2ff`](../../commit/69fcd2ff) | Eliminate wallet dependency findings and check Lean-to-runti | Clawd | Dec 11 |
+| 🔟 | [`a75013bf`](../../commit/a75013bf) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
+| · | [`907cf702`](../../commit/907cf702) | Integrate wallet advisory fixes, repair SVM build order and  | Clawd | Dec 11 |
 | · | [`c2e5578b`](../../commit/c2e5578b) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
 | · | [`3da94794`](../../commit/3da94794) | docs: brand CLAWD and lead with December SolanaOS and Lean e | Clawd | Dec 11 |
 | · | [`5c86f884`](../../commit/5c86f884) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
 | · | [`81a100aa`](../../commit/81a100aa) | Update README.md | Clawd | Dec 11 |
-| · | [`1c44c553`](../../commit/1c44c553) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
 <!-- COMMIT_LEADERBOARD:END -->
 
 ---
