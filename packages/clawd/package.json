@@ -83,7 +83,7 @@
     "react": "^19.0.0",
     "ripgrep-node": "^1.0.0",
     "tiktoken": "^1.0.21",
-    "ws": "^8.18.0"
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.11",
