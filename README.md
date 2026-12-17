@@ -354,21 +354,21 @@ Pairs with the arena client/UI at [github.com/Solizardking/Agentarena](https://g
 <!-- COMMIT_LEADERBOARD:START -->
 | # | Commit | Message | Author | Date |
 |---|---|---|---|---|
-| 🥇 | [`32536138`](../../commit/32536138) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 17 |
-| 🥈 | [`a871b851`](../../commit/a871b851) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 17 |
-| 🥉 | [`95f4bfcf`](../../commit/95f4bfcf) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 16 |
-| 4️⃣ | [`340bbeef`](../../commit/340bbeef) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 16 |
-| 5️⃣ | [`887f1ab6`](../../commit/887f1ab6) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 15 |
-| 6️⃣ | [`9b7f91ce`](../../commit/9b7f91ce) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 14 |
-| 7️⃣ | [`72ffdc4f`](../../commit/72ffdc4f) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 14 |
-| 8️⃣ | [`5173dd81`](../../commit/5173dd81) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 13 |
-| 9️⃣ | [`7a8876bc`](../../commit/7a8876bc) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 13 |
-| 🔟 | [`d59e4464`](../../commit/d59e4464) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 12 |
+| 🥇 | [`62729129`](../../commit/62729129) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 17 |
+| 🥈 | [`32536138`](../../commit/32536138) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 17 |
+| 🥉 | [`a871b851`](../../commit/a871b851) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 17 |
+| 4️⃣ | [`95f4bfcf`](../../commit/95f4bfcf) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 16 |
+| 5️⃣ | [`340bbeef`](../../commit/340bbeef) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 16 |
+| 6️⃣ | [`887f1ab6`](../../commit/887f1ab6) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 15 |
+| 7️⃣ | [`9b7f91ce`](../../commit/9b7f91ce) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 14 |
+| 8️⃣ | [`72ffdc4f`](../../commit/72ffdc4f) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 14 |
+| 9️⃣ | [`5173dd81`](../../commit/5173dd81) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 13 |
+| 🔟 | [`7a8876bc`](../../commit/7a8876bc) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 13 |
+| · | [`d59e4464`](../../commit/d59e4464) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 12 |
 | · | [`8e41279f`](../../commit/8e41279f) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
 | · | [`69fcd2ff`](../../commit/69fcd2ff) | Eliminate wallet dependency findings and check Lean-to-runti | Clawd | Dec 11 |
 | · | [`a75013bf`](../../commit/a75013bf) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
 | · | [`907cf702`](../../commit/907cf702) | Integrate wallet advisory fixes, repair SVM build order and  | Clawd | Dec 11 |
-| · | [`c2e5578b`](../../commit/c2e5578b) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 11 |
 <!-- COMMIT_LEADERBOARD:END -->
 
 ---
