@@ -356,21 +356,21 @@ Pairs with the arena client/UI at [github.com/Solizardking/Agentarena](https://g
 <!-- COMMIT_LEADERBOARD:START -->
 | # | Commit | Message | Author | Date |
 |---|---|---|---|---|
-| 🥇 | [`9d01203e`](../../commit/9d01203e) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
-| 🥈 | [`ece3ecaf`](../../commit/ece3ecaf) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
-| 🥉 | [`6facd33a`](../../commit/6facd33a) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
-| 4️⃣ | [`610c2e68`](../../commit/610c2e68) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
-| 5️⃣ | [`e60d7422`](../../commit/e60d7422) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
-| 6️⃣ | [`208ac445`](../../commit/208ac445) | Catalogue: add Solana-clawd-rattle + percolator-rattle (Mode | Clawd | Dec 18 |
-| 7️⃣ | [`5a6f889c`](../../commit/5a6f889c) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
-| 8️⃣ | [`f9ec0bcd`](../../commit/f9ec0bcd) | Document public release boundary before production cutover ( | Clawd | Dec 18 |
-| 9️⃣ | [`fa56be94`](../../commit/fa56be94) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
-| 🔟 | [`aaa65240`](../../commit/aaa65240) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
+| 🥇 | [`2f2caff3`](../../commit/2f2caff3) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
+| 🥈 | [`9d01203e`](../../commit/9d01203e) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
+| 🥉 | [`ece3ecaf`](../../commit/ece3ecaf) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
+| 4️⃣ | [`6facd33a`](../../commit/6facd33a) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
+| 5️⃣ | [`610c2e68`](../../commit/610c2e68) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
+| 6️⃣ | [`e60d7422`](../../commit/e60d7422) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
+| 7️⃣ | [`208ac445`](../../commit/208ac445) | Catalogue: add Solana-clawd-rattle + percolator-rattle (Mode | Clawd | Dec 18 |
+| 8️⃣ | [`5a6f889c`](../../commit/5a6f889c) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
+| 9️⃣ | [`f9ec0bcd`](../../commit/f9ec0bcd) | Document public release boundary before production cutover ( | Clawd | Dec 18 |
+| 🔟 | [`fa56be94`](../../commit/fa56be94) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
+| · | [`aaa65240`](../../commit/aaa65240) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
 | · | [`b7deb9e6`](../../commit/b7deb9e6) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
 | · | [`d2cc1c84`](../../commit/d2cc1c84) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
 | · | [`f745b3ac`](../../commit/f745b3ac) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
 | · | [`0dbd3142`](../../commit/0dbd3142) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 17 |
-| · | [`a0ff2fb9`](../../commit/a0ff2fb9) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 17 |
 <!-- COMMIT_LEADERBOARD:END -->
 
 ---
