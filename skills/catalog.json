@@ -480,6 +480,18 @@
     "category": "Solana / Blockchain"
   },
   {
+    "slug": "antt",
+    "name": "antt",
+    "description": "Write, check and fix definitions and proofs in AnTT, a cubical type theory with Agda-like syntax. Use for .antt files, antt-project.json, and AnTT errors or goals.",
+    "category": "Solana / Blockchain"
+  },
+  {
+    "slug": "rattle",
+    "name": "rattle",
+    "description": "Write, prove and speed up Rattle programs (.rt files, with specs/ and proofs/ in AnTT). Use for contracts, loop invariants, open goals, proof errors and fast code under a fixed spec.",
+    "category": "Solana / Blockchain"
+  },
+  {
     "slug": "swarm-orchestrator",
     "name": "Swarm Orchestrator",
     "description": "Orchestrate multi-bot trading swarms on Pump.fun with persona-driven agents",
