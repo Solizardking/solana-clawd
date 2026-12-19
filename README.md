@@ -356,21 +356,21 @@ Pairs with the arena client/UI at [github.com/Solizardking/Agentarena](https://g
 <!-- COMMIT_LEADERBOARD:START -->
 | # | Commit | Message | Author | Date |
 |---|---|---|---|---|
-| 🥇 | [`610c2e68`](../../commit/610c2e68) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
-| 🥈 | [`e60d7422`](../../commit/e60d7422) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
-| 🥉 | [`208ac445`](../../commit/208ac445) | Catalogue: add Solana-clawd-rattle + percolator-rattle (Mode | Clawd | Dec 18 |
-| 4️⃣ | [`5a6f889c`](../../commit/5a6f889c) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
-| 5️⃣ | [`f9ec0bcd`](../../commit/f9ec0bcd) | Document public release boundary before production cutover ( | Clawd | Dec 18 |
-| 6️⃣ | [`fa56be94`](../../commit/fa56be94) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
-| 7️⃣ | [`aaa65240`](../../commit/aaa65240) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
-| 8️⃣ | [`b7deb9e6`](../../commit/b7deb9e6) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
-| 9️⃣ | [`d2cc1c84`](../../commit/d2cc1c84) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
-| 🔟 | [`f745b3ac`](../../commit/f745b3ac) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
+| 🥇 | [`6facd33a`](../../commit/6facd33a) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
+| 🥈 | [`610c2e68`](../../commit/610c2e68) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
+| 🥉 | [`e60d7422`](../../commit/e60d7422) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
+| 4️⃣ | [`208ac445`](../../commit/208ac445) | Catalogue: add Solana-clawd-rattle + percolator-rattle (Mode | Clawd | Dec 18 |
+| 5️⃣ | [`5a6f889c`](../../commit/5a6f889c) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
+| 6️⃣ | [`f9ec0bcd`](../../commit/f9ec0bcd) | Document public release boundary before production cutover ( | Clawd | Dec 18 |
+| 7️⃣ | [`fa56be94`](../../commit/fa56be94) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
+| 8️⃣ | [`aaa65240`](../../commit/aaa65240) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
+| 9️⃣ | [`b7deb9e6`](../../commit/b7deb9e6) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
+| 🔟 | [`d2cc1c84`](../../commit/d2cc1c84) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
+| · | [`f745b3ac`](../../commit/f745b3ac) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 18 |
 | · | [`0dbd3142`](../../commit/0dbd3142) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 17 |
 | · | [`a0ff2fb9`](../../commit/a0ff2fb9) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 17 |
 | · | [`62729129`](../../commit/62729129) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 17 |
 | · | [`32536138`](../../commit/32536138) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 17 |
-| · | [`a871b851`](../../commit/a871b851) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 17 |
 <!-- COMMIT_LEADERBOARD:END -->
 
 ---
