@@ -104,6 +104,8 @@ Recently updated public repositories in the [Solizardking account](https://githu
 | [skillhub-main](https://github.com/Solizardking/skillhub-main) | Skill catalog and content commitment workflows. |
 | [OpenClawd-agent-kit](https://github.com/Solizardking/OpenClawd-agent-kit) | Rust agent kit, typed tools and Lean invariant models. |
 | [lean-solana-client](https://github.com/Solizardking/lean-solana-client) | Experimental Lean client; local TPU, gossip and shred evidence. Not a production validator. |
+| [Solana-clawd-rattle](https://github.com/Solizardking/Solana-clawd-rattle) | AnTT/Rattle verification toolchain fork (pinned at `6fd02fa`), pinned by percolator-rattle; Percolator model work. Verification status: Modeled — model/output agreement only, not deployed-bytecode proof. |
+| [percolator-rattle](https://github.com/Solizardking/percolator-rattle) | AnTT port of a Percolator slice (Insurance/Vault models). Verification status: Modeled — Vault Op 9 fixture cross-checked against compiled Lean; model/output agreement only. |
 | [lean-directory](https://github.com/Solizardking/lean-directory) | Independent upstream directory of Lean tools and verification reports. |
 | [lean-svm](https://github.com/Solizardking/lean-svm) | Lean-to-sBPF research compiler; educational and unaudited. |
 | [lean-solana-kit](https://github.com/Solizardking/lean-solana-kit) | Program scaffolding, proof, build and LiteSVM tooling. |
@@ -163,7 +165,7 @@ The Clawd whitepaper (agent harness, constitution, and Dark Protocol) is in [doc
 
 - [OpenClawd Agent Kit](https://github.com/Solizardking/OpenClawd-agent-kit) — Rust tool execution, policy gates, Lean invariants.
 - Son of Anton / Aristotle Agent — specialist prover operator; Clawd prover first, external disclosure and credit approval required.
-- [Lean Solana Client](https://github.com/Solizardking/lean-solana-client/tree/dc82b60a710b526149e30c15700395b691126ae9) — experimental blockchain evidence, shred verification and RPC-backed program attestation; authenticated account state and finality remain pending.
+- [Lean Solana Client](https://github.com/Solizardking/lean-solana-client/tree/e8f28592ce2d00970e2b15f16f99431a70a521d4) — experimental blockchain evidence, shred verification and RPC-backed program attestation; authenticated account state and finality remain pending.
 - [LEAN Agent Fleet](./agents/lean-agents/fleet.json) — proposed Trader, Coder, Guardian, Witness, Auditor and Son of Anton roles.
 - [Architecture and verification contract](./docs/LEAN_AGENTS.md) — action binding, proof requirements, execution and evidence lifecycle.
 

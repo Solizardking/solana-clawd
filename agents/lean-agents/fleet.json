@@ -45,7 +45,7 @@
   "integrations": {
     "lean_solana_client": {
       "repository": "https://github.com/Solizardking/lean-solana-client",
-      "revision": "dc82b60a710b526149e30c15700395b691126ae9",
+      "revision": "e8f28592ce2d00970e2b15f16f99431a70a521d4",
       "status": "research-seam-pending-validation",
       "account_inclusion": false,
       "finality": false,
