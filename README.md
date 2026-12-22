@@ -69,6 +69,8 @@ The SolanaOS README describes 512 Go/Lean routing vectors, 713 Rust/Lean Percola
 
 ## CLAWD — Proof-carrying ecosystem
 
+[Cryptography research references](./docs/CRYPTO_RESEARCH_REFERENCES.md) document pinned upstream reading, defensive review boundaries, and evidence requirements for PQai, Bunker Mode, Crust and Lean SVM. Research-only; no runtime dependency or automatic execution.
+
 The intended architecture connects agents, skills, tools, models, MCP servers and consequential actions to explicit specifications, pinned artifacts and independently checked evidence. CLAWD AXIOM, CLAWD Lean Prover, Son of Anton and HADES are research/integration surfaces; hosted availability and end-to-end integration are not established here.
 
 ```text
