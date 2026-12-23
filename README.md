@@ -358,21 +358,21 @@ Pairs with the arena client/UI at [github.com/Solizardking/Agentarena](https://g
 <!-- COMMIT_LEADERBOARD:START -->
 | # | Commit | Message | Author | Date |
 |---|---|---|---|---|
-| 🥇 | [`591bd184`](../../commit/591bd184) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 22 |
-| 🥈 | [`768b0529`](../../commit/768b0529) | Add pinned cryptography research references to CLAWD (#87) | Clawd | Dec 22 |
-| 🥉 | [`cf564817`](../../commit/cf564817) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 22 |
-| 4️⃣ | [`419042d4`](../../commit/419042d4) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 22 |
-| 5️⃣ | [`77d10ae8`](../../commit/77d10ae8) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 22 |
-| 6️⃣ | [`525d2bb0`](../../commit/525d2bb0) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 21 |
-| 7️⃣ | [`88f3d3a2`](../../commit/88f3d3a2) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 21 |
-| 8️⃣ | [`18152c82`](../../commit/18152c82) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 21 |
-| 9️⃣ | [`5598cd27`](../../commit/5598cd27) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 20 |
-| 🔟 | [`1702459c`](../../commit/1702459c) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 20 |
+| 🥇 | [`6eed343b`](../../commit/6eed343b) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 22 |
+| 🥈 | [`591bd184`](../../commit/591bd184) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 22 |
+| 🥉 | [`768b0529`](../../commit/768b0529) | Add pinned cryptography research references to CLAWD (#87) | Clawd | Dec 22 |
+| 4️⃣ | [`cf564817`](../../commit/cf564817) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 22 |
+| 5️⃣ | [`419042d4`](../../commit/419042d4) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 22 |
+| 6️⃣ | [`77d10ae8`](../../commit/77d10ae8) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 22 |
+| 7️⃣ | [`525d2bb0`](../../commit/525d2bb0) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 21 |
+| 8️⃣ | [`88f3d3a2`](../../commit/88f3d3a2) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 21 |
+| 9️⃣ | [`18152c82`](../../commit/18152c82) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 21 |
+| 🔟 | [`5598cd27`](../../commit/5598cd27) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 20 |
+| · | [`1702459c`](../../commit/1702459c) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 20 |
 | · | [`ac37c66d`](../../commit/ac37c66d) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 20 |
 | · | [`af6329f1`](../../commit/af6329f1) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 20 |
 | · | [`d6b3d15b`](../../commit/d6b3d15b) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 20 |
 | · | [`baf0bc9f`](../../commit/baf0bc9f) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
-| · | [`2f2caff3`](../../commit/2f2caff3) | chore: refresh commit leaderboard [skip ci] | github-actions[bot] | Dec 19 |
 <!-- COMMIT_LEADERBOARD:END -->
 
 ---
